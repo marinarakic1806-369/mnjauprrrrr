@@ -26,7 +26,7 @@
     if(!cnt||document.querySelector('.mjh'))return !!document.querySelector('.mjh');
     var row=cnt.parentElement;var tt=(row.textContent||'').replace(/[0-9]+\s*komad\w*/i,'').trim();k=K[tt];if(!k)return false;c=C[k];addStyle();
     var h=document.createElement('div');h.className='mjh';
-    h.innerHTML='<div class="w" style="top:'+c.wt+'px">'+c.w+'</div><img src="/assets/nakit-head/'+k+'.webp?v=1" alt="'+c.n+'" style="margin-top:'+c.top+'px;height:'+c.h+'px"><div class="k">Nakit od hirurškog čelika</div><p>'+c.d+'</p>';
+    h.innerHTML='<div class="w" style="top:'+c.wt+'px">'+c.w+'</div><img src="/assets/nakit-head/'+k+'.webp?v=1" alt="'+c.n+'" style="margin-top:'+c.top+'px;height:'+c.h+'px"><div class="k">Nakit od poludragog kamenja i hirurškog čelika</div><p>'+c.d+'</p>';
     row.parentNode.insertBefore(h,row);
         row.style.display='none';
     return true;
