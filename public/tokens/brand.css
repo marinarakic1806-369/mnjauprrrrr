@@ -2,3 +2,10 @@
 a > img[src*="logo"] + span{font-size:30px!important;letter-spacing:.015em!important;line-height:1!important}
 a > img[src*="logo"]:has(+ span){width:42px!important;height:42px!important}
 @media (max-width:860px){a > img[src*="logo"] + span{font-size:28px!important}}
+/* Naslovi: Instrument Serif (kao u heroju), tekst Montserrat, skript WindSong */
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!important;letter-spacing:.04em!important;font-size-adjust:.5}
+nav[data-dc-tpl]>a:first-child{font-size:30px!important;letter-spacing:.015em!important}
+nav[data-dc-tpl]>a:first-child img{width:42px!important;height:42px!important}
+@media (max-width:860px){nav[data-dc-tpl]>a:first-child{font-size:28px!important}}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/instrument-serif-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
