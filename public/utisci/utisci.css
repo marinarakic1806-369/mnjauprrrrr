@@ -241,3 +241,6 @@
 /* 28.11 h: bez senke ispod kartica (secena senka je pravila ruznu traku) */
 #utisci .u-c{box-shadow:none!important}
 #utisci .u-row{padding-bottom:0!important}
+/* 28.11 i: manji razmak izmedju utisaka i footera */
+#utisci{padding-bottom:clamp(20px,2.4vw,34px)!important}
+#utisci::after{height:30px!important}

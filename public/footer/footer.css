@@ -49,3 +49,7 @@ html.mj-print .mj-wide-clear{background:transparent!important}
 /* 28.11: sadrzaj papira vise, mejl manji da ne dodiruje cipku koverte */
 #mfoot .f-paper{top:14.5%!important;height:34%!important}
 #mfoot .f-paper a{font-size:clamp(8px,1.25vw,10.5px)!important;margin-top:2px}
+/* 28.11: manji razmak iznad koverte */
+#mfoot{padding-top:clamp(16px,2.2vw,32px)!important}
+@media (max-width:860px){#mfoot{padding-top:44px!important}}
+@media (min-width:861px){#mfoot .f-in{margin-top:-56px}}
