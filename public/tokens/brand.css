@@ -14,3 +14,6 @@ nav[data-dc-tpl]>a:first-child img{width:42px!important;height:42px!important}
 .on p.quote,.on .quote{font-family:'Instrument Serif',Georgia,serif!important;font-style:normal!important;font-size:30px!important;line-height:1.35!important;letter-spacing:.01em!important;font-weight:400!important}
 /* blog naslov: "tekst" ne sme da bude isecen */
 h1 span[data-w]:has(>span[style*="Corinthia"]){padding-left:.18em!important;padding-right:.25em!important;margin-left:-.1em}
+/* Ista, svetlija leopard pozadina na svim stranama (samo velika print slika, bez sitnog sloja preko) */
+html.mj-print,html.mj-print body{background-image:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)),url(/assets/kamen/print.jpg?v=3)!important;background-size:auto,1100px auto!important}
+.mj-leopard{display:none!important}

@@ -1,6 +1,6 @@
 /* Kartice proizvoda u kategorijama: komad bez pozadine na svetlom zidu, bleda reč iza, bez zlatnog okvira */
 (function(){
-  var css=".mjp{container-type:inline-size;background:transparent!important;box-shadow:none!important}"+
+  var css=".mjp{container-type:inline-size;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45)),#F4EDE2 url(/assets/site/zid-krem.jpg) center/cover!important;box-shadow:none!important}"+
   ".mjp .pw{position:absolute;left:0;right:0;top:41%;transform:translateY(-50%);text-align:center;font:400 21cqw/1 'Instrument Serif',Georgia,serif;letter-spacing:.02em;color:rgba(176,140,70,.34);white-space:nowrap;pointer-events:none;text-transform:uppercase}"+
   ".mjp img.pc{position:absolute!important;left:50%;top:41%;width:auto!important;height:auto!important;max-width:74%;max-height:62%;transform:translate(-50%,-50%)!important;object-fit:contain!important;filter:drop-shadow(0 8px 12px rgba(80,55,20,.18))}"+
   ".mjt{position:absolute;left:0;right:0;top:77%;display:grid;gap:5px;text-align:center;justify-items:center;color:#1D1A17;padding:0 8px;pointer-events:none}"+
