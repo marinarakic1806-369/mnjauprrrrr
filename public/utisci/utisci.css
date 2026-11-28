@@ -217,3 +217,11 @@
 #utisci .u-by span{color:#E8C982!important}
 #utisci .u-t a.u-ig{font-size:11px!important;color:#E8C982!important;margin-top:10px!important;display:block!important}
 #utisci .u-t::before{display:none!important}
+/* 28.11 d: svih 7 vidljivo (5 + 2 centrirane), manji razmaci */
+@media (min-width:861px){
+#utisci .u-row{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;max-width:1320px!important;row-gap:18px!important}
+#utisci .u-nav,#utisci .u-nav-old,#utisci .u-arr,#utisci .u-row~button,#utisci button[aria-label]{display:none!important}
+}
+#utisci .u-q{line-height:1.25!important}
+#utisci .u-by{margin-top:5px!important}
+#utisci .u-t a.u-ig{margin-top:1px!important;line-height:1.2!important}
