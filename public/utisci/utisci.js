@@ -45,28 +45,23 @@
     if(++tries<200)setTimeout(w,120);
   })();
 
-  // ulazna animacija kao u 21st.dev komponenti: cela grupa kad udje u vidik, kartice redom (razmak 0.2s, 20px, 0.5s)
+  // ulazna animacija kao u 21st.dev komponenti: svaka kartica izlazi odozdo (20px, 0.5s), redom po 0.2s, ali tek kad je stvarno na ekranu
   (function(){
-    var ticks=0,io=null,row=null,done=false;
+    var n=0,ticks=0,io=null;
     var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function show(){
-      if(done)return;done=true;
-      [].slice.call(document.querySelectorAll('#utisci .u-c')).forEach(function(c,i){c.style.setProperty('--d',(i*0.2)+'s');c.classList.add('in')});
+    if('IntersectionObserver' in window&&!rm){
+      io=new IntersectionObserver(function(en){
+        en.filter(function(e){return e.isIntersecting}).sort(function(a,b){var x=a.target.getBoundingClientRect(),y=b.target.getBoundingClientRect();return (x.top-y.top)||(x.left-y.left)}).forEach(function(e,i){
+          e.target.style.setProperty('--d',(i*0.2)+'s');e.target.classList.add('in');io.unobserve(e.target);
+        });
+      },{threshold:0.12,rootMargin:'0px 0px -22% 0px'});
     }
     function scan(){
-      var cards=document.querySelectorAll('#utisci .u-c:not([data-rv])');
-      cards.forEach(function(c){
+      document.querySelectorAll('#utisci .u-c:not([data-rv])').forEach(function(c){
         c.setAttribute('data-rv','1');var im=c.querySelector('img');if(im){im.loading='eager';im.decoding='async'}
         var q=c.querySelector('.u-q');if(q)q.textContent=q.textContent.replace(/^[\u201E\u201C"]\s*/,'').replace(/\s*[\u201C\u201D"]$/,'');
-        if(!rm&&!done)c.classList.add('rv');
+        if(io){c.classList.add('rv');io.observe(c)}
       });
-      var r=document.querySelector('#utisci .u-row');
-      if(r&&r!==row&&!done){
-        row=r;
-        if(io)io.disconnect();
-        if(rm||!('IntersectionObserver' in window)){show()}
-        else{io=new IntersectionObserver(function(en){if(en[0].isIntersecting){show();io.disconnect()}},{threshold:.1});io.observe(r)}
-      }
       if(++ticks<100)setTimeout(scan,300);
     }
     scan();
