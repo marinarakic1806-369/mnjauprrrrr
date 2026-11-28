@@ -1,0 +1,4 @@
+/* Natpis Mnjauprrrrr + logo u zaglavlju: ista dimenzija kao na početnoj, na svim stranama */
+a > img[src*="logo"] + span{font-size:30px!important;letter-spacing:.015em!important;line-height:1!important}
+a > img[src*="logo"]:has(+ span){width:42px!important;height:42px!important}
+@media (max-width:860px){a > img[src*="logo"] + span{font-size:28px!important}}
