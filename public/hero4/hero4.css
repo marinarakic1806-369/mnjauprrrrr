@@ -139,3 +139,7 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   html body [data-marq]{padding-top:32px!important}
   html body .mq-b{margin-top:30px!important}
 }
+@media (max-width:860px){
+  html body [data-marq]{background-color:transparent!important}
+  html body [data-marq]::before{-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(180deg,#F8F3E8 0,#F8F3E8 62%,rgba(248,243,232,0) 100%),url("/assets/kamen/pozadina.jpg?v=1") center top/cover no-repeat,#EDE4D6!important}
+}
