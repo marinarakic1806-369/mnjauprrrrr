@@ -63,3 +63,11 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   #utisci .u-c.rv{opacity:0!important;transform:translateY(20px)!important}
   #utisci .u-c.rv.in{opacity:1!important;transform:none!important;transition:opacity .5s ease-out var(--d,0s),transform .5s ease-out var(--d,0s)!important}
 }
+/* telefon: dugme Kolekcija ispod teksta, video isti kao na racunaru */
+.mq-b{display:none}
+@media (max-width:860px){
+  html body [data-marq]{height:176px!important;align-content:start!important;padding-top:14px!important}
+  html body [data-sidepic]{height:calc(100svh - 72px - 176px)!important}
+  .mq-b{display:block;margin-top:16px}
+  [data-sidepic] [data-mob]{object-position:50% 30%!important}
+}
