@@ -17,3 +17,9 @@ h1 span[data-w]:has(>span[style*="Corinthia"]){padding-left:.18em!important;padd
 /* Ista, svetlija leopard pozadina na svim stranama (samo velika print slika, bez sitnog sloja preko) */
 html.mj-print,html.mj-print body{background-image:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)),url(/assets/kamen/print.jpg?v=3)!important;background-size:auto,1100px auto!important}
 .mj-leopard{display:none!important}
+/* Blog: filteri kao obicna slova (bez dugmica), traka "Kamen za tvoj natal" bez okvira, "tekst" ne sme da se iseca */
+button[data-dc-tpl][style*="border-radius: 999px"]{background:transparent!important;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;padding:4px 2px!important;color:#1D1A17!important;font:500 12px Montserrat,sans-serif!important;letter-spacing:.18em!important}
+button[data-dc-tpl][style*="border-radius: 999px"][style*="background: rgb(29, 26, 23)"]{color:#8A6A28!important;border-bottom-color:#8A6A28!important}
+section[style*="239, 229, 214"] a[style*="backdrop-filter"]{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+h1 span[data-w]:has(>span[style*="Corinthia"]){padding-top:.35em!important;margin-top:-.35em!important;padding-bottom:.2em!important}
+section[style*="239, 229, 214"]{background:transparent!important}
