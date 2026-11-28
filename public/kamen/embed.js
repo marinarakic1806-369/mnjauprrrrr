@@ -84,7 +84,7 @@
           L.wyF=Math.max(H*0.07,L.byF-bh/2-H*0.06);
         }
       }
-      if(L.wide&&!L.compact){var nt=H*0.12,ob=L.byF+bh/2;if(L.byF-bh/2<nt){bh=ob-nt;L.vSolo=bh/RV;L.byF=nt+bh/2;L.byA=L.byF+H*0.02;c0.style.width=px(L.vSolo)}}
+      if(!L.compact){var nt=H*0.12,ob=L.byF+bh/2;if(L.byF-bh/2<nt){bh=ob-nt;L.vSolo=bh/RV;L.byF=nt+bh/2;L.byA=L.byF+H*0.02;c0.style.width=px(L.vSolo)}}
       var tp=L.byF+bh/2+gap;
       beats.forEach(function(x){x.style.top=px(tp)});
       beats[0].style.top=px(tp+H*0.07);
