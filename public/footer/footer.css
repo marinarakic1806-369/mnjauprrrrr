@@ -46,3 +46,6 @@ html.mj-print .mj-wide-clear{background:transparent!important}
 /* 28.11: manji naslov i podnaslov na koverti */
 #mfoot .f-paper .s{font-size:clamp(20px,3.4vw,31px)!important}
 #mfoot .f-paper .h{font-size:clamp(12px,2.1vw,18px)!important}
+/* 28.11: sadrzaj papira vise, mejl manji da ne dodiruje cipku koverte */
+#mfoot .f-paper{top:14.5%!important;height:34%!important}
+#mfoot .f-paper a{font-size:clamp(8px,1.25vw,10.5px)!important;margin-top:2px}
