@@ -80,3 +80,8 @@ html.mj-print #kp #stage::before{display:none!important}
 /* dugme iste sirine kao u hero (136.5px) */
 #kp .cta{width:136.5px!important;min-width:0!important;padding:0 4px!important}
 #kp .cta .lbl{font-size:11.5px!important;letter-spacing:.07em!important;text-indent:.07em!important}
+/* bez zlatne linije ispod dugmeta + veci razmaci */
+#kp .glassbtn canvas{clip-path:inset(0 0 104px 0)!important}
+#kp .cta{box-shadow:0 2px 8px rgba(120,86,30,.16),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(138,106,40,.18)!important}
+#kp .glassbtn{margin-top:clamp(44px,5vw,76px)!important;margin-bottom:clamp(28px,3vw,44px)!important}
+#kp .glassbtn canvas{clip-path:none!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 calc(100% - 150px),transparent calc(100% - 108px))!important;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 calc(100% - 150px),transparent calc(100% - 108px))!important}

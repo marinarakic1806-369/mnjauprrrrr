@@ -72,3 +72,5 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   [data-sidepic] [data-mob]{object-position:50% 30%!important}
 }
 @media (max-width:860px){#utisci{padding-top:56px!important}}
+@media (max-width:860px){#kp .beat .glassbtn{margin-top:60px!important;margin-bottom:30px!important}#utisci{padding-top:84px!important}}
+@media (max-width:860px){#kp .beat .glassbtn{margin-top:46px!important;margin-bottom:20px!important}#utisci{padding-top:100px!important}}
