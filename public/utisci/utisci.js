@@ -31,7 +31,8 @@
       var w=cs[0].getBoundingClientRect().width+12,end=row.scrollLeft+row.clientWidth>=row.scrollWidth-6;
       if(end)row.scrollTo({left:0,behavior:'smooth'});else row.scrollBy({left:w,behavior:'smooth'});
     }
-    ['touchstart','pointerdown','click'].forEach(function(e){row.addEventListener(e,function(){paused=true},{passive:true})});
+    ['touchstart','pointerdown'].forEach(function(e){row.addEventListener(e,function(){paused=true},{passive:true})});
+    ['touchend','touchcancel','pointerup','pointercancel'].forEach(function(e){row.addEventListener(e,function(){paused=false;resume=Date.now()+3500},{passive:true})});
     if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting},{threshold:.4}).observe(row)}
     timer=setInterval(auto,4200);row.addEventListener('mouseenter',function(){paused=true});row.addEventListener('mouseleave',function(){paused=false;resume=Date.now()+2500});
     // slike svih kartica se ucitavaju unapred (cim se sekcija priblizi), da slajd ne ceka
