@@ -199,3 +199,21 @@
 #utisci .u-c:has(img) .u-t{padding:14px 20px 20px!important;height:auto!important;min-height:196px!important}
 #utisci .u-t::before{margin-left:-9px!important}
 #utisci .u-c:has(img[alt="Marija"]) .u-t,#utisci .u-c:has(img[alt="Ivana"]) .u-t,#utisci .u-c:has(img[alt="Željka"]) .u-t,#utisci .u-c:has(img[src*="milica"]) .u-t,#utisci .u-c:has(img[alt="Brankica"]) .u-t,#utisci .u-c:has(img[alt="Danica"]) .u-t,#utisci .u-c:has(img[alt="Svetlana"]) .u-t{padding:14px 20px 20px!important;height:auto!important;min-height:196px!important}
+/* 28.11 b: manje kartice (5 u redu), gusci redovi, vise prostora iznad instagrama */
+@media (min-width:861px){#utisci .u-c{flex:0 0 calc((100% - 72px)/5)!important}}
+#utisci .u-q{font-size:13px!important;line-height:1.35!important;min-height:calc(1.35em*3)!important}
+#utisci .u-by{font-size:11.5px!important;line-height:1.3!important;padding-top:8px!important}
+#utisci .u-t a.u-ig{font-size:11.5px!important;margin-top:9px!important;display:block!important}
+#utisci .u-t{min-height:168px!important;padding:12px 16px 16px!important}
+#utisci .u-c:has(img) .u-t,#utisci .u-c:has(img[alt]) .u-t{min-height:168px!important;padding:12px 16px 16px!important}
+#utisci .u-t::before{font-size:50px!important;height:20px!important;flex:0 0 20px!important;margin:0 0 6px -7px!important}
+/* 28.11 c: vraceno kao pre - tekst preko fotke (bez belog dela), cela fotka 4:5, 5 u redu */
+#utisci .u-c{position:relative!important;display:block!important;background:#2a2622!important;border-radius:8px!important;overflow:hidden!important}
+#utisci .u-c::after{display:block!important;content:""!important;position:absolute!important;left:0;right:0;bottom:0;top:auto!important;height:46%!important;background:linear-gradient(180deg,rgba(24,16,9,0),rgba(24,16,9,.6) 45%,rgba(24,16,9,.9))!important;pointer-events:none}
+#utisci .u-c:has(img) .u-t,#utisci .u-c:has(img[alt]) .u-t,#utisci .u-t{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:2;height:auto!important;min-height:0!important;padding:0 16px 14px!important;background:none!important;display:flex!important;flex-direction:column!important}
+#utisci .u-t::before{font-size:44px!important;height:16px!important;flex:0 0 16px!important;margin:0 0 4px -6px!important;color:#E8C982!important}
+#utisci .u-q{font:400 12.5px/1.3 Montserrat,Inter,sans-serif!important;color:#FBF7F0!important;min-height:0!important;flex:0 0 auto!important}
+#utisci .u-by{font:600 11px/1.3 Montserrat,Inter,sans-serif!important;color:#FBF7F0!important;margin-top:8px!important;padding-top:0!important}
+#utisci .u-by span{color:#E8C982!important}
+#utisci .u-t a.u-ig{font-size:11px!important;color:#E8C982!important;margin-top:10px!important;display:block!important}
+#utisci .u-t::before{display:none!important}
