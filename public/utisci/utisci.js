@@ -27,7 +27,7 @@
     var timer=null,paused=false,resume=0,vis=true;
     var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function auto(){
-      if(paused||!vis||rm||Date.now()<resume)return;
+      if(innerWidth>860||paused||!vis||rm||Date.now()<resume)return;
       var w=cs[0].getBoundingClientRect().width+12,end=row.scrollLeft+row.clientWidth>=row.scrollWidth-6;
       if(end)row.scrollTo({left:0,behavior:'smooth'});else row.scrollBy({left:w,behavior:'smooth'});
     }

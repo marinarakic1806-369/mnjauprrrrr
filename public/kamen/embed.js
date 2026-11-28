@@ -34,9 +34,9 @@
       X.sw=Math.min(W*0.24,H*0.34/RATIO);X.top=H*0.07;
       X.cx1=W*0.2;X.cy1=X.top+X.sw*RATIO/2;
       X.zw=Math.min(W*0.6,680);X.zl=(W-X.zw)/2;X.zTop=X.top+X.sw*RATIO+H*0.07;
-      X.ax=W/2;X.ay=H*0.4;X.wMax=W*0.62;
+      X.ax=W/2;X.ay=H*0.48;X.wMax=W*0.62;
       X.vSolo=Math.min(W*0.36,H*0.40/RV);
-      X.byA=H*0.42;X.byF=H*0.4;X.wyF=H*0.12;
+      X.byA=H*0.50;X.byF=H*0.48;X.wyF=H*0.23;
     }
     var NV=parseFloat(root.style.getPropertyValue('--navh'))||0;X.NV=NV;X.short=!wide&&(H+NV)<W*1.5;if(X.short)X.ay=H*0.28;
     L=X;
@@ -64,7 +64,7 @@
     L.bx=L.ax;L.wxF=L.ax;L.wsF=0.6;L.compact=false;
     {
       // text always sits right under the bracelet; on a short screen the title moves to the left of the bracelet
-      var gap=H*(L.wide?0.11:0.075),lh=lb.offsetHeight,bh=L.vSolo*RV;
+      var gap=H*(L.wide?0.07:0.075),lh=lb.offsetHeight,bh=L.vSolo*RV;
       var room=H*0.97-lh-gap,bot=L.byF+bh/2;
       if(bot>room||L.short){
         var need=room-H*0.1;                       // height available for the bracelet

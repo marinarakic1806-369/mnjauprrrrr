@@ -221,3 +221,10 @@
 #utisci .u-q{line-height:1.25!important}
 #utisci .u-by{margin-top:5px!important}
 #utisci .u-t a.u-ig{margin-top:1px!important;line-height:1.2!important}
+/* 28.11 e: svi tekstovi beli, bez crtice; desktop: sve kartice vidljive u 2 reda (bez klizanja i strelice), ulazak odozdo redom */
+#utisci .u-q,#utisci .u-by,#utisci .u-by span,#utisci .u-t a.u-ig{color:#fff!important}
+#utisci .u-nav{display:none!important}
+@media (min-width:861px){
+  #utisci .u-row{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;scroll-snap-type:none!important;row-gap:18px!important}
+  #utisci .u-c{flex:0 0 calc((100% - 54px)/4)!important}
+}
