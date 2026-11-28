@@ -13,13 +13,15 @@
   "@font-face{font-family:MjT;font-weight:300;font-display:swap;src:url(/fonts/montserrat-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}"+
   "@font-face{font-family:MjT;font-weight:500;font-display:swap;src:url(/fonts/montserrat-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}"+
   "@font-face{font-family:MjT;font-weight:500;font-display:swap;src:url(/fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}"+
+  "@font-face{font-family:MjS;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA}"+
+  "@font-face{font-family:MjS;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}"+
   ".mjh{position:relative;margin:-24px -16px 22px;text-align:center;overflow:hidden;background:#EFE5D6 url(/assets/site/zid-krem.jpg) center/cover;padding:0 26px 40px}"+
-  ".mjh .w{position:absolute;left:0;right:0;font:300 clamp(46px,15vw,120px)/1 MjT,Montserrat,sans-serif;letter-spacing:.05em;color:rgba(138,106,40,.2);white-space:nowrap;pointer-events:none}"+
+  ".mjh .w{position:absolute;left:0;right:0;font:400 clamp(64px,21vw,170px)/1 MjS,'Instrument Serif',serif;letter-spacing:.04em;color:rgba(138,106,40,.2);white-space:nowrap;pointer-events:none}"+
   ".mjh img{position:relative;display:block;margin:0 auto;width:auto;max-width:92%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(90,60,15,.26))}"+
   ".mjh .k{position:relative;margin-top:26px;font:500 11px MjT,Montserrat,sans-serif;letter-spacing:.28em;color:#3A2E22;text-transform:uppercase}"+
   ".mjh p{position:relative;margin:22px auto 0;font:300 15px/1.75 MjT,Montserrat,sans-serif;color:#4A4036;max-width:330px}"+
   ".mjh .c{position:relative;margin-top:22px;font:500 11px MjT,Montserrat,sans-serif;letter-spacing:.24em;color:#8A6A28;text-transform:uppercase}"+
-  "@media(min-width:861px){.mjh{margin:-24px -16px 28px;padding-bottom:52px}.mjh img{height:"+Math.round(c.h*1.2)+"px!important}.mjh .k{margin-top:34px}.mjh .w{margin-top:"+Math.round(c.wt*.2)+"px}.mjh .w{font-size:clamp(80px,9vw,150px)}.mjh p{font-size:16px;max-width:420px}}";
+  "@media(min-width:861px){.mjh{margin:-24px -16px 28px;padding-bottom:52px}.mjh img{height:"+Math.round(c.h*1.2)+"px!important}.mjh .k{margin-top:34px}.mjh .w{margin-top:"+Math.round(c.wt*.2)+"px}.mjh .w{font-size:clamp(110px,12vw,200px)}.mjh p{font-size:16px;max-width:420px}}";
   document.head.appendChild(st);}
   function go(){
     var cnt=[].slice.call(document.querySelectorAll('span')).find(function(e){return e.children.length==0&&/KOMAD/i.test(e.textContent)});
