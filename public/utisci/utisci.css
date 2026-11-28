@@ -185,3 +185,4 @@
 }
 /* telefon: kartice u klizaču su uvek tu (bez ulazne animacije), da ništa ne iskače pri listanju */
 @media (max-width:860px){#utisci .u-c.rv,#utisci .u-c.rv.in{opacity:1!important;transform:none!important;transition:none!important}}
+#utisci h2 em{color:#2A1D10!important}
