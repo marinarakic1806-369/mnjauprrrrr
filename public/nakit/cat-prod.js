@@ -17,11 +17,11 @@
     var P=window.MJ_PRODUCTS;if(!P)return;
     var hw=document.querySelector('.mjh .w');var page=hw?hw.textContent.trim():'';
     [].slice.call(document.querySelectorAll('img[src*="assets/site/"]')).forEach(function(im){
-      if(im.dataset.cp)return;var box=im.parentElement;
+      if(im.dataset.cp||im.dataset.cc||im.closest('button'))return;var box=im.parentElement;
       var src=im.getAttribute('src').split('?')[0];
       var p=P.filter(function(x){return x.img.split('?')[0]==src})[0];if(!p)return;
       var card=box.parentElement;var tx=card&&card.children[1];if(tx&&tx.classList.contains('mjt'))return;
-      if(!tx||!tx.querySelector('span'))return;
+      if(!tx||!tx.querySelector('span')||!/RSD/.test(tx.textContent))return;
       im.dataset.cp='1';
       var word=SING[p.cat.filter(function(c){return c.toLowerCase()==page.toLowerCase()})[0]||p.cat[0]]||p.cat[0];
       box.classList.add('mjp');
