@@ -1,14 +1,14 @@
 /* Kartice proizvoda u kategorijama: komad bez pozadine na svetlom zidu, bleda reč iza, bez zlatnog okvira */
 (function(){
-  var css=".mjp{container-type:inline-size;background:#EFE5D6 url(/assets/site/zid-krem.jpg) center/cover!important;box-shadow:none!important}"+
-  ".mjp .pw{position:absolute;left:0;right:0;top:41%;transform:translateY(-50%);text-align:center;font:400 21cqw/1 'Instrument Serif',Georgia,serif;letter-spacing:.02em;color:rgba(176,140,70,.34);white-space:nowrap;pointer-events:none;text-transform:uppercase}"+
-  ".mjp img.pc{position:absolute!important;left:50%;top:41%;width:auto!important;height:auto!important;max-width:74%;max-height:62%;transform:translate(-50%,-50%)!important;object-fit:contain!important;filter:drop-shadow(0 8px 12px rgba(80,55,20,.18))}"+
-  ".mjt{position:absolute;left:0;right:0;top:77%;display:grid;gap:5px;text-align:center;justify-items:center;color:#1D1A17;padding:0 8px;pointer-events:none}"+
+  var css=".mjp{container-type:inline-size;background:#EAD9CB url(/assets/site/zid-cist.jpg) center/cover!important;box-shadow:none!important}"+
+  ".mjp .pw{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;font:400 21cqw/1 'Instrument Serif',Georgia,serif;letter-spacing:.02em;color:rgba(176,140,70,.34);white-space:nowrap;pointer-events:none;text-transform:uppercase}"+
+  ".mjp img.pc{position:absolute!important;left:50%;top:36%;width:auto!important;height:auto!important;max-width:74%;max-height:54%;transform:translate(-50%,-50%)!important;object-fit:contain!important;filter:drop-shadow(0 8px 12px rgba(80,55,20,.18))}"+
+  ".mjp .band{position:absolute;left:0;right:0;bottom:0;height:13.5%;background:#F4EDE2;display:grid;place-items:center;pointer-events:none}.mjt{position:absolute;left:0;right:0;bottom:15.5%;display:grid;gap:4px;text-align:center;justify-items:center;color:#1D1A17;padding:0 8px;pointer-events:none}"+
   ".mjt .s{font:500 max(8.5px,3.6cqw)/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(29,26,23,.62)}"+
   ".mjt .n{font:500 max(10px,4.7cqw)/1.25 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}"+
   ".mjt .i{font:300 max(9.5px,4cqw)/1.4 Montserrat,sans-serif;color:rgba(29,26,23,.72)}"+
-  ".mjt .c{font:400 max(10px,3.9cqw)/1.3 Montserrat,sans-serif;letter-spacing:.08em;color:rgba(29,26,23,.7);margin-top:2px}";
-  css+="@container (max-width:260px){.mjp .pc{top:33%;max-height:47%}.mjp .pw{top:33%}.mjt{top:70%;gap:3px}}";
+  ".mjp .band .c{font:500 max(11px,3.9cqw)/1.3 Montserrat,sans-serif;letter-spacing:.14em;color:#1D1A17}";
+  css+="@container (max-width:260px){.mjp .pc{top:30%;max-height:42%}.mjp .pw{top:30%}.mjt{bottom:16.5%;gap:3px}}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var SING={Ogrlice:'Ogrlice',Narukvice:'Narukvice',Prstenje:'Prstenje','Minđuše':'Minđuše'};
   function info(p){var o=[];(p.info||[]).forEach(function(i){var k=i[0],v=i[1];
@@ -30,7 +30,8 @@
       var b=box;for(var d=0;d<4&&b;d++,b=b.parentElement){var s=b.getAttribute('style')||'';if(/197, ?160, ?89/.test(s)){b.style.border='0';b.style.padding='0';break}}
       var inf=info(p);
       tx.className='mjt';tx.removeAttribute('style');box.appendChild(tx);
-      tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span>'+(inf?'<span class="i">'+inf+'</span>':'')+'<span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
+      tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span>'+(inf?'<span class="i">'+inf+'</span>':'');
+      var bd=document.createElement('div');bd.className='band';bd.innerHTML='<span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';box.appendChild(bd);
     });
   }
   new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});

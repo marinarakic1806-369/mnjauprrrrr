@@ -2,6 +2,8 @@
 (function(){
   try{
     var q=location.search+location.hash;
+    try{var nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.name)q+=' '+nav.name;}catch(e2){}
+    if(document.referrer)q+=' '+document.referrer;
     if(/[?&#]ja\b/.test(q)){localStorage.setItem('mj-ja','1');}
     if(/[?&#]zatvori\b/.test(q)){localStorage.removeItem('mj-ja');}
     if(localStorage.getItem('mj-ja')=='1')return;
