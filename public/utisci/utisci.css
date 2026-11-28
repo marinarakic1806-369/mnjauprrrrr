@@ -228,3 +228,9 @@
   #utisci .u-row{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;scroll-snap-type:none!important;row-gap:18px!important}
   #utisci .u-c{flex:0 0 calc((100% - 54px)/4)!important}
 }
+/* 28.11 f: opet jedan red od 3 kartice, klizi sam (bez strelice) */
+@media (min-width:861px){
+  #utisci .u-row{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scrollbar-width:none;padding-bottom:6px}
+  #utisci .u-row::-webkit-scrollbar{display:none}
+  #utisci .u-c{flex:0 0 calc((100% - 36px)/3)!important;scroll-snap-align:start}
+}

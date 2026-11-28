@@ -27,13 +27,13 @@
     var timer=null,paused=false,resume=0,vis=true;
     var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function auto(){
-      if(innerWidth>860||paused||!vis||rm||Date.now()<resume)return;
+      if(paused||!vis||rm||Date.now()<resume)return;
       var w=cs[0].getBoundingClientRect().width+12,end=row.scrollLeft+row.clientWidth>=row.scrollWidth-6;
       if(end)row.scrollTo({left:0,behavior:'smooth'});else row.scrollBy({left:w,behavior:'smooth'});
     }
     ['touchstart','pointerdown','click'].forEach(function(e){row.addEventListener(e,function(){paused=true},{passive:true})});
     if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting},{threshold:.4}).observe(row)}
-    timer=setInterval(auto,3200);row.addEventListener('mouseenter',function(){paused=true});row.addEventListener('mouseleave',function(){paused=false;resume=Date.now()+2500});
+    timer=setInterval(auto,4200);row.addEventListener('mouseenter',function(){paused=true});row.addEventListener('mouseleave',function(){paused=false;resume=Date.now()+2500});
     // slike svih kartica se ucitavaju unapred (cim se sekcija priblizi), da slajd ne ceka
     function pre(){cs.forEach(function(c){var im=c.querySelector('img');if(im){im.loading='eager';im.decoding='async'}})}
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){pre();io.disconnect()}},{rootMargin:'1800px 0px'});io.observe(s)}else pre();
