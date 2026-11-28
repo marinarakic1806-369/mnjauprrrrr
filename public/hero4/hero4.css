@@ -85,3 +85,14 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   html body [data-marq]{border-bottom:0!important;height:164px!important;padding-top:10px!important}
   html body [data-sidepic]{height:calc(100svh - 72px - 164px)!important}
 }
+@media (max-width:860px){
+  html body [data-marq]{height:196px!important;padding-top:12px!important}
+  html body [data-sidepic]{height:calc(100svh - 72px - 196px)!important}
+  .mq-l1{font-size:clamp(22px,6.6vw,29px)!important}
+  .mq-pen{font-size:clamp(50px,15.5vw,68px)!important}
+  .mq-b{margin-top:10px!important}
+  html body #utisci{padding-top:128px!important}
+  html body #utisci .u-sub{margin-top:26px!important;margin-bottom:44px!important}
+  html body #mfoot{min-height:0!important;display:block!important;padding-top:6px!important}
+  html body #mfoot .f-in{align-content:start!important;margin-top:0!important}
+}
