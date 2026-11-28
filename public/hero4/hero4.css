@@ -152,3 +152,4 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   html body [data-marq]::before{background:#F8F3E8!important}
   html body [data-marq]::after{content:"";position:absolute;left:0;right:0;top:100%;height:90px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#F8F3E8,rgba(248,243,232,0))}
 }
+html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-animation:none!important}
