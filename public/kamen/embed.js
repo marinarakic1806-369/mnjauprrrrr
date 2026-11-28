@@ -35,7 +35,7 @@
       X.cx1=W*0.2;X.cy1=X.top+X.sw*RATIO/2;
       X.zw=Math.min(W*0.6,680);X.zl=(W-X.zw)/2;X.zTop=X.top+X.sw*RATIO+H*0.07;
       X.ax=W/2;X.ay=H*0.50;X.wMax=W*0.62;
-      X.vSolo=Math.min(W*0.36,H*0.35/RV);
+      X.vSolo=Math.min(W*0.42,H*0.46/RV);
       X.byA=H*0.53;X.byF=H*0.51;X.wyF=H*0.25;
     }
     var NV=parseFloat(root.style.getPropertyValue('--navh'))||0;X.NV=NV;X.short=!wide&&(H+NV)<W*1.5;if(X.short)X.ay=H*0.28;
@@ -65,6 +65,12 @@
     {
       // text always sits right under the bracelet; on a short screen the title moves to the left of the bracelet
       var gap=H*(L.wide?0.055:0.075),lh=lb.offsetHeight,bh=L.vSolo*RV;
+      if(L.wide&&!L.short){
+        // sve u sredini ekrana: narukvica + tekst + dugme kao jedna celina
+        var gh=bh+gap+lh;
+        if(gh>H*0.88){bh=H*0.88-gap-lh;L.vSolo=bh/RV;gh=H*0.88}
+        var t0=(H-gh)/2;L.byF=t0+bh/2;L.byA=L.byF+H*0.02;L.wyF=Math.max(H*0.07,t0-H*0.01);
+      }
       var room=H*0.97-lh-gap,bot=L.byF+bh/2;
       if(bot>room||L.short){
         var need=room-H*0.1;                       // height available for the bracelet
@@ -148,7 +154,7 @@
 
     // the big word: sharpens in behind, then floats up and blurs away
     var wi=still?1:eo(span(p,[.31,.47])),wo=still?1:eio(span(p,L.compact?[.46,.60]:[.62,.80]));
-    var wop=wi*(1-(L.compact?0.1:0.35)*wo),wb=(1-wi)*18+wo*1.6,wsc=mix(1,L.wsF,wo),wy=mix(L.ay,L.wyF,wo),wx=mix(L.ax,L.wxF,wo);
+    var wop=wi*(1-(L.compact?0.1:0.5)*wo),wb=(1-wi)*18+wo*1.6,wsc=mix(1,L.wsF,wo),wy=mix(L.ay,L.wyF,wo),wx=mix(L.ax,L.wxF,wo);
     word.style.opacity=wop.toFixed(3);
     word.style.transform='translate3d('+px(wx-WW/2)+','+px(wy-WH/2)+',0) scale('+wsc.toFixed(4)+')';
     word.style.filter=(wb>.05?'blur('+wb.toFixed(2)+'px) ':'')+'drop-shadow(0 2px 14px rgba(120,80,20,.22))';
