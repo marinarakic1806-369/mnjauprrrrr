@@ -45,18 +45,28 @@
     if(++tries<200)setTimeout(w,120);
   })();
 
-  // v53: ulazna animacija (redom) + skidanje navodnika iz teksta (zlatni su iznad); radi i kad React ponovo iscrta karticu
+  // ulazna animacija kao u 21st.dev komponenti: cela grupa kad udje u vidik, kartice redom (razmak 0.2s, 20px, 0.5s)
   (function(){
-    var n=0,ticks=0,io=null;
-    if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--d',(n++*0.2)+'s');e.target.classList.add('in');io.unobserve(e.target)}});n=0},{threshold:.15});
+    var ticks=0,io=null,row=null,done=false;
+    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(){
+      if(done)return;done=true;
+      [].slice.call(document.querySelectorAll('#utisci .u-c')).forEach(function(c,i){c.style.setProperty('--d',(i*0.2)+'s');c.classList.add('in')});
     }
     function scan(){
-      document.querySelectorAll('#utisci .u-c:not([data-rv])').forEach(function(c){
+      var cards=document.querySelectorAll('#utisci .u-c:not([data-rv])');
+      cards.forEach(function(c){
         c.setAttribute('data-rv','1');var im=c.querySelector('img');if(im){im.loading='eager';im.decoding='async'}
         var q=c.querySelector('.u-q');if(q)q.textContent=q.textContent.replace(/^[\u201E\u201C"]\s*/,'').replace(/\s*[\u201C\u201D"]$/,'');
-        if(io){c.classList.add('rv');io.observe(c)}
+        if(!rm&&!done)c.classList.add('rv');
       });
+      var r=document.querySelector('#utisci .u-row');
+      if(r&&r!==row&&!done){
+        row=r;
+        if(io)io.disconnect();
+        if(rm||!('IntersectionObserver' in window)){show()}
+        else{io=new IntersectionObserver(function(en){if(en[0].isIntersecting){show();io.disconnect()}},{threshold:.1});io.observe(r)}
+      }
       if(++ticks<100)setTimeout(scan,300);
     }
     scan();
