@@ -43,9 +43,9 @@
     document.getElementById('note').style.top=wide?'19.5%':'20%';
     env.style.width=px(L.bw);
     // note on the paper
-    var fs=L.bw*0.25;
+    var fs=L.bw*0.19;
     [l1,l2].forEach(function(e){e.style.fontSize=px(fs)});
-    var max=L.bw*0.59*0.94,wm=Math.max(l1.offsetWidth,l2.offsetWidth,1);
+    var max=L.bw*0.59*0.8,wm=Math.max(l1.offsetWidth,l2.offsetWidth,1);
     if(wm>max){fs=fs*max/wm;[l1,l2].forEach(function(e){e.style.fontSize=px(fs)})}
     // big word behind the bracelets
     var wf=Math.min(L.wMax/5.6,H*(L.short?0.13:(L.wide?0.14:0.2)));
