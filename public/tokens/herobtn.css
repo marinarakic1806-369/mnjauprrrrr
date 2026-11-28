@@ -1,0 +1,14 @@
+/* Dugme kao u hero: staklo, Instrument Serif, animacija zlatne trake */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/instrument-serif-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+.hb-wrap{position:relative;display:inline-block;vertical-align:middle}
+.hb-wrap canvas{position:absolute;left:-160px;top:-150px;width:calc(100% + 320px);height:calc(100% + 260px);z-index:3;pointer-events:none;filter:blur(4.5px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%)}
+.hb{position:relative!important;z-index:2;isolation:isolate;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;height:39.2px!important;min-width:136.5px;padding:0 24px!important;margin:0!important;border:0!important;border-radius:999px!important;text-decoration:none!important;cursor:pointer;
+ font:400 14px/1.1 'Instrument Serif',Georgia,serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;white-space:nowrap;color:#2A1D10!important;-webkit-appearance:none;appearance:none;
+ background:linear-gradient(180deg,rgba(255,250,240,.82),rgba(250,240,222,.55) 60%,rgba(255,250,240,.7))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(138,106,40,.18)!important;
+ transition:transform .3s,box-shadow .18s,filter .18s!important}
+.hb:hover{transform:scale(1.05)!important;color:#2A1D10!important}
+.hb.flash{filter:brightness(1.05);box-shadow:0 0 16px 3px rgba(255,251,244,.6),0 2px 8px rgba(120,86,30,.14),inset 0 0 12px 8px rgba(255,250,240,.5)!important}
+@media (prefers-reduced-motion:reduce){.hb:hover{transform:none!important}}
+.hb .lbl{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:inherit!important;padding:0!important;display:inline!important}

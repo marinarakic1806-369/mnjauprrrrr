@@ -32,7 +32,7 @@ a{color:inherit}
 .cta:focus-visible{outline:2px solid #8A6A28;outline-offset:4px}
 .cta .lbl{display:block;text-align:center;padding:0 0 0 2px;font-family:'Great Vibes',cursive;font-weight:400;font-size:25px;line-height:1.1;white-space:nowrap;color:#5A3E22}
 </style>
-<link rel="stylesheet" href="/tokens/liquid.css?v=1"></head>
+<link rel="stylesheet" href="/tokens/liquid.css?v=1"><link rel="stylesheet" href="/tokens/herobtn.css?v=2"></head>
 <body>
 <div class="bar">
   <a class="logo" href="/"><img src="/assets/site/logo.png" alt="" style="width:52px;height:52px;object-fit:contain;flex:none">Mnjauprrrrr</a>
@@ -141,7 +141,7 @@ a{color:inherit}
     </form>
     <datalist id="gradovi"></datalist>
    </div>
-   <div class="envbox"><img class="envimg" src="/assets/kamen/koverta.webp?v=1" alt="" width="900" height="1030"><div class="glassbtn pbtn" id="gb"><canvas id="gc" aria-hidden="true"></canvas><button class="cta" type="submit" form="f"><span class="lbl">Izračunaj kartu</span></button></div></div>
+   <div class="envbox"><img class="envimg" src="/assets/kamen/koverta.webp?v=1" alt="" width="900" height="1030"><div class="hb-wrap pbtn" id="gb"><button class="cta hb" type="submit" form="f"><span class="lbl">Izračunaj kartu</span></button></div></div>
   </div>
 
   <div id="rez">
@@ -168,14 +168,14 @@ a{color:inherit}
     <div class="card kcta">
       <div class="scr gtx">nabavi svoj kamen</div>
       <p class="lead" style="margin-top:8px">Kamenje i nakit koji si upravo videla su tu za tebe. Javi mi se za komad koji te zove, odgovaram lično.</p>
-      <a class="kbtn" id="upitBtn" href="mailto:marina.rakic1806@gmail.com?subject=Upit%3A%20kamen%20po%20natalu">Pošalji upit</a>
+      <a class="kbtn hb" id="upitBtn" href="mailto:marina.rakic1806@gmail.com?subject=Upit%3A%20kamen%20po%20natalu">Pošalji upit</a>
       <p class="note">Ovo je automatski izračun.</p>
     </div>
 
     <div class="card kcta soft">
       <div class="scr gtx">ovo je tek prvi korak</div>
       <p class="lead" style="margin-top:8px">U Zvezdanom krugu zajedno čitamo karte, uživo, korak po korak. Tvoj Mesec, tvoje rane, tvoja snaga. Upiši se na listu čekanja, prvih 18 dobija promo cenu&nbsp;zauvek.</p>
-      <a class="kbtn sm" href="/krug/">Upiši me na listu čekanja</a>
+      <a class="kbtn sm hb" href="/krug/">Upiši me na listu čekanja</a>
     </div>
   </div>
  </div>
@@ -337,49 +337,7 @@ function lok(i){return ['Ovnu','Biku','Blizancima','Raku','Lavu','Devici','Vagi'
 
 <script>
 (function(){var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var $=function(s){return document.querySelector(s)};
-  // liquid glass: gold strokes that follow the finger or drift on their own behind the button
-  var gb=document.getElementById('gb')||document.createElement('div'),gc=document.getElementById('gc')||document.createElement('canvas'),gx=gc.getContext('2d'),gW=0,gH=0,gOn=false,gRaf=0,gLast=0,gt=0,gp=null,gPtr=null,gPtrT=-9999;
-  function gSize(){
-    var w=gb.offsetWidth,h=gb.offsetHeight,d=Math.min(2,window.devicePixelRatio||1);
-    if(w===gW&&h===gH)return;gW=w;gH=h;gc.width=Math.round(w*d);gc.height=Math.round(h*d);gx.setTransform(d,0,0,d,0,0);
-  }
-  gb.addEventListener('pointermove',function(e){var r=gb.getBoundingClientRect();gPtr={x:e.clientX-r.left,y:e.clientY-r.top};gPtrT=performance.now()});
-  function gTick(now){
-    gRaf=0;if(!gOn)return;
-    var dt=Math.min(50,now-gLast);gLast=now;gSize();
-    gx.globalCompositeOperation='destination-out';gx.fillStyle='rgba(0,0,0,'+Math.min(1,0.045*dt/16.7).toFixed(3)+')';gx.fillRect(0,0,gW,gH);
-    var tx,ty;
-    if(gPtr&&now-gPtrT<1500){tx=gPtr.x;ty=gPtr.y}
-    else if(still){tx=null}
-    else{
-      gt+=dt/1000;
-      tx=gW/2+gW*0.42*Math.sin(gt*2.3)+gW*0.08*Math.sin(gt*5.1+1);
-      ty=gH/2+gH*0.40*Math.sin(gt*3.1+.6)+gH*0.08*Math.sin(gt*6.7);
-    }
-    if(tx!==null){
-      if(!gp)gp={x:tx,y:ty};
-      var nx=gp.x+(tx-gp.x)*0.3,ny=gp.y+(ty-gp.y)*0.3;
-      if(Math.hypot(nx-gp.x,ny-gp.y)>0.25){
-        var k=(Math.sin(gt*1.3)+1)/2,
-            c='rgba('+Math.round(196+(236-196)*k)+','+Math.round(166+(220-166)*k)+','+Math.round(104+(170-104)*k)+',.36)';
-        gx.globalCompositeOperation='source-over';gx.lineCap='round';gx.lineJoin='round';
-        gx.beginPath();gx.moveTo(gp.x,gp.y);gx.lineTo(nx,ny);
-        gx.shadowColor='rgba(232,208,150,.35)';gx.shadowBlur=14;gx.strokeStyle=c;gx.lineWidth=16;gx.stroke();
-        gx.shadowBlur=0;gx.strokeStyle='rgba(255,246,222,.22)';gx.lineWidth=4;gx.stroke();
-      }
-      gp.x=nx;gp.y=ny;
-    }
-    gRaf=requestAnimationFrame(gTick);
-  }
-  function glass(on){
-    if(on===gOn)return;gOn=on;
-    if(on){gLast=performance.now();if(!gRaf)gRaf=requestAnimationFrame(gTick)}
-    else{if(gRaf){cancelAnimationFrame(gRaf);gRaf=0}gx.clearRect(0,0,gc.width,gc.height);gp=null}
-  }
-
-
-  if('IntersectionObserver' in window&&gb.parentNode){new IntersectionObserver(function(en){glass(en[0].isIntersecting)},{threshold:.05}).observe(gb)}
 })();
 </script>
-<script src="/tokens/liquid.js?v=1"></script></body>
+<script src="/tokens/herobtn.js?v=1"></script></body>
 </html>
