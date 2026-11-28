@@ -9,7 +9,7 @@
 #mfoot .f-env img.e{display:block;width:100%;height:auto}
 #mfoot .f-paper{position:absolute;left:21%;right:21%;top:19%;height:40%;display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(2px,.6vw,6px);color:#2a2018}
 #mfoot .f-paper img{width:clamp(30px,5.2vw,48px);height:auto}
-#mfoot .f-paper .s{font:400 clamp(32px,6vw,54px)/.9 Corinthia,cursive;color:#8A6A28}
+#mfoot .f-paper .s{font:400 clamp(26px,4.4vw,40px)/1 Corinthia,cursive;color:#2A1D10;letter-spacing:.03em;word-spacing:.1em}
 #mfoot .f-paper .h{font:400 clamp(16px,2.8vw,24px)/1.1 'Instrument Serif',Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
 #mfoot .f-paper .t{font:500 clamp(9px,1.5vw,12px) Inter,sans-serif;color:#5C534A}
 #mfoot .f-paper a{font:600 clamp(9px,1.5vw,12px) Inter,sans-serif;color:#2a2018;text-decoration:none;border-bottom:1px solid #C5A059}

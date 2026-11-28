@@ -225,3 +225,6 @@
 #utisci .u-q{line-height:1.25!important}
 #utisci .u-by{margin-top:5px!important}
 #utisci .u-t a.u-ig{margin-top:1px!important;line-height:1.2!important}
+/* 28.11: uleta zdesna nalevo */
+#utisci .u-c.rv{opacity:0!important;transform:translateX(140px)!important}
+#utisci .u-c.rv.in{opacity:1!important;transform:none!important;transition:opacity .9s ease-out var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)!important}

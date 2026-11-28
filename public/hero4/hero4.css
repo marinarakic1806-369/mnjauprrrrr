@@ -50,6 +50,6 @@ h1,h2,h3{font-family:'Instrument Serif',Georgia,serif!important;font-weight:400!
 h2{font-size:46px!important}
 @media (min-width:861px){
 nav[data-nav]{grid-template-columns:1fr auto auto!important;gap:34px!important}
-nav[data-nav]>a:first-child{font-size:30px!important}
+nav[data-nav]>a:first-child{font-size:30px!important;letter-spacing:.015em}
 nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
 }
