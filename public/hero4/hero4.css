@@ -160,3 +160,8 @@ html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-anim
   html body .mq-b{margin-top:58px!important}
   html body [data-marq]{height:278px!important}
 }
+@media (max-width:860px){
+  html body #kp .beat .glassbtn{transform:translateY(36px)!important}
+  html body #utisci{padding-top:76px!important}
+  html body #mfoot{padding-top:120px!important}
+}
