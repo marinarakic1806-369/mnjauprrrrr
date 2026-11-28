@@ -74,3 +74,10 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
 @media (max-width:860px){#utisci{padding-top:56px!important}}
 @media (max-width:860px){#kp .beat .glassbtn{margin-top:60px!important;margin-bottom:30px!important}#utisci{padding-top:84px!important}}
 @media (max-width:860px){#kp .beat .glassbtn{margin-top:46px!important;margin-bottom:20px!important}#utisci{padding-top:100px!important}}
+@media (max-width:860px){
+  html body [data-marq]{height:148px!important;padding-top:8px!important}
+  html body [data-sidepic]{height:calc(100svh - 72px - 148px)!important}
+  .mq-l1{font-size:clamp(16px,4.8vw,21px)!important}
+  .mq-pen{font-size:clamp(38px,12vw,50px)!important}
+  .mq-b{margin-top:8px!important}
+}
