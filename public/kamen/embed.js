@@ -35,7 +35,7 @@
       X.cx1=W*0.2;X.cy1=X.top+X.sw*RATIO/2;
       X.zw=Math.min(W*0.6,680);X.zl=(W-X.zw)/2;X.zTop=X.top+X.sw*RATIO+H*0.07;
       X.ax=W/2;X.ay=H*0.50;X.wMax=W*0.62;
-      X.vSolo=Math.min(W*0.42,H*0.46/RV);
+      X.vSolo=Math.min(W*0.46,H*0.53/RV);
       X.byA=H*0.53;X.byF=H*0.51;X.wyF=H*0.25;
     }
     var NV=parseFloat(root.style.getPropertyValue('--navh'))||0;X.NV=NV;X.short=!wide&&(H+NV)<W*1.5;if(X.short)X.ay=H*0.28;
@@ -64,12 +64,12 @@
     L.bx=L.ax;L.wxF=L.ax;L.wsF=0.6;L.compact=false;
     {
       // text always sits right under the bracelet; on a short screen the title moves to the left of the bracelet
-      var gap=H*(L.wide?0.055:0.075),lh=lb.offsetHeight,bh=L.vSolo*RV;
+      var gap=H*(L.wide?0.055:0.075),lh=lb.offsetHeight-(L.wide?H*0.05:0),bh=L.vSolo*RV;
       if(L.wide&&!L.short){
         // sve u sredini ekrana: narukvica + tekst + dugme kao jedna celina
-        var ex=H*0.09,gh=bh+gap+lh+ex;
-        if(gh>H*0.9){bh=H*0.9-gap-lh-ex;L.vSolo=bh/RV;gh=H*0.9}
-        var t0=Math.max((H-gh)/2+ex*0.55,H*0.13);L.byF=t0+bh/2;L.byA=L.byF+H*0.02;L.wyF=Math.max(H*0.07,t0-H*0.01);
+        var ex=H*0.03,gh=bh+gap+lh+ex;
+        if(gh>H*0.93){bh=H*0.93-gap-lh-ex;L.vSolo=bh/RV;gh=H*0.93}
+        var t0=Math.max((H-gh)/2+ex,H*0.15);L.byF=t0+bh/2;L.byA=L.byF+H*0.02;L.wyF=Math.max(H*0.07,t0-H*0.01);
       }
       var room=H*0.97-lh-gap,bot=L.byF+bh/2;
       if(bot>room||L.short){
@@ -84,6 +84,7 @@
           L.wyF=Math.max(H*0.07,L.byF-bh/2-H*0.06);
         }
       }
+      if(L.wide&&!L.compact){var nt=H*0.12,ob=L.byF+bh/2;if(L.byF-bh/2<nt){bh=ob-nt;L.vSolo=bh/RV;L.byF=nt+bh/2;L.byA=L.byF+H*0.02;c0.style.width=px(L.vSolo)}}
       var tp=L.byF+bh/2+gap;
       beats.forEach(function(x){x.style.top=px(tp)});
       beats[0].style.top=px(tp+H*0.07);
@@ -158,7 +159,7 @@
     cam.style.transform='scale('+z.toFixed(4)+')';
 
     // the big word: sharpens in behind, then floats up and blurs away
-    var wi=still?1:eo(span(p,[.31,.47])),wo=still?1:eio(span(p,L.compact?[.46,.60]:[.62,.80]));
+    var wi=still?1:eo(span(p,[.31,.47])),wo=still?1:eio(span(p,L.compact?[.46,.60]:[.50,.61]));
     var wop=wi*(1-(L.compact?0.1:0.5)*wo),wb=(1-wi)*18+wo*1.6,wsc=mix(1,L.wsF,wo),wy=mix(L.ay,L.wyF,wo),wx=mix(L.ax,L.wxF,wo);
     word.style.opacity=wop.toFixed(3);
     word.style.transform='translate3d('+px(wx-WW/2)+','+px(wy-WH/2)+',0) scale('+wsc.toFixed(4)+')';
