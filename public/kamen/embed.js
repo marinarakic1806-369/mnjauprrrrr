@@ -67,9 +67,9 @@
       var gap=H*(L.wide?0.055:0.075),lh=lb.offsetHeight,bh=L.vSolo*RV;
       if(L.wide&&!L.short){
         // sve u sredini ekrana: narukvica + tekst + dugme kao jedna celina
-        var gh=bh+gap+lh;
-        if(gh>H*0.88){bh=H*0.88-gap-lh;L.vSolo=bh/RV;gh=H*0.88}
-        var t0=(H-gh)/2;L.byF=t0+bh/2;L.byA=L.byF+H*0.02;L.wyF=Math.max(H*0.07,t0-H*0.01);
+        var ex=H*0.09,gh=bh+gap+lh+ex;
+        if(gh>H*0.9){bh=H*0.9-gap-lh-ex;L.vSolo=bh/RV;gh=H*0.9}
+        var t0=Math.max((H-gh)/2+ex*0.55,H*0.13);L.byF=t0+bh/2;L.byA=L.byF+H*0.02;L.wyF=Math.max(H*0.07,t0-H*0.01);
       }
       var room=H*0.97-lh-gap,bot=L.byF+bh/2;
       if(bot>room||L.short){
