@@ -81,3 +81,7 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   .mq-pen{font-size:clamp(38px,12vw,50px)!important}
   .mq-b{margin-top:8px!important}
 }
+@media (max-width:860px){
+  html body [data-marq]{border-bottom:0!important;height:164px!important;padding-top:10px!important}
+  html body [data-sidepic]{height:calc(100svh - 72px - 164px)!important}
+}
