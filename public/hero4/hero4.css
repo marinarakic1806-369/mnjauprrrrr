@@ -119,3 +119,5 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   html body [data-sidepic]{height:calc(100svh - 72px - 250px)!important}
   .mq-b{margin-top:44px!important}
 }
+@media (max-width:860px){html body [data-marq]{background:linear-gradient(180deg,#FAF6EE 0,#F8F2E8 70%,#F6EFE4 100%)!important}
+  #kp #stage::after{background:linear-gradient(180deg,#F6EFE4 0,rgba(246,239,228,.75) 35%,rgba(246,239,228,0) 100%)!important}}
