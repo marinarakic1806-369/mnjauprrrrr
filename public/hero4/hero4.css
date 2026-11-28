@@ -125,3 +125,13 @@ nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
   html body [data-marq]{background-color:#F9F4EA!important}
   #kp #stage::after{background:linear-gradient(180deg,#F9F4EA 0,rgba(249,244,234,.7) 40%,rgba(249,244,234,0) 100%)!important;height:90px!important}
 }
+/* traka nije box: ista leopard pozadina kao Kamen po natalu, bez ivica i bez ravne boje */
+@media (max-width:860px){
+  html body [data-marq]{background-color:transparent!important;position:relative!important;isolation:isolate;overflow:visible!important;border:0!important}
+  html body [data-marq]::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;background:linear-gradient(rgba(244,237,226,.3),rgba(244,237,226,.3)),url("/assets/kamen/pozadina.jpg?v=1") center top/cover no-repeat,#EDE4D6}
+  #kp #stage::after{display:none!important}
+}
+@media (max-width:860px){
+  html body [data-marq]{background-color:#EDE5DB!important}
+  html body [data-marq]::before{-webkit-mask-image:linear-gradient(#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(#000 0,#000 72%,transparent 100%)}
+}
