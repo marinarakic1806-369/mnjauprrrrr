@@ -165,3 +165,7 @@ html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-anim
   html body #utisci{padding-top:76px!important}
   html body #mfoot{padding-top:120px!important}
 }
+@media (max-width:860px){
+  html body .mq-b .hb,html body #kp .cta{width:158px!important;height:44px!important;font-size:13px!important}
+  html body #kp .cta .lbl{font-size:13px!important}
+}
