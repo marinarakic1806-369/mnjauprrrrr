@@ -53,3 +53,10 @@ html.mj-print .mj-wide-clear{background:transparent!important}
 #mfoot{padding-top:clamp(16px,2.2vw,32px)!important}
 @media (max-width:860px){#mfoot{padding-top:44px!important}}
 @media (min-width:861px){#mfoot .f-in{margin-top:-56px}}
+/* telefon (iOS): drop-shadow filter na velikoj slici pravi vidljiv pravougaonik, pa je senka obicna meka elipsa */
+@media (max-width:860px){
+  #mfoot .f-env{filter:none!important}
+  #mfoot .f-env::before{content:"";position:absolute;left:6%;right:6%;bottom:-1%;height:11%;background:rgba(60,40,15,.42);filter:blur(22px);border-radius:50%;z-index:0;pointer-events:none}
+  #mfoot .f-env img.e,#mfoot .f-env .f-paper{position:relative;z-index:1}
+  #mfoot .f-env .f-paper{position:absolute}
+}

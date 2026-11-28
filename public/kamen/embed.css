@@ -77,3 +77,6 @@ html.mj-print #kp #stage::before{display:none!important}
 #kp #note .gold{color:#4A4038!important;-webkit-text-fill-color:#4A4038!important}
 /* dugme nize, na sredinu prostora ispod teksta */
 #kp .glassbtn{margin-top:clamp(28px,3.4vw,52px)!important}
+/* dugme iste sirine kao u hero (136.5px) */
+#kp .cta{width:136.5px!important;min-width:0!important;padding:0 4px!important}
+#kp .cta .lbl{font-size:11.5px!important;letter-spacing:.07em!important;text-indent:.07em!important}
