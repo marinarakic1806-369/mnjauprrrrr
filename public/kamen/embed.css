@@ -75,3 +75,5 @@ html.mj-print #kp #stage::before{display:none!important}
 #kp .cta{transition:transform .3s,box-shadow .18s,filter .18s!important}
 /* slova na papiru jaca */
 #kp #note .gold{color:#4A4038!important;-webkit-text-fill-color:#4A4038!important}
+/* dugme nize, na sredinu prostora ispod teksta */
+#kp .glassbtn{margin-top:clamp(28px,3.4vw,52px)!important}

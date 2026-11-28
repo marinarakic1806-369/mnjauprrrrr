@@ -236,3 +236,5 @@
 }
 /* 28.11: "svoj kamen" manji */
 #utisci h2 em{font-size:1.1em!important}
+/* 28.11 g: citati poravnati odozgo (jednoredni isto kao dvoredni), ime i Instagram ostaju */
+#utisci .u-q{min-height:calc(1.25em*2)!important;flex:0 0 auto!important}
