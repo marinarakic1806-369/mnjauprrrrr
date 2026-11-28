@@ -53,3 +53,13 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
   window.addEventListener('load',scan);
 })();
+/* bljesak pri dodiru: svako dugme .hb i dugme u Kamen po natalu */
+(function(){
+  var T=null;
+  function hit(e){
+    var b=e.target.closest&&e.target.closest('.hb,#kp .cta');if(!b)return;
+    b.classList.add('flash','tapflash');clearTimeout(b._ft);b._ft=setTimeout(function(){b.classList.remove('flash','tapflash')},560);
+  }
+  document.addEventListener('pointerdown',hit,{passive:true});
+  document.addEventListener('touchstart',hit,{passive:true});
+})();

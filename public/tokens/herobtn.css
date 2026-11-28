@@ -13,3 +13,4 @@
 @media (prefers-reduced-motion:reduce){.hb:hover{transform:none!important}}
 .hb .lbl{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:inherit!important;padding:0!important;display:inline!important}
 .hb-wrap canvas{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 calc(100% - 150px),transparent calc(100% - 108px))!important;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 calc(100% - 150px),transparent calc(100% - 108px))!important}
+.hb.tapflash,#kp .cta.tapflash{filter:brightness(1.12)!important;box-shadow:0 0 26px 8px rgba(255,236,190,.95),0 0 12px 2px rgba(232,201,130,.9),0 2px 8px rgba(120,86,30,.14),inset 0 0 14px 9px rgba(255,255,255,.85)!important}
