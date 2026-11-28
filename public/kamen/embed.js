@@ -93,42 +93,47 @@
 
   // liquid glass: gold strokes that follow the finger or drift on their own behind the button
   var gb=document.getElementById('gb')||document.createElement('div'),gc=document.getElementById('gc')||document.createElement('canvas'),gx=gc.getContext('2d'),gW=0,gH=0,gOn=false,gRaf=0,gLast=0,gt=0,gp=null,gPtr=null,gPtrT=-9999;
-  function gSize(){
-    var w=gb.offsetWidth,h=gb.offsetHeight,d=Math.min(2,window.devicePixelRatio||1);
-    if(w===gW&&h===gH)return;gW=w;gH=h;gc.width=Math.round(w*d);gc.height=Math.round(h*d);gx.setTransform(d,0,0,d,0,0);
-  }
-  gb.addEventListener('pointermove',function(e){var r=gb.getBoundingClientRect();gPtr={x:e.clientX-r.left,y:e.clientY-r.top};gPtrT=performance.now()});
+  // isto staklo i animacija kao dugme u hero (dim-zmija oko dugmeta i blink)
+  var gL=160,gT=150,gbw=0,gbh=0,gStart=0,gF=null,gIn=false,gFlT=0,gLastFl=0,gCta=gb.querySelector('.cta');
+  var WP=[[1.25,-2.6],[0.95,-1.7],[0.6,-0.95],[0.2,-0.3],[-0.3,0.4],[-0.8,0.85],[-1.05,0.05],[-0.75,-0.85],[-0.2,-0.5],[0.1,0.05],[0.6,0.8],[1.05,0.1],[0.75,-0.85],[0.15,-0.55],[-0.2,0.0],[-0.6,0.6],[-0.9,0.1],[-0.6,-0.7],[-0.1,-0.3],[0.3,0.2],[0.8,0.9],[1.1,0.3]];
+  var gDUR=7,gPAUSE=1.2;
+  function cr(p0,p1,p2,p3,u){var u2=u*u,u3=u2*u;return .5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3)}
+  function gAt(q){var n=WP.length-1,f=Math.max(0,Math.min(.9999,q))*n,i=Math.floor(f),u=f-i;var P=function(k){return WP[Math.max(0,Math.min(n,k))]};
+    return {x:gbw*cr(P(i-1)[0],P(i)[0],P(i+1)[0],P(i+2)[0],u),y:gbh*cr(P(i-1)[1],P(i)[1],P(i+1)[1],P(i+2)[1],u)}}
+  function gSize(){var w=gc.offsetWidth,h=gc.offsetHeight,d=Math.min(2,window.devicePixelRatio||1);gbw=gCta.offsetWidth;gbh=gCta.offsetHeight;if(w===gW&&h===gH)return;gW=w;gH=h;gc.width=Math.round(w*d);gc.height=Math.round(h*d);gx.setTransform(d,0,0,d,0,0)}
+  gb.addEventListener('pointermove',function(e){var r=gc.getBoundingClientRect();gPtr={x:(e.clientX-r.left)*(gc.offsetWidth/r.width),y:(e.clientY-r.top)*(gc.offsetHeight/r.height)};gPtrT=performance.now()});
   function gTick(now){
     gRaf=0;if(!gOn)return;
     var dt=Math.min(50,now-gLast);gLast=now;gSize();
-    gx.globalCompositeOperation='destination-out';gx.fillStyle='rgba(0,0,0,'+Math.min(1,0.045*dt/16.7).toFixed(3)+')';gx.fillRect(0,0,gW,gH);
-    var tx,ty;
-    if(gPtr&&now-gPtrT<1500){tx=gPtr.x;ty=gPtr.y}
-    else if(still){tx=null}
-    else{
-      gt+=dt/1000;
-      tx=gW/2+gW*0.42*Math.sin(gt*2.3)+gW*0.08*Math.sin(gt*5.1+1);
-      ty=gH/2+gH*0.40*Math.sin(gt*3.1+.6)+gH*0.08*Math.sin(gt*6.7);
-    }
-    if(tx!==null){
-      if(!gp)gp={x:tx,y:ty};
-      var nx=gp.x+(tx-gp.x)*0.3,ny=gp.y+(ty-gp.y)*0.3;
-      if(Math.hypot(nx-gp.x,ny-gp.y)>0.25){
-        var k=(Math.sin(gt*1.3)+1)/2,
-            c='rgba('+Math.round(196+(236-196)*k)+','+Math.round(166+(220-166)*k)+','+Math.round(104+(170-104)*k)+',.36)';
+    if(!gW){gRaf=requestAnimationFrame(gTick);return}
+    if(!gStart)gStart=now;
+    var cx=gL+gbw/2,cy=gT+gbh/2,tx,ty,live=false;
+    gx.globalCompositeOperation='destination-out';gx.fillStyle='rgba(0,0,0,'+Math.min(1,0.026*dt/16.7).toFixed(3)+')';gx.fillRect(0,0,gW,gH);
+    if(gPtr&&now-gPtrT<1500){tx=gPtr.x;ty=gPtr.y;live=true}
+    else if(!still){var ph=((now-gStart)/1000)%(gDUR+gPAUSE);if(ph<gDUR){var q=gAt(ph/gDUR);tx=cx+q.x;ty=cy+q.y;live=true}}
+    if(!gF)gF=[0,1,2].map(function(){return {x:cx+gbw*1.25,y:cy-gbh*2.6,px:0,py:0,ok:false}});
+    var rates=[.26,.17,.11],wid=[26,34,22],al=[.34,.22,.18];
+    if(live){
+      for(var i=0;i<3;i++){
+        var f=gF[i];f.px=f.x;f.py=f.y;
+        var ox=i===0?0:(i===1?-gbw*0.07:gbw*0.06),oy=i===0?0:(i===1?gbh*0.12:-gbh*0.1);
+        f.x+=(tx+ox-f.x)*rates[i];f.y+=(ty+oy-f.y)*rates[i];
+        if(!f.ok){f.px=f.x;f.py=f.y;f.ok=true}
         gx.globalCompositeOperation='source-over';gx.lineCap='round';gx.lineJoin='round';
-        gx.beginPath();gx.moveTo(gp.x,gp.y);gx.lineTo(nx,ny);
-        gx.shadowColor='rgba(232,208,150,.35)';gx.shadowBlur=14;gx.strokeStyle=c;gx.lineWidth=16;gx.stroke();
-        gx.shadowBlur=0;gx.strokeStyle='rgba(255,246,222,.22)';gx.lineWidth=4;gx.stroke();
+        gx.beginPath();gx.moveTo(f.px,f.py);gx.lineTo(f.x,f.y);
+        gx.strokeStyle='rgba(226,206,160,'+al[i]+')';gx.lineWidth=wid[i];gx.stroke();
+        if(i===0){gx.strokeStyle='rgba(252,244,224,.45)';gx.lineWidth=10;gx.stroke()}
       }
-      gp.x=nx;gp.y=ny;
-    }
+      var hx=gF[0].x-gL,hy=gF[0].y-gT,nowIn=hx>gbw*0.05&&hx<gbw*0.95&&hy>gbh*0.1&&hy<gbh*0.9;
+      if(nowIn&&!gIn&&now-gLastFl>3500){gLastFl=now;gCta.classList.add('flash');clearTimeout(gFlT);gFlT=setTimeout(function(){gCta.classList.remove('flash')},420)}
+      gIn=nowIn
+    }else{gF.forEach(function(f){f.ok=false;f.x=cx+gbw*1.25;f.y=cy-gbh*2.6})}
     gRaf=requestAnimationFrame(gTick);
   }
   function glass(on){
     if(on===gOn)return;gOn=on;
     if(on){gLast=performance.now();if(!gRaf)gRaf=requestAnimationFrame(gTick)}
-    else{if(gRaf){cancelAnimationFrame(gRaf);gRaf=0}gx.clearRect(0,0,gc.width,gc.height);gp=null}
+    else{if(gRaf){cancelAnimationFrame(gRaf);gRaf=0}gx.clearRect(0,0,gc.width,gc.height);gF=null;gStart=0}
   }
 
   var lastCta=-1;

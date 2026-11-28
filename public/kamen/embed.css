@@ -68,3 +68,10 @@ html.mj-print #kp #stage::before{display:none!important}
  box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(138,106,40,.18)!important}
 #kp .cta:hover{transform:scale(1.05)!important}
 #kp .cta .lbl{font:400 14px/1.1 'Instrument Serif',Georgia,serif!important;letter-spacing:.12em!important;text-indent:.12em;text-transform:uppercase;color:#2A1D10!important;padding:0!important;position:relative;top:1.5px}
+/* 28.11: dugme + staklo animacija identicni kao u hero */
+#kp .glassbtn{padding:0!important;margin:12px 0 0!important;display:inline-block}
+#kp .glassbtn canvas{inset:auto!important;left:-160px!important;top:-150px!important;width:calc(100% + 320px)!important;height:calc(100% + 260px)!important;z-index:3;filter:blur(4.5px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%)!important}
+#kp .cta.flash{filter:brightness(1.05);box-shadow:0 0 16px 3px rgba(255,251,244,.6),0 2px 8px rgba(120,86,30,.14),inset 0 0 12px 8px rgba(255,250,240,.5)!important}
+#kp .cta{transition:transform .3s,box-shadow .18s,filter .18s!important}
+/* slova na papiru jaca */
+#kp #note .gold{color:#4A4038!important;-webkit-text-fill-color:#4A4038!important}

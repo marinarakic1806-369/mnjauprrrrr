@@ -234,3 +234,5 @@
   #utisci .u-row::-webkit-scrollbar{display:none}
   #utisci .u-c{flex:0 0 calc((100% - 36px)/3)!important;scroll-snap-align:start}
 }
+/* 28.11: "svoj kamen" manji */
+#utisci h2 em{font-size:1.1em!important}
