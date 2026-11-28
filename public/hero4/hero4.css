@@ -53,3 +53,13 @@ nav[data-nav]{grid-template-columns:1fr auto auto!important;gap:34px!important}
 nav[data-nav]>a:first-child{font-size:30px!important;letter-spacing:.015em}
 nav[data-nav]>a:first-child img{width:42px!important;height:42px!important}
 }
+/* 28.11 telefon: novi fontovi u hero traci, manji logo */
+@media (max-width:860px){
+  nav[data-nav]>a:first-child{font-size:28px!important;letter-spacing:.015em}
+  .mq-l1{font:400 clamp(20px,6vw,26px)/1.1 'Instrument Serif',Georgia,serif!important;letter-spacing:.04em!important;color:#54402F!important}
+  .mq-pen{font:400 clamp(46px,14.5vw,62px)/1.05 'WindSong',cursive!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#54402F!important;color:#54402F!important;-webkit-text-stroke:0!important}
+  #kp .beat .glassbtn{margin-top:42px!important;margin-bottom:22px!important}
+  #utisci{padding-top:calc(var(--u-pt,0px) + 36px)!important}
+  #utisci .u-c.rv{opacity:0!important;transform:translateY(20px)!important}
+  #utisci .u-c.rv.in{opacity:1!important;transform:none!important;transition:opacity .5s ease-out var(--d,0s),transform .5s ease-out var(--d,0s)!important}
+}
