@@ -156,3 +156,7 @@ html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-anim
 @media (max-width:860px){
   html body [data-sidepic]{height:calc(100svh - 72px - 130px)!important}
 }
+@media (max-width:860px){
+  html body .mq-b{margin-top:58px!important}
+  html body [data-marq]{height:278px!important}
+}
