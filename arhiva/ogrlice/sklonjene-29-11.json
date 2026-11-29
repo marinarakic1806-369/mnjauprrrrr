@@ -94,21 +94,6 @@
   ]
  },
  {
-  "id": "sampanj-kristali",
-  "name": "Ogrlica Šampanj kristali",
-  "stone": "Šampanj Kristali",
-  "kamen": "Kristali boje šampanjca",
-  "mat": "Zlatni Hirurški Čelik",
-  "cat": [
-   "Ogrlice"
-  ],
-  "el": null,
-  "price": 2700,
-  "img": "assets/site/p-ogrlica-sampanj-kristali.jpg",
-  "badge": "Novo",
-  "opis": "Niz brušenih kristala boje šampanjca koji hvataju svako svetlo, između zlatne kockice i crnog kamenčića. Za male svečane trenutke, svakog dana."
- },
- {
   "id": "suza",
   "name": "Ogrlica Suza",
   "stone": "Češki Kristal",
