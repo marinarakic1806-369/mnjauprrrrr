@@ -107,5 +107,104 @@
   "img": "assets/site/p-ogrlica-sampanj-kristali.jpg",
   "badge": "Novo",
   "opis": "Niz brušenih kristala boje šampanjca koji hvataju svako svetlo, između zlatne kockice i crnog kamenčića. Za male svečane trenutke, svakog dana."
+ },
+ {
+  "id": "suza",
+  "name": "Ogrlica Suza",
+  "stone": "Češki Kristal",
+  "kamen": "Češki kristal",
+  "mat": "Zlatni Hirurški Čelik",
+  "cat": [
+   "Ogrlice"
+  ],
+  "el": "Voda",
+  "price": 2700,
+  "img": "assets/site/p-ogrlica-suza.jpg",
+  "vid": "assets/site/p-ogrlica-suza.mp4",
+  "badge": "Novo",
+  "opis": "Velika suza kristala koja preliva sve boje svetla, sa dva sitna kristala boje šampanjca ispod. Za emocije koje se ne kriju i lepotu koja sija iz dubine.",
+  "info": [
+   [
+    "Dužina lanca",
+    "Mogućnost izbora dužine"
+   ]
+  ]
+ },
+ {
+  "id": "lav",
+  "name": "Ogrlica Lav",
+  "stone": "Zeleni Aventurin",
+  "cat": [
+   "Ogrlice"
+  ],
+  "el": "Vatra",
+  "price": 3500,
+  "img": "assets/site/aventurin-lav.jpg",
+  "opis": "Hirurški čelik i Zeleni Aventurin. Zeleni kamenovi povezuju se sa srčanom čakrom, a Lav vlada srcem. Zeleni Aventurin, kamen srca i sreće, za znak kojim vlada srce.",
+  "info": [
+   [
+    "Veličina priveska",
+    "3 cm"
+   ],
+   [
+    "Dužina lanca",
+    "43 cm (mogućnost izbora dužine)"
+   ]
+  ]
+ },
+ {
+  "id": "krug",
+  "name": "Crni Ahat komplet",
+  "stone": "Crni Ahat",
+  "cat": [
+   "Ogrlice",
+   "Prstenje"
+  ],
+  "el": "Zemlja",
+  "price": 5500,
+  "img": "assets/site/komplet.jpg",
+  "opis": "Crni Ahat, kamen zaštite i snage. Za mir koji te čuva i tlo koje te drži.",
+  "info": [
+   [
+    "Veličina kamena na prstenu",
+    "3 cm"
+   ],
+   [
+    "Veličina priveska",
+    "4 cm"
+   ],
+   [
+    "Dužina lanca",
+    "Mogućnost izbora dužine"
+   ]
+  ]
+ },
+ {
+  "id": "azurna-kap",
+  "name": "Ogrlica Azurna kap",
+  "stone": "Plavo Staklo · Kristal",
+  "kamen": "Plavo staklo · Kristal",
+  "mat": "Zlatni Hirurški Čelik",
+  "cat": [
+   "Ogrlice"
+  ],
+  "el": "Voda",
+  "price": 3500,
+  "img": "assets/site/p-ogrlica-azurna-kap.jpg",
+  "badge": "Novo",
+  "opis": "Kap Kristala boje mora i azurno Plavo Staklo na zlatnom lančiću. Za mir koji teče i lakoću koja ostaje.",
+  "rel": [
+   "mindjuse-azurna"
+  ],
+  "info": [
+   [
+    "Veličina priveska",
+    "2 cm"
+   ],
+   [
+    "Dužina lanca",
+    "Mogućnost izbora dužine"
+   ]
+  ]
  }
 ]
