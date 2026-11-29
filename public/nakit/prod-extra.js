@@ -15,8 +15,8 @@
   ".mjzw.on img{transition:transform .08s linear}"+
   /* tipografija */
   "body.mjluxp .mjkick{font:400 11px Montserrat,sans-serif!important;letter-spacing:.26em!important;text-transform:uppercase;color:rgba(29,26,23,.55)!important}"+
-  "body.mjluxp h2.mjh2{font:400 26px/1.3 Montserrat,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase;color:#1D1A17!important}"+
-  "body.mjluxp h1{font:400 34px/1.2 Montserrat,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase;color:#1D1A17!important;margin:0!important}"+
+  "body.mjluxp h2.mjh2{font:400 48px/1.15 'Instrument Serif',Georgia,serif!important;letter-spacing:.02em!important;text-transform:none;color:#1D1A17!important}"+
+  "body.mjluxp h1{font:400 54px/1.1 'Instrument Serif',Georgia,serif!important;letter-spacing:.04em!important;text-transform:uppercase;color:#1D1A17!important;margin:0!important}"+
   "body.mjluxp .mjcena{font:400 19px Montserrat,sans-serif!important;letter-spacing:.08em;color:#1D1A17!important}"+
   "body.mjluxp .mjopis{font:300 17px/1.8 Montserrat,sans-serif!important;color:rgba(29,26,23,.9)!important;max-width:470px}"+
   "body.mjluxp .mjtab{border-top:1px solid rgba(29,26,23,.14)!important}"+
