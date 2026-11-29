@@ -1,14 +1,14 @@
 /* Kartice proizvoda u kategorijama: komad bez pozadine na svetlom zidu, bleda reč iza, bez zlatnog okvira */
 (function(){
   var css=".mjp{container-type:inline-size;background:#EAD9CB url(/assets/site/zid-cist.jpg) center/cover!important;box-shadow:none!important}"+
-  ".mjp .pw{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;font:400 21cqw/1 'Instrument Serif',Georgia,serif;letter-spacing:.02em;color:rgba(176,140,70,.34);white-space:nowrap;pointer-events:none;text-transform:uppercase}"+
+  ".mjp .pw{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;font:400 25cqw/1 'Instrument Serif',Georgia,serif;letter-spacing:.02em;color:rgba(178,146,82,.30);white-space:nowrap;pointer-events:none;text-transform:uppercase}"+
   ".mjp img.pc{position:absolute!important;left:50%;top:36%;width:auto!important;height:auto!important;max-width:74%;max-height:54%;transform:translate(-50%,-50%)!important;object-fit:contain!important;filter:drop-shadow(0 8px 12px rgba(80,55,20,.18))}"+
-  ".mjp .band{position:absolute;left:0;right:0;bottom:0;height:13.5%;background:#F4EDE2;display:grid;place-items:center;pointer-events:none}.mjt{position:absolute;left:0;right:0;bottom:15.5%;display:grid;gap:4px;text-align:center;justify-items:center;color:#1D1A17;padding:0 8px;pointer-events:none}"+
+  ".mjp .band{position:absolute;left:0;right:0;bottom:0;height:13.5%;background:#F4EDE2;display:grid;place-items:center;pointer-events:none}.mjt{position:absolute;left:0;right:0;top:67%;align-content:start;display:grid;gap:4px;text-align:center;justify-items:center;color:#1D1A17;padding:0 8px;pointer-events:none}"+
   ".mjt .s{font:500 max(8.5px,3.6cqw)/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(29,26,23,.62)}"+
   ".mjt .n{font:500 max(10px,4.7cqw)/1.25 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase}"+
   ".mjt .i{font:300 max(9.5px,4cqw)/1.4 Montserrat,sans-serif;color:rgba(29,26,23,.72)}"+
   ".mjp .band .c{font:500 max(11px,3.9cqw)/1.3 Montserrat,sans-serif;letter-spacing:.14em;color:#1D1A17}";
-  css+="@container (max-width:260px){.mjp .pc{top:30%;max-height:42%}.mjp .pw{top:30%}.mjt{bottom:16.5%;gap:3px}}";
+  css+="@container (max-width:260px){.mjp .pc{top:30%;max-height:42%}.mjp .pw{top:30%}.mjt{top:63%;gap:3px}}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var SING={Ogrlice:'Ogrlice',Narukvice:'Narukvice',Prstenje:'Prstenje','Minđuše':'Minđuše'};
   function info(p){var o=[];(p.info||[]).forEach(function(i){var k=i[0],v=i[1];
