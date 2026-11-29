@@ -27,9 +27,8 @@
       im.className='pc';im.removeAttribute('srcset');
       /* skloni zlatni ram oko kartice */
       var b=box;for(var d=0;d<4&&b;d++,b=b.parentElement){var s=b.getAttribute('style')||'';if(/197, ?160, ?89/.test(s)){b.style.border='0';b.style.padding='0';break}}
-      var inf=info(p);
       tx.className='mjt';tx.removeAttribute('style');
-      tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span>'+(inf?'<span class="i">'+inf+'</span>':'')+'<span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
+      tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span><span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
     });
   }
   new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});
