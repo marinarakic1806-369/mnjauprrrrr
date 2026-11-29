@@ -7,7 +7,7 @@
   "body.mjluxp .mj-leopard{display:none!important}"+
   "body.mjluxp [style*=\"background-image\"]:not(img):not(.mjzw){background-image:none!important}"+
   /* dugme Posalji upit: jednostavno, Montserrat */
-  "body.mjluxp a.mjbtn,body.mjluxp .mjbtn{border-radius:0!important;background:#1D1A17!important;color:#F4EDE2!important;border:0!important;height:50px!important;padding:0 34px!important;font:500 11px Montserrat,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important}"+
+  "body.mjluxp a.mjbtn,body.mjluxp .mjbtn{border-radius:0!important;background:#E5D7CC!important;color:#1D1A17!important;border:0!important;height:50px!important;padding:0 34px!important;font:500 11px Montserrat,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important}"+
   "body.mjluxp a.mjbtn *{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important}"+
   /* slika bez rama i senke */
   ".mjzw{overflow:hidden;border:0!important;padding:0!important;box-shadow:none!important;background:#F4EDE2}"+
@@ -17,15 +17,15 @@
   "body.mjluxp .mjkick{font:400 11px Montserrat,sans-serif!important;letter-spacing:.26em!important;text-transform:uppercase;color:rgba(29,26,23,.55)!important}"+
   "body.mjluxp h1{font:400 34px/1.2 Montserrat,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase;color:#1D1A17!important;margin:0!important}"+
   "body.mjluxp .mjcena{font:400 19px Montserrat,sans-serif!important;letter-spacing:.08em;color:#1D1A17!important}"+
-  "body.mjluxp .mjopis{font:300 15px/1.75 Montserrat,sans-serif!important;color:rgba(29,26,23,.78)!important;max-width:460px}"+
+  "body.mjluxp .mjopis{font:300 17px/1.8 Montserrat,sans-serif!important;color:rgba(29,26,23,.9)!important;max-width:470px}"+
   "body.mjluxp .mjtab{border-top:1px solid rgba(29,26,23,.14)!important}"+
   "body.mjluxp .mjtab *{font-family:Montserrat,sans-serif!important}"+
   "body.mjluxp .mjtab>div{border-bottom:1px solid rgba(29,26,23,.09)!important}"+
   /* oznake i zlatni detalji dole */
   "body.mjluxp .mjchips{display:none!important}"+
-  ".mjkamlink{display:block;margin-top:4px;font:400 11px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;text-decoration:none;border-bottom:1px solid rgba(29,26,23,.35);padding-bottom:5px;width:fit-content}"+
+  ".mjkamlink{display:block;margin-top:6px;font:500 12px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;text-decoration:none;border-bottom:1px solid rgba(29,26,23,.55);padding-bottom:5px;width:fit-content}"+
   ".mjkamlink:hover{border-color:#1D1A17}"+
-  ".mjkamtxt{font:300 14px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.7);max-width:420px;margin:26px 0 10px}";
+  ".mjkamtxt{font:300 16px/1.75 Montserrat,sans-serif;color:rgba(29,26,23,.88);max-width:420px;margin:26px 0 10px}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
   function proizvod(){
