@@ -8,6 +8,8 @@
     if(/[?&#]zatvori\b/.test(q)){localStorage.removeItem('mj-ja');}
     if(localStorage.getItem('mj-ja')=='1')return;
   }catch(e){}
+  /* Blog je otvoren za citanje (29.11), ostatak sajta je i dalje zatvoren. */
+  if(/^\/blog(\/|$)/.test(location.pathname))return;
   var s=document.createElement('style');
   s.textContent='html.mj-zz,html.mj-zz body{overflow:hidden!important}html.mj-zz body>*{display:none!important}'+
   '#mj-zz{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;text-align:center;padding:28px;'+
