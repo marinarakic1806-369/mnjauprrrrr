@@ -10,7 +10,7 @@
   "body.mjluxp a.mjbtn,body.mjluxp .mjbtn{border-radius:0!important;background:#E5D7CC!important;color:#1D1A17!important;border:0!important;height:50px!important;padding:0 34px!important;font:500 11px Montserrat,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important}"+
   "body.mjluxp a.mjbtn *{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important}"+
   /* slika bez rama i senke */
-  ".mjzw{overflow:hidden;border:0!important;padding:0!important;box-shadow:none!important;background:#F4EDE2}"+
+  ".mjzw{overflow:hidden;border:0!important;padding:0!important;box-shadow:none!important;background:#F4EDE2}"+"body.mjluxp [style*=\"rgba(197, 160, 89\"]{border-color:transparent!important;box-shadow:none!important;padding:0!important}"+
   ".mjzw img{transition:transform .3s ease;will-change:transform;display:block;width:100%}"+
   ".mjzw.on img{transition:transform .08s linear}"+
   /* tipografija */
@@ -35,10 +35,20 @@
     return id?P.filter(function(x){return x.id==id})[0]:null;
   }
 
+  function kontejner(h1){
+    var e=h1.parentElement;
+    for(var d=0;d<4&&e;d++){
+      var t=e.textContent||'';
+      if(/RSD/.test(t)&&/Pošalji upit/i.test(t))return e;
+      e=e.parentElement;
+    }
+    return h1.parentElement;
+  }
+
   function go(){
     var p=proizvod();if(!p)return;
     var h1=document.querySelector('h1');if(!h1)return;
-    var kol=h1.parentElement;if(!kol)return;
+    var kol=kontejner(h1);if(!kol)return;
 
     /* svetla pozadina cele strane */
     document.body.classList.add('mjluxp');document.documentElement.classList.add('mjluxp');
@@ -46,29 +56,34 @@
       e.style.setProperty('background-image','none','important');
       e.style.setProperty('background-color','#F4EDE2','important');
     });
-    var sek=kol.parentElement&&kol.parentElement.parentElement;
-    if(sek&&!sek.classList.contains('mjlux'))sek.classList.add('mjlux');
     [].slice.call(document.querySelectorAll('.mj-leopard')).forEach(function(e){e.style.display='none'});
 
-    /* dugme Pošalji upit */
+    /* dugme Pošalji upit (u glavnom bloku, ne u mreži preporuka) */
     [].slice.call(kol.querySelectorAll('a,button')).forEach(function(b){
-      if(/pošalji upit/i.test((b.textContent||'').trim()))b.classList.add('mjbtn');
+      if(!/pošalji upit/i.test((b.textContent||'').trim()))return;
+      if(b.closest('.mj-pgrid'))return;
+      b.classList.add('mjbtn');
     });
 
-    /* klase na delove desne kolone */
+    /* klase na delove opisa */
     [].slice.call(kol.children).forEach(function(c){
       var t=(c.textContent||'').trim();
-      if(c.tagName=='H1')return;
-      if(/RSD/.test(t)&&t.length<30)c.classList.add('mjcena');
-      else if(c.tagName=='P')c.classList.add('mjopis');
-      else if(/Materijal|Kamen|Lanac|Privezak/.test(t)&&c.children.length>1)c.classList.add('mjtab');
-      else if(c.previousElementSibling==null)c.classList.add('mjkick');
-      else if(c.children.length&&c.children.length<4&&t.length<40&&!/Pošalji|upit/i.test(t))c.classList.add('mjchips');
+      if(c.tagName=='H1'||c.classList.contains('mjkamtxt')||c.classList.contains('mjkamlink'))return;
+      if(c.classList.contains('mj-pgrid'))return;
+      if(/^[\d.,]+\s*RSD$/.test(t))c.classList.add('mjcena');
+      else if(c.tagName=='P'&&t.length<300)c.classList.add('mjopis');
+      else if(/Materijal/.test(t)&&c.children.length>1)c.classList.add('mjtab');
+      else if(/^(Ogrlice|Narukvice|Prstenje|Minđuše|Čelik)(Novo|Bestseler|Akcija)?$/i.test(t.replace(/\s+/g,'')))c.classList.add('mjchips');
     });
+    var prvi=kol.querySelector('h1');
+    if(prvi&&prvi.parentElement){
+      var kick=prvi.previousElementSibling;
+      if(kick&&(kick.textContent||'').length<60)kick.classList.add('mjkick');
+    }
 
     /* slika: bez rama, uvećanje na prelaz mišem */
     var im=[].slice.call(document.querySelectorAll('img[src*="assets/site/"]')).filter(function(i){
-      return i.clientWidth>380 && !i.dataset.mjz;})[0];
+      return i.clientWidth>340 && !i.dataset.mjz && !i.closest('.mj-pgrid');})[0];
     if(im){
       im.dataset.mjz='1';
       var w=im.parentElement;
@@ -88,13 +103,16 @@
     if(!kol.querySelector('.mjkamlink')){
       var kam=(p.kamen||p.stone||'');
       if(kam&&!/čelik/i.test(kam)){
-        var t=document.createElement('div');t.className='mjkamtxt';
-        t.textContent='Isti komad, drugi kamen. Izaberi energiju koja tvom natalu najviše prija.';
+        var tab=kol.querySelector('.mjtab');
+        var t2=document.createElement('div');t2.className='mjkamtxt';
+        t2.textContent='Isti komad, drugi kamen. Izaberi energiju koja tvom natalu najviše prija.';
         var a=document.createElement('a');a.className='mjkamlink';a.href='/karta/';a.textContent='Izaberi svoj kamen';
-        kol.appendChild(t);kol.appendChild(a);
+        if(tab&&tab.nextSibling){kol.insertBefore(t2,tab.nextSibling);kol.insertBefore(a,t2.nextSibling);}
+        else{kol.appendChild(t2);kol.appendChild(a);}
       }
     }
   }
+
   new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',go);go();
   var n=0,iv=setInterval(function(){go();if(++n>60)clearInterval(iv)},250);
