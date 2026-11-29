@@ -102,7 +102,7 @@
     var stari=kol.querySelector('.mjkam');if(stari)stari.remove();
     if(!kol.querySelector('.mjkamlink')){
       var kam=(p.kamen||p.stone||'');
-      if(kam&&!/čelik/i.test(kam)){
+      if(/[A-Za-zČĆŠŽĐčćšžđ]/.test(kam)&&!/čelik/i.test(kam)){
         var tab=kol.querySelector('.mjtab');
         var t2=document.createElement('div');t2.className='mjkamtxt';
         t2.textContent='Isti komad, drugi kamen. Izaberi energiju koja tvom natalu najviše prija.';
