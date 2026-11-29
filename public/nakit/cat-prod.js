@@ -29,7 +29,7 @@
       box.classList.add('mjp');
       [].slice.call(box.children).forEach(function(ch){if(ch.tagName=='SPAN'&&ch.children.length==0&&/^(novo|new|akcija|popust)$/i.test((ch.textContent||'').trim()))ch.className+=' mj-badge'});
       var w=document.createElement('div');w.className='pw';w.textContent=word;box.insertBefore(w,im);
-      im.className='pc';im.removeAttribute('srcset');im.src='/assets/cut/'+p.id+'.webp?v=4';
+      im.className='pc';im.removeAttribute('srcset');im.src='/assets/cut/'+p.id+'.webp?v=5';
       var b=box;for(var d=0;d<4&&b;d++,b=b.parentElement){var s=b.getAttribute('style')||'';if(/197, ?160, ?89/.test(s)){b.style.border='0';b.style.padding='0';break}}
       var inf=info(p);
       tx.className='mjt';tx.removeAttribute('style');box.appendChild(tx);
