@@ -30,7 +30,7 @@
 
   function proizvod(){
     var P=window.MJ_PRODUCTS;if(!P)return null;
-    var h=decodeURIComponent(location.hash||''),m=h.match(/proizvod\/([^\/?#]+)/);
+    var h=decodeURIComponent(location.hash||''),m=h.match(/proizvod\/([^\/?#|]+)/);
     var id=m?m[1]:(location.pathname.match(/\/nakit\/([^\/]+)\/?$/)||[])[1];
     return id?P.filter(function(x){return x.id==id})[0]:null;
   }
