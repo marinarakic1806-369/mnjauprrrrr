@@ -37,4 +37,6 @@
   var mo=new MutationObserver(function(){if(go())mo.disconnect()});
   mo.observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',go);
+  var t=0,iv=setInterval(function(){if(go()||++t>60)clearInterval(iv)},250);
+  addEventListener('pageshow',go);
 })();
