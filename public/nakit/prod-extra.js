@@ -74,7 +74,7 @@
       if(/^[\d.,]+\s*RSD$/.test(t))c.classList.add('mjcena');
       else if(c.tagName=='P'&&t.length<300)c.classList.add('mjopis');
       else if(/Materijal/.test(t)&&c.children.length>1)c.classList.add('mjtab');
-      else if(/^(Ogrlice|Narukvice|Prstenje|Minđuše|Čelik)(Novo|Bestseler|Akcija)?$/i.test(t.replace(/\s+/g,'')))c.classList.add('mjchips');
+      else if(/^(Ogrlice|Narukvice|Prstenje|Minđuše|Čelik)(Vatra|Zemlja|Vazduh|Voda)?(Novo|Bestseler|Akcija)?$/i.test(t.replace(/\s+/g,'')))c.classList.add('mjchips');
     });
     var prvi=kol.querySelector('h1');
     if(prvi&&prvi.parentElement){
