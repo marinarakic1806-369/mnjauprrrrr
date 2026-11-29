@@ -15,14 +15,14 @@
   "@font-face{font-family:MjT;font-weight:500;font-display:swap;src:url(/fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}"+
   "@font-face{font-family:MjS;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA}"+
   "@font-face{font-family:MjS;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}"+
-  ".mjh{position:relative;margin:-24px -16px 22px;text-align:center;overflow:hidden;background:#EAD9CB url(/assets/site/zid-cist.jpg) center/cover;padding:30px 26px 40px}"+
+  ".mjh{position:relative;margin:-24px -16px 22px;text-align:center;overflow:hidden;background:#EAD9CB url(/assets/site/zid-cist.jpg) center/cover;padding:6px 26px 40px}"+
   ".mjh .pic{position:relative;height:300px;display:flex;align-items:center;justify-content:center}"+
   ".mjh .w{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font:400 clamp(78px,25vw,200px)/1 MjS,'Instrument Serif',serif;letter-spacing:.04em;color:rgba(176,142,74,.30);white-space:nowrap;pointer-events:none}"+
   ".mjh img{position:relative;display:block;margin:0 auto;width:auto;height:auto!important;max-width:88%;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(90,60,15,.26))}"+
   ".mjh .k{position:relative;margin-top:26px;font:500 11px MjT,Montserrat,sans-serif;letter-spacing:.28em;color:#3A2E22;text-transform:uppercase}"+
   ".mjh p{position:relative;margin:22px auto 0;font:300 15px/1.75 MjT,Montserrat,sans-serif;color:#4A4036;max-width:330px}"+
   ".mjh .c{position:relative;margin-top:22px;font:500 11px MjT,Montserrat,sans-serif;letter-spacing:.24em;color:#8A6A28;text-transform:uppercase}"+
-  "@media(min-width:861px){.mjh{margin:-24px -16px 28px;padding:40px 26px 52px}.mjh .pic{height:360px}.mjh .k{margin-top:34px}.mjh .w{font-size:clamp(130px,14vw,240px)}.mjh p{font-size:16px;max-width:420px}}";
+  "@media(min-width:861px){.mjh{margin:-24px -16px 28px;padding:10px 26px 52px}.mjh .pic{height:360px}.mjh .k{margin-top:34px}.mjh .w{font-size:clamp(130px,14vw,240px)}.mjh p{font-size:16px;max-width:420px}}";
   document.head.appendChild(st);}
   function go(){
     var cnt=[].slice.call(document.querySelectorAll('span')).find(function(e){return e.children.length==0&&/KOMAD/i.test(e.textContent)});
