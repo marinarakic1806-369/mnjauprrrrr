@@ -1,0 +1,111 @@
+[
+ {
+  "id": "morski-dah",
+  "name": "Ogrlica Morski dah",
+  "stone": "Amazonit",
+  "kamen": "Amazonit",
+  "mat": "Zlatni Hirurški Čelik",
+  "cat": [
+   "Ogrlice"
+  ],
+  "el": "Vazduh",
+  "price": 2800,
+  "img": "assets/site/p-ogrlica-morski-dah.jpg",
+  "imgs": [
+   "assets/site/p-ogrlica-morski-dah.jpg",
+   "assets/site/lanci-izbor.jpg"
+  ],
+  "badge": "Novo",
+  "opis": "Pločica Amazonita boje mora u plićaku, u zlatnom ramu. Amazonit se smatra kamenom smirenja i hrabrosti da izgovoriš ono što stvarno misliš. Nežna boja koja osvežava svaki outfit, od majice do haljine.",
+  "info": [
+   [
+    "Lanac",
+    "Uključen u cenu, prodaje se kao ogrlica (izbor lanaca na drugoj slici)"
+   ],
+   [
+    "Dužina lanca",
+    "Mogućnost izbora dužine"
+   ]
+  ]
+ },
+ {
+  "id": "cela-si",
+  "name": "Ogrlica Cela si",
+  "stone": "Labradorit",
+  "kamen": "Labradorit",
+  "mat": "Zlatni Hirurški Čelik",
+  "cat": [
+   "Ogrlice"
+  ],
+  "el": "Voda",
+  "price": 4500,
+  "img": "assets/site/p-ogrlica-cela-si.jpg",
+  "imgs": [
+   "assets/site/p-ogrlica-cela-si.jpg",
+   "assets/site/lanci-izbor.jpg"
+  ],
+  "badge": "Novo",
+  "opis": "Veliki krug Labradorita u zlatnom ramu i jedan zlatni deo slagalice na njemu. Podsetnik da ne moraš da se uklapaš ni u čiju sliku, jer si već cela. Labradorit se smatra kamenom zaštite i unutrašnje snage, a na svetlu otkriva sjaj koji se ne vidi na prvi pogled. Baš kao ti.",
+  "info": [
+   [
+    "Veličina priveska",
+    "5 cm"
+   ],
+   [
+    "Lanac",
+    "Uključen u cenu, prodaje se kao ogrlica (izbor lanaca na drugoj slici)"
+   ],
+   [
+    "Dužina lanca",
+    "Mogućnost izbora dužine"
+   ]
+  ]
+ },
+ {
+  "id": "krug-svetlosti",
+  "name": "Ogrlica Krug svetlosti",
+  "stone": "Gorski Kristal · Kristali",
+  "mat": "Zlatni Hirurški Čelik",
+  "cat": [
+   "Ogrlice"
+  ],
+  "el": "Vazduh",
+  "price": 4000,
+  "img": "assets/site/p-ogrlica-krug-svetlosti.jpg",
+  "imgs": [
+   "assets/site/p-ogrlica-krug-svetlosti.jpg",
+   "assets/site/lanci-izbor.jpg"
+  ],
+  "badge": "Novo",
+  "opis": "Tanak zlatni krug sa tri ovalna Gorska Kristala na nežnim lančićima i brušenim kristalima koji hvataju svetlo. Lagana kao dah, za bistar um i jasan pogled.",
+  "info": [
+   [
+    "Veličina priveska",
+    "4 cm"
+   ],
+   [
+    "Lanac",
+    "Po izboru, debljina 1–2 mm (druga slika)"
+   ],
+   [
+    "Dužina lanca",
+    "Mogućnost izbora dužine"
+   ]
+  ]
+ },
+ {
+  "id": "sampanj-kristali",
+  "name": "Ogrlica Šampanj kristali",
+  "stone": "Šampanj Kristali",
+  "kamen": "Kristali boje šampanjca",
+  "mat": "Zlatni Hirurški Čelik",
+  "cat": [
+   "Ogrlice"
+  ],
+  "el": null,
+  "price": 2700,
+  "img": "assets/site/p-ogrlica-sampanj-kristali.jpg",
+  "badge": "Novo",
+  "opis": "Niz brušenih kristala boje šampanjca koji hvataju svako svetlo, između zlatne kockice i crnog kamenčića. Za male svečane trenutke, svakog dana."
+ }
+]
