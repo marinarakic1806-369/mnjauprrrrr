@@ -15,7 +15,7 @@ nav[data-dc-tpl]>a:first-child img{width:42px!important;height:42px!important}
 /* blog naslov: "tekst" ne sme da bude isecen */
 h1 span[data-w]:has(>span[style*="Corinthia"]){padding-left:.18em!important;padding-right:.25em!important;margin-left:-.1em}
 /* Ista, svetlija leopard pozadina na svim stranama (samo velika print slika, bez sitnog sloja preko) */
-html.mj-print,html.mj-print body{background-image:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.38)),url(/assets/kamen/print.jpg?v=3)!important;background-size:auto,1100px auto!important}
+html.mj-print,html.mj-print body{background-image:linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.52)),url(/assets/kamen/print.jpg?v=3)!important;background-size:auto,1500px auto!important}
 .mj-leopard{display:none!important}
 /* Blog: filteri kao obicna slova (bez dugmica), traka "Kamen za tvoj natal" bez okvira, "tekst" ne sme da se iseca */
 button[data-dc-tpl][style*="border-radius: 999px"]{background:transparent!important;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;padding:4px 2px!important;color:#1D1A17!important;font:500 12px Montserrat,sans-serif!important;letter-spacing:.18em!important}
