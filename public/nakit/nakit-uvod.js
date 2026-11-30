@@ -1,6 +1,6 @@
 /* Strana Nakit (#nakit): 1) slajd sa fotkama na koži i u kutiji, 2) centriran natpis, 3) kartice kategorija, 4) slajd kao u referentnom videu */
 (function(){
-  var A=[1,2,3,4].map(function(i){return '/assets/nakit-uvod/s'+[2,3,4,6][i-1]+'.jpg?v=1'});
+  var A=[1,2,3,4].map(function(i){return '/assets/nakit-uvod/s'+[2,3,4,6][i-1]+'.jpg?v=2'});
   var D=[
     {i:1,n:'Ogrlice',d:'Biraj kamen koji nosiš blizu srca.'},
     {i:7,n:'Minđuše',d:'Za dane kad želiš da te vide.'},
@@ -56,7 +56,7 @@
     wrap.insertBefore(t,wrap.firstChild);
     /* 4) slajd kao u videu, ispod kartica */
     var d=document.createElement('div');d.className='mju-d';
-    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){return '<img src="/assets/nakit-uvod/s'+x.i+'.jpg?v=1" alt="'+x.n+'" data-n="'+x.n+'">'}).join('')+'</div></div><div class="cap"><b></b><span></span><a>Pogledaj</a></div>';
+    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){return '<img src="/assets/nakit-uvod/s'+x.i+'.jpg?v=2" alt="'+x.n+'" data-n="'+x.n+'">'}).join('')+'</div></div><div class="cap"><b></b><span></span><a>Pogledaj</a></div>';
     sec.insertBefore(d,wrap);
     slide(a,[].slice.call(a.querySelectorAll('img')),4500);
     var tr=d.querySelector('.tr'),b=d.querySelector('.cap b'),sp=d.querySelector('.cap span'),lk=d.querySelector('.cap a'),k=0;
