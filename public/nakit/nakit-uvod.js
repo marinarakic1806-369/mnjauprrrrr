@@ -71,11 +71,11 @@
     var d=document.createElement('div');d.className='mju-d';
     d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){return '<img src="/assets/nakit-uvod/s'+x.i+'.jpg?v=2" alt="'+x.n+'" data-n="'+x.n+'">'}).join('')+'</div></div>';
     sec.insertBefore(d,wrap);
-    slide(a,[].slice.call(a.querySelectorAll('img')),4500);
+    slide(a,[].slice.call(a.querySelectorAll('img')),2800);
     var tr=d.querySelector('.tr'),b=cp.querySelector('b'),sp=cp.querySelector('span'),k=0;
     function setD(n){k=(n+D.length)%D.length;tr.style.transform='translateX(-'+(k*100)+'%)';b.textContent=D[k].n;sp.textContent=D[k].d}
     [].slice.call(tr.children).forEach(function(im){im.onclick=function(){pickCat(im.getAttribute('data-n'))}});
-    setD(0);setInterval(function(){setD(k+1)},4500);
+    setD(0);setInterval(function(){setD(k+1)},2800);
     t.querySelector('.k').onclick=function(){pickCat('Ogrlice')};
     sync();
   }
