@@ -57,7 +57,7 @@
     var T=document.body.innerText||'';
     /* 1 min čitanja, Po porudžbini oznaka (žuta) */
     document.querySelectorAll('body *').forEach(function(e){
-      if(e.children.length||e.closest('#mfoot,nav'))return;var t=e.textContent.trim();
+      if(e.children.length||e.closest('#mfoot'))return;var t=e.textContent.trim();
       if(/^\d+\s*min\.?\s*čitanja$/i.test(t)||/^po porudžbini$/i.test(t)&&e.tagName!=='A')hide(e);
     });
     /* blog lista: brojevi uz filtere, red '32 teksta', veliki brojevi, 'Pročitaj' */
