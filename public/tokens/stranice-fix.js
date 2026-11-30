@@ -132,7 +132,20 @@
     if(document.getElementById('mj-baner')){var pv=document.querySelector('section[data-screen-label="Kamen za tvoj natal"]');if(pv&&![].slice.call(pv.querySelectorAll('a,h1,h2,button')).some(function(x){return x.offsetHeight>0}))pv.style.setProperty('padding','0','important')}
     if(document.getElementById('mj-baner')){var h=document.querySelector('h1');var hd=h&&h.closest('header');var n=hd&&hd.nextElementSibling;if(n&&n.tagName==='SECTION')n.style.setProperty('background-color','transparent','important')}
   }
-  function all(){mobil();marquees();script();baner();srecaDno();onama();kbaner();kristali();cistac()}
+  function leoSeam(){
+    var h=document.querySelector('header[data-screen-label="Blog naslov"]'),ls=document.querySelector('section[data-screen-label="Lista tekstova"]');
+    if(!h||!ls||!document.getElementById('mj-baner'))return;
+    var L=ls.offsetHeight;if(!L)return;
+    var D=ls.getBoundingClientRect().top-h.getBoundingClientRect().top,T=178.75;
+    var y0=((D+(L-T)/2)%T+T)%T;
+    h.style.setProperty('background','transparent','important');
+    var c=h.firstElementChild;if(!c)return;var a=c.children[0],m=c.children[1];if(!a||!m)return;
+    a.style.setProperty('background-position','calc(50% + 130px) '+(y0+T/2).toFixed(2)+'px','important');
+    m.style.setProperty('background-position','center '+y0.toFixed(2)+'px','important');
+    m.style.setProperty('mask-position','50% '+y0.toFixed(2)+'px','important');
+    m.style.setProperty('-webkit-mask-position','50% '+y0.toFixed(2)+'px','important');
+  }
+  function all(){mobil();marquees();script();baner();srecaDno();onama();kbaner();kristali();cistac();leoSeam()}
   setInterval(all,1500);all();
   new MutationObserver(function(){setTimeout(all,100)}).observe(document.documentElement,{childList:true,subtree:true});
 })();
