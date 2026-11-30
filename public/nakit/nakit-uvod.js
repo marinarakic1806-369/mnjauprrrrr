@@ -48,6 +48,7 @@
     /* 1) slajd na vrhu */
     var a=document.createElement('div');a.className='mju-a';
     a.innerHTML=A.map(function(s){return '<img src="'+s+'" alt="">'}).join('')+'<div class="mju-dots">'+A.map(function(){return '<i></i>'}).join('')+'</div>';
+    var cp=document.createElement('div');cp.className='mju-cap';cp.innerHTML='<b></b><span></span>';
     sec.appendChild(cp);sec.appendChild(a);
     /* 2) centriran natpis */
     var t=document.createElement('div');t.className='mju-t';
@@ -57,7 +58,6 @@
     var d=document.createElement('div');d.className='mju-d';
     d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){return '<img src="/assets/nakit-uvod/s'+x.i+'.jpg?v=2" alt="'+x.n+'" data-n="'+x.n+'">'}).join('')+'</div></div>';
     sec.insertBefore(d,wrap);
-    var cp=document.createElement('div');cp.className='mju-cap';cp.innerHTML='<b></b><span></span>';
     slide(a,[].slice.call(a.querySelectorAll('img')),4500);
     var tr=d.querySelector('.tr'),b=cp.querySelector('b'),sp=cp.querySelector('span'),k=0;
     function setD(n){k=(n+D.length)%D.length;tr.style.transform='translateX(-'+(k*100)+'%)';b.textContent=D[k].n;sp.textContent=D[k].d}
