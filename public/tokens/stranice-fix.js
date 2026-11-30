@@ -75,6 +75,13 @@
       if(/^stariji tekstovi$/i.test(e.textContent.trim())){var sec=e.closest('section')||e.parentElement.parentElement;hide(sec)}
     });
     if(document.getElementById('mj-baner'))document.querySelectorAll('a[data-row] img,a[data-row] picture,[data-dc-tpl] img').forEach(function(i){if(!i.closest('#mj-baner,#mj-sreca,#mfoot,nav'))hide(i)});
+    /* blog: bez panela sa slikom, 'Pročitaj' */
+    var pn=document.querySelector('[data-dc-tpl="83"]');
+    if(pn&&document.getElementById('mj-baner')){hide(pn);var g=pn.parentElement;if(g)g.style.setProperty('grid-template-columns','minmax(0,860px)','important'),g.style.setProperty('justify-content','center','important')}
+    document.querySelectorAll('body *').forEach(function(e){
+      if(e.children.length||e.closest('#mfoot,nav'))return;
+      if(/^pročitaj$/i.test(e.textContent.trim()))hide(e);
+    });
     /* blog naslov bliže slici */
     var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /svaki\s+dan\s+jedan/i.test(x.textContent)});
     if(h){var hd=h.closest('header');if(hd)hd.style.setProperty('padding-top','28px','important')}
