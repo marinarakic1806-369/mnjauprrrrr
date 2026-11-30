@@ -1,0 +1,73 @@
+[
+ {
+  "id": "jarac",
+  "rel": [
+   "ahat-zvezdica"
+  ],
+  "name": "Prsten Jarac",
+  "stone": "Crni Ahat",
+  "cat": [
+   "Prstenje"
+  ],
+  "el": "Zemlja",
+  "price": 2400,
+  "img": "assets/site/ahat-jarac.jpg",
+  "badge": "Novo",
+  "opis": "Crni Ahat za Jarca: snaga koja gradi korak po korak i zaštita na putu do vrha.",
+  "info": [
+   [
+    "Veličina kamena na prstenu",
+    "3 cm, podesiv"
+   ]
+  ]
+ },
+ {
+  "id": "turmalin",
+  "name": "Set Turmalin",
+  "stone": "Raznobojni Turmalin",
+  "cat": [
+   "Narukvice"
+  ],
+  "el": "Voda",
+  "price": 3000,
+  "img": "assets/site/turmalin-set.jpg",
+  "opis": "Raznobojni Turmalin, kamen sreće i unutrašnjeg balansa. Sve boje radosti u jednom kamenu, za srce koje se otvara novim početcima.",
+  "optOpis": [
+   null,
+   "Raznobojni Turmalin i simbol beskonačnosti. Za sreću koja traje.",
+   null
+  ],
+  "opts": [
+   [
+    "Narukvica",
+    3000
+   ],
+   [
+    "Ogrlica sa priveskom beskonačno",
+    3500
+   ],
+   [
+    "Set narukvica i ogrlica",
+    6000
+   ]
+  ]
+ },
+ {
+  "id": "lapis",
+  "name": "Prsten Lapis",
+  "stone": "Lapis Lazuli · Vulkanska Lava",
+  "cat": [
+   "Prstenje"
+  ],
+  "el": "Vazduh",
+  "price": 2600,
+  "img": "assets/site/p-lapis.jpg?v=2",
+  "opis": "Lapis Lazuli, kamen faraona i mudraca, od kog se pravila ultramarin boja za najdragocenije slike. Kamen mudrosti i istine, sa vatrom Vulkanske Lave. Za one koje govore iz srca i stoje iza svojih reči.",
+  "info": [
+   [
+    "Veličina kamena na prstenu",
+    "3 cm, podesiv"
+   ]
+  ]
+ }
+]

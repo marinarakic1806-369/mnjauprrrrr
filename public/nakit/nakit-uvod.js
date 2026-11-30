@@ -7,14 +7,16 @@
     {i:5,n:'Prstenje',d:'Mali krug koji nosiš na ruci.'},
     {i:8,n:'Narukvice',d:'Kamen na tvom zglobu, svaki dan.'}
   ];
-  var css=
-  ".mju-a{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#EFE3D6;margin:clamp(28px,4vw,56px) 0 0}"+
+  var css=":root{--mjg:clamp(30px,4.4vw,60px);--mjg2:clamp(26px,3.6vw,48px)}"+
+  ".mju-off .mju-a,.mju-off .mju-d,.mju-off .mju-t,.mju-off .mju-cap,.mju-off [data-mju-grid]{display:none!important}"+
+  ".mju-t .k{cursor:pointer}"+
+  ".mju-a{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#EFE3D6;margin:0}"+
   ".mju-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 7s ease-out}"+
   ".mju-a img.on{opacity:1;transform:scale(1)}"+
   ".mju-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:9px}"+
   ".mju-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);display:block;cursor:pointer;transition:background .3s}"+
   ".mju-dots i.on{background:#fff}"+
-  ".mju-t{text-align:center;padding:clamp(30px,5vw,60px) 20px clamp(16px,2.5vw,30px);color:#1D1A17}"+
+  ".mju-t{text-align:center;padding:var(--mjg) 20px var(--mjg);color:#1D1A17}"+
   ".mju-t .k{display:inline-block;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;border-bottom:1px solid #1D1A17;padding-bottom:5px}"+
   ".mju-t .h{margin:14px 0 0;font:400 clamp(40px,6.4vw,84px)/1.05 'Instrument Serif',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#1D1A17}"+
   ".mju-hide{display:none!important}"+
@@ -22,7 +24,7 @@
   ".mju-d .vp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EAD9CB}"+
   ".mju-d .tr{display:flex;height:100%;transition:transform 1s cubic-bezier(.65,0,.35,1)}"+
   ".mju-d .tr img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}"+
-  ".mju-cap{text-align:center;margin:clamp(22px,3vw,34px) 0 clamp(20px,3vw,32px);color:#1D1A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}"+
+  ".mju-cap{text-align:center;margin:var(--mjg2) 0;color:#1D1A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}"+
   ".mju-cap b{font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}"+
   ".mju-cap span{margin-left:14px;font:300 16px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.75)}"+
   "@media(max-width:700px){.mju-cap{white-space:normal}.mju-cap b,.mju-cap span{display:block;margin:0}.mju-cap span{margin-top:6px}.mju-a{aspect-ratio:4/3}.mju-d .vp{aspect-ratio:4/3}}";
@@ -33,16 +35,27 @@
     function run(){clearInterval(t);t=setInterval(function(){show(cur+1)},ms)}
     root.querySelectorAll('.mju-dots i').forEach(function(x,k){x.onclick=function(){show(k);run()}});show(0);run()}
 
-  function cardClick(name){var els=[].slice.call(document.querySelectorAll('div,a,button')).filter(function(e){
-      return e.children.length&&!e.closest('.mju-d')&&/poludrago kamenje/i.test(e.textContent)&&e.textContent.trim().indexOf(name)==0&&e.textContent.length<80});
-    if(els.length)els[els.length-1].click()}
-
+  function pickCat(name){
+    var els=[].slice.call(document.querySelectorAll('*')).filter(function(e){return e.children.length==0&&e.textContent.trim()==name&&!e.closest('.mju-cap')&&!e.closest('.mju-t')});
+    for(var i=0;i<els.length;i++){var x=els[i];
+      for(var j=0;j<7&&x;j++,x=x.parentElement){
+        var k=Object.keys(x).filter(function(q){return q.indexOf('__reactProps')==0})[0];
+        if(k&&x[k].onClick&&x.tagName=='DIV'){x[k].onClick();window.scrollTo(0,0);return true}
+      }}
+    return false}
+  function sync(){
+    var off=!!document.querySelector('.mjh');
+    document.documentElement.classList.toggle('mju-off',off);
+    var sec=document.querySelector('.mju-a');sec=sec&&sec.parentElement;
+    if(sec)sec.style.paddingTop=off?'':'0px';
+  }
   function go(){
     if(!/^#nakit\/?$/.test(location.hash||''))return;
     var h=document.querySelector('h1');if(!h||!/^Nakit$/i.test(h.textContent.trim()))return;
     var wrap=h.parentElement;if(!wrap||wrap.dataset.mju)return;
     var sec=wrap.parentElement;if(!sec)return;
     wrap.dataset.mju='1';
+    if(wrap.lastElementChild)wrap.lastElementChild.setAttribute('data-mju-grid','');
     /* stari natpis (eyebrow + h1) se sklanja */
     h.classList.add('mju-hide');if(h.previousElementSibling)h.previousElementSibling.classList.add('mju-hide');
     /* 1) slajd na vrhu */
@@ -61,10 +74,12 @@
     slide(a,[].slice.call(a.querySelectorAll('img')),4500);
     var tr=d.querySelector('.tr'),b=cp.querySelector('b'),sp=cp.querySelector('span'),k=0;
     function setD(n){k=(n+D.length)%D.length;tr.style.transform='translateX(-'+(k*100)+'%)';b.textContent=D[k].n;sp.textContent=D[k].d}
-    [].slice.call(tr.children).forEach(function(im){im.onclick=function(){cardClick(im.getAttribute('data-n'))}});
+    [].slice.call(tr.children).forEach(function(im){im.onclick=function(){pickCat(im.getAttribute('data-n'))}});
     setD(0);setInterval(function(){setD(k+1)},4500);
+    t.querySelector('.k').onclick=function(){pickCat('Ogrlice')};
+    sync();
   }
-  new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});
+  new MutationObserver(function(){go();sync()}).observe(document.documentElement,{childList:true,subtree:true});
   addEventListener('hashchange',function(){setTimeout(go,50)});
   addEventListener('load',go);document.addEventListener('DOMContentLoaded',go);go();
 })();

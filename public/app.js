@@ -3564,10 +3564,10 @@ const STONE_PROD = {
   'labradorit': 'labradorit',
   'gorski-kristal': 'gorski-ogrlica',
   'ametist': 'ametist',
-  'lapis-lazuli': 'lapis',
+  'lapis-lazuli': 'ahat-slagalica',
   'dalmatinski-jaspis': 'jaspis-sapice',
   'zeleni-aventurin': 'blizanci',
-  'crni-ahat': 'jarac',
+  'crni-ahat': 'ahat-zvezdica',
   'rozenkvarc': 'bik'
 };
 const STONE_SHORT = [];
