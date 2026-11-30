@@ -162,6 +162,8 @@
   }
   function all(){stale();mobil();marquees();script();baner();srecaDno();onama();kbaner();kristali();kamenNazivi();cistac();leoSeam()}
   document.addEventListener('click',function(ev){
+    var bl=ev.target&&ev.target.closest&&ev.target.closest('nav a,[data-menu] a,[data-menu2] a,div[style*="z-index: 49"] a');
+    if(bl&&/^blog$/i.test((bl.textContent||'').trim())&&![].slice.call(document.querySelectorAll('h1')).some(function(h){return /svaki\s+dan\s+jedan/i.test(h.textContent)})){ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();location.href='/blog/';return}
     var a=ev.target&&ev.target.closest&&ev.target.closest('a');if(!a||!document.documentElement.classList.contains('mj-li'))return;var h1=document.querySelector('h1');if(!h1||h1.textContent.trim()!=='Čelik')return;
     if(!a.closest('nav,[data-menu2],div[style*="top: 56px"]'))return;
     var t=(a.textContent||'').trim().toLowerCase();
