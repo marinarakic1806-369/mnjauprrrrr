@@ -16,7 +16,7 @@
   ".mju-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:9px}"+
   ".mju-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);display:block;cursor:pointer;transition:background .3s}"+
   ".mju-dots i.on{background:#fff}"+
-  ".mju-t{text-align:center;padding:var(--mjg) 20px var(--mjg);color:#1D1A17}"+
+  ".mju-t{text-align:center;padding:var(--mjg) 20px calc(var(--mjg) + 8px);color:#1D1A17}"+
   ".mju-t .k{display:inline-block;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;border-bottom:1px solid #1D1A17;padding-bottom:5px}"+
   ".mju-t .h{margin:14px 0 0;font:400 clamp(40px,6.4vw,84px)/1.05 'Instrument Serif',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#1D1A17}"+
   ".mju-hide{display:none!important}"+
