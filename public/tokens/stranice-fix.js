@@ -2,7 +2,7 @@
 (function(){
   var P=location.pathname;
   var css=document.createElement('style');
-  css.textContent='#mj-baner{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-baner img{display:block;width:100%;height:auto}';
+  css.textContent='#mj-baner,#mj-kbaner{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-baner img,#mj-kbaner img{display:block;width:100%;height:auto}';
   document.head.appendChild(css);
   function marquees(){
     document.querySelectorAll('div,section').forEach(function(e){
@@ -32,6 +32,13 @@
     var d=document.createElement('div');d.id='mj-baner';d.innerHTML='<img src="/assets/blog/baner.jpg" alt="Blog svaki dan uz kaficu: astro">';
     sec.parentNode.insertBefore(d,sec);
   }
+  function kbaner(){
+    if(!/^\/kristali\/?$/.test(P)||document.getElementById('mj-kbaner'))return;
+    var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /energija\s+kristala/i.test(x.textContent)});
+    if(!h)return;var hero=h.closest('header')||h.closest('section');if(!hero||!hero.parentNode)return;
+    var d=document.createElement('div');d.id='mj-kbaner';d.className='mj-ban';d.innerHTML='<img src="/assets/blog/kristali-baner.jpg" alt="Energija kristala: energetski kutak">';
+    hero.parentNode.insertBefore(d,hero);hero.style.setProperty('display','none','important');
+  }
   function kristali(){
     if(!/^\/kristali\/?$/.test(P))return;
     if(!document.getElementById('mj-kr-css')){var s=document.createElement('style');s.id='mj-kr-css';
@@ -45,7 +52,7 @@
       if(w>=700)e.classList.add('mj-kr-sub');else if(w>=600)e.classList.add('mj-kr-lead');else e.classList.add('mj-kr-body');
     });
   }
-  function all(){marquees();script();baner();kristali()}
+  function all(){marquees();script();baner();kbaner();kristali()}
   setInterval(all,1500);all();
   new MutationObserver(function(){setTimeout(all,100)}).observe(document.documentElement,{childList:true,subtree:true});
 })();
