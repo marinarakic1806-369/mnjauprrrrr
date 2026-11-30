@@ -33,7 +33,7 @@
     sec.parentNode.insertBefore(d,sec);
   }
   function kbaner(){
-    if(!/^\/kristali\/?$/.test(P)||document.getElementById('mj-kbaner'))return;
+    if(document.getElementById('mj-kbaner'))return;
     var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /energija\s+kristala/i.test(x.textContent)});
     if(!h)return;var hero=h.closest('header')||h.closest('section');if(!hero||!hero.parentNode)return;
     var d=document.createElement('div');d.id='mj-kbaner';d.className='mj-ban';d.innerHTML='<img src="/assets/blog/kristali-baner.jpg" alt="Energija kristala: energetski kutak">';
