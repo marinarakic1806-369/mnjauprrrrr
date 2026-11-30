@@ -1,0 +1,51 @@
+/* Blog baner, Kristali tipografija, bez pokretnih traka, skript samo u nazivu */
+(function(){
+  var P=location.pathname;
+  var css=document.createElement('style');
+  css.textContent='#mj-baner{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-baner img{display:block;width:100%;height:auto}';
+  document.head.appendChild(css);
+  function marquees(){
+    document.querySelectorAll('div,section').forEach(function(e){
+      if(e.dataset.mjnm)return;var a=getComputedStyle(e).animationName;
+      if(a&&a.indexOf('marquee')>-1){var band=e.parentElement;band.style.setProperty('display','none','important');e.dataset.mjnm=1}
+    });
+  }
+  function script(){
+    document.querySelectorAll('body *').forEach(function(e){
+      if(e.children.length||e.dataset.mjsf)return;var t=e.textContent.trim();if(!t)return;
+      e.dataset.mjsf=1;var c=getComputedStyle(e),f=c.fontFamily;
+      if(!/Corinthia|Great Vibes/i.test(f))return;
+      if(/^Mnjauprrrrr$/i.test(t)||e.closest('#mfoot,.mj-logo,.gw-s'))return;
+      var fs=parseFloat(c.fontSize)||30;
+      e.style.setProperty('font-family',"'Instrument Serif',Georgia,serif",'important');
+      e.style.setProperty('font-size',Math.max(16,Math.round(fs*.62))+'px','important');
+      e.style.setProperty('font-weight','400','important');
+      e.style.setProperty('letter-spacing','.07em','important');
+      e.style.setProperty('text-transform','uppercase','important');
+      e.style.setProperty('transform','none','important');
+    });
+  }
+  function baner(){
+    if(!/^\/blog\/?$/.test(P)||document.getElementById('mj-baner'))return;
+    var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /svaki dan jedan/i.test(x.textContent)});
+    if(!h)return;var sec=h.closest('section')||h.parentElement.parentElement;if(!sec||!sec.parentNode)return;
+    var d=document.createElement('div');d.id='mj-baner';d.innerHTML='<img src="/assets/blog/baner.jpg" alt="Blog svaki dan uz kaficu: astro">';
+    sec.parentNode.insertBefore(d,sec);
+  }
+  function kristali(){
+    if(!/^\/kristali\/?$/.test(P))return;
+    if(!document.getElementById('mj-kr-css')){var s=document.createElement('style');s.id='mj-kr-css';
+      s.textContent='.mj-kr-lead{font:500 18px/1.8 Montserrat,Inter,sans-serif!important;color:#1D1A17!important}.mj-kr-sub{font:700 17px/1.5 Montserrat,Inter,sans-serif!important;color:#1D1A17!important;letter-spacing:.02em!important}.mj-kr-body{font:400 17px/1.85 Montserrat,Inter,sans-serif!important;color:#2f2923!important}';
+      document.head.appendChild(s)}
+    document.querySelectorAll('body *').forEach(function(e){
+      if(e.children.length||e.dataset.mjkr||e.closest('nav,header,#mfoot,footer'))return;var t=e.textContent.trim();if(!t)return;
+      var c=getComputedStyle(e),fs=parseFloat(c.fontSize),w=+c.fontWeight,ff=c.fontFamily;
+      if(!/Inter|Montserrat/i.test(ff)||fs!==20&&fs!==19)return;
+      e.dataset.mjkr=1;
+      if(w>=700)e.classList.add('mj-kr-sub');else if(w>=600)e.classList.add('mj-kr-lead');else e.classList.add('mj-kr-body');
+    });
+  }
+  function all(){marquees();script();baner();kristali()}
+  setInterval(all,1500);all();
+  new MutationObserver(function(){setTimeout(all,100)}).observe(document.documentElement,{childList:true,subtree:true});
+})();
