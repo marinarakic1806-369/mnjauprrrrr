@@ -140,7 +140,7 @@ class Component extends DCLogic {
     return L.sort((a, b) => a.d < b.d ? -1 : 1).map(p => ({ ...p, g: this.GR[p.k] || 'Nebo' }));
   }
   today() { const n = new Date(Date.now() + 6 * 36e5); if (!/mnjauprrrrr\.com$/.test(location.hostname)) return '9999'; return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
-  list() { const f = this.state.filter, t = this.today(); return this.all().filter(p => p.d <= t && (f === 'Sve' || p.g === f)); }
+  list() { const f = this.state.filter, t = this.today(); return this.all().filter(p => (p.d <= t || p.otvoren) && (f === 'Sve' || p.g === f)); }
   componentDidMount() { this.navRs = () => { const m = innerWidth < 860; if (m !== this.state.mob) this.setState({ mob: m, menu: false }); }; addEventListener('resize', this.navRs);
     const wait = () => { if (window.MJ_NOV && window.MJ_NOV.length) { this.forceUpdate(); setTimeout(() => this.observe(), 50); } else setTimeout(wait, 80); };
     wait();
