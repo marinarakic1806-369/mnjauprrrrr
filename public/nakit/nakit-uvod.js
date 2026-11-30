@@ -15,18 +15,17 @@
   ".mju-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);display:block;cursor:pointer;transition:background .3s}"+
   ".mju-dots i.on{background:#fff}"+
   ".mju-t{text-align:center;padding:clamp(30px,5vw,60px) 20px clamp(16px,2.5vw,30px);color:#1D1A17}"+
-  ".mju-t .k{font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#1D1A17}"+
+  ".mju-t .k{display:inline-block;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;border-bottom:1px solid #1D1A17;padding-bottom:5px}"+
   ".mju-t .h{margin:14px 0 0;font:400 clamp(40px,6.4vw,84px)/1.05 'Instrument Serif',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#1D1A17}"+
   ".mju-hide{display:none!important}"+
   ".mju-d{position:relative;width:100%;margin:0}"+
   ".mju-d .vp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EAD9CB}"+
   ".mju-d .tr{display:flex;height:100%;transition:transform 1s cubic-bezier(.65,0,.35,1)}"+
   ".mju-d .tr img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}"+
-  ".mju-d .cap{text-align:center;margin-top:26px;color:#1D1A17}"+
-  ".mju-d .cap b{display:block;font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}"+
-  ".mju-d .cap span{display:block;margin-top:10px;font:300 16px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.75)}"+
-  ".mju-d .cap a{display:inline-block;margin-top:16px;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;border-bottom:1px solid #1D1A17;padding-bottom:5px;cursor:pointer}"+
-  "@media(max-width:700px){.mju-a{aspect-ratio:4/3}.mju-d .vp{aspect-ratio:4/3}}";
+  ".mju-cap{text-align:center;margin:clamp(22px,3vw,34px) 0 clamp(20px,3vw,32px);color:#1D1A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}"+
+  ".mju-cap b{font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}"+
+  ".mju-cap span{margin-left:14px;font:300 16px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.75)}"+
+  "@media(max-width:700px){.mju-cap{white-space:normal}.mju-cap b,.mju-cap span{display:block;margin:0}.mju-cap span{margin-top:6px}.mju-a{aspect-ratio:4/3}.mju-d .vp{aspect-ratio:4/3}}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
   function slide(root,imgs,ms){var cur=0,t;function show(n){cur=(n+imgs.length)%imgs.length;imgs.forEach(function(im,k){im.classList.toggle('on',k==cur)});
@@ -49,19 +48,19 @@
     /* 1) slajd na vrhu */
     var a=document.createElement('div');a.className='mju-a';
     a.innerHTML=A.map(function(s){return '<img src="'+s+'" alt="">'}).join('')+'<div class="mju-dots">'+A.map(function(){return '<i></i>'}).join('')+'</div>';
-    sec.appendChild(a);
+    sec.appendChild(cp);sec.appendChild(a);
     /* 2) centriran natpis */
     var t=document.createElement('div');t.className='mju-t';
-    t.innerHTML='<div class="k">Poludrago kamenje i hirurški čelik</div><h2 class="h">Čarolija detalja</h2>';
+    t.innerHTML='<div class="k">Kolekcija</div><h2 class="h">Čarolija detalja</h2>';
     wrap.insertBefore(t,wrap.firstChild);
     /* 4) slajd kao u videu, ispod kartica */
     var d=document.createElement('div');d.className='mju-d';
-    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){return '<img src="/assets/nakit-uvod/s'+x.i+'.jpg?v=2" alt="'+x.n+'" data-n="'+x.n+'">'}).join('')+'</div></div><div class="cap"><b></b><span></span><a>Pogledaj</a></div>';
+    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){return '<img src="/assets/nakit-uvod/s'+x.i+'.jpg?v=2" alt="'+x.n+'" data-n="'+x.n+'">'}).join('')+'</div></div>';
     sec.insertBefore(d,wrap);
+    var cp=document.createElement('div');cp.className='mju-cap';cp.innerHTML='<b></b><span></span>';
     slide(a,[].slice.call(a.querySelectorAll('img')),4500);
-    var tr=d.querySelector('.tr'),b=d.querySelector('.cap b'),sp=d.querySelector('.cap span'),lk=d.querySelector('.cap a'),k=0;
+    var tr=d.querySelector('.tr'),b=cp.querySelector('b'),sp=cp.querySelector('span'),k=0;
     function setD(n){k=(n+D.length)%D.length;tr.style.transform='translateX(-'+(k*100)+'%)';b.textContent=D[k].n;sp.textContent=D[k].d}
-    lk.onclick=function(){cardClick(D[k].n)};
     [].slice.call(tr.children).forEach(function(im){im.onclick=function(){cardClick(im.getAttribute('data-n'))}});
     setD(0);setInterval(function(){setD(k+1)},4500);
   }
