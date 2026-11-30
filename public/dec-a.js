@@ -1,23 +1,26 @@
 window.MJ_NOV=(window.MJ_NOV||[]).concat([
 {id:'decembar-nebo',d:'2026-12-01',k:'Tranziti',t:'Decembar: mesec kad konačno kreneš',x:`
-Ceo novembar si čekala. Odluke su stajale, ljudi su se vraćali iz prošlosti, novac je kasnio. Decembar je mesec kada se točak ponovo okreće. Ne naglo, nego sigurno.
+Ceo novembar si čekala. Odluke su stajale, ljudi su se vraćali iz prošlosti, novac je kasnio. Dosta. Decembar ne pita jesi li spremna, on te hvata za ramena i okreće točak. Ne naglo, nego sigurno, i to tamo gde si se najviše ustalila.
+![Decembar dolazi, uhvati ga za rogove](dec-nebo-1.jpg)
 ## Šta se dešava na nebu
-- **4. decembar:** Venera se vraća u Škorpiju i ostaje do 7. januara. Ljubav postaje duboka, ljubomorna i iskrena.
-- **6. decembar:** Merkur konačno ulazi u Strelca. Posle sporog, zapetljanog novembra, razgovori idu brže i lakše se planira.
-- **9. decembar:** Mlad Mesec u Strelcu. Najbolja noć za želju koja ide daleko.
-- **11. decembar:** Saturn se okreće direktno u Ovnu. Kočnica koju si osećala od leta polako popušta.
-- **12. decembar:** Neptun se okreće direktno. Magla se diže.
+- **4. decembar:** Venera se vraća u Škorpiju i ostaje do 7. januara. Ljubav postaje duboka, ljubomorna i iskrena. Nema više „možda“.
+- **6. decembar:** Merkur konačno ulazi u Strelca. Posle sporog, zapetljanog novembra, razgovori lete, a planovi opet imaju smisla.
+- **9. decembar:** Mlad Mesec u Strelcu. Najbolja noć za želju koja ide daleko. Piši je krupnim slovima.
+- **11. decembar:** Saturn se okreće direktno u Ovnu. Kočnica koju si osećala od leta konačno popušta. Pusti nogu s nje.
+- **12. decembar:** Neptun se okreće direktno. Magla se diže i vidiš šta je bilo stvarno, a šta samo lepo upakovano.
 - **13. decembar:** Jupiter kreće retrogradno u Lavu, sve do aprila. Sreća se vraća po ono što si propustila.
 - **15. decembar:** Venera izlazi iz senke retrogradnog hoda. Priča sa ljubavnim i novčanim zastojima iz oktobra i novembra se zvanično zatvara.
-- **21. decembar:** zimski solsticij, Sunce ulazi u Jarca. Najduža noć, pa svetlo raste.
-- **24. decembar:** pun Mesec u Raku, i to najveći supermesec u celoj godini.
+- **21. decembar:** zimski solsticij, Sunce ulazi u Jarca. Najduža noć, pa svetlo raste. Od tada ide samo na bolje.
+- **24. decembar:** pun Mesec u Raku, i to najveći supermesec u celoj godini. Sve što si držala u sebi traži da izađe.
 - **25. decembar:** Merkur ulazi u Jarca. Fokus se seli sa priče na konkretan plan za Novu godinu.
+![Ceo novembar si čekala, točak se ponovo okreće](dec-nebo-2.jpg)
 ## Mars ceo mesec u Devici
-Mars je u Devici ceo decembar. To znači: manje priče, više urađenog. Spisak, plan, jedan korak dnevno. Ne sanjaj veliko pa odustani. Uradi malo, pa još malo.
+Mars je u Devici ceo decembar. To znači: manje priče, više urađenog. Spisak, plan, jedan korak dnevno. Ne sanjaj veliko pa odustani. Uradi malo, pa još malo, pa još. Tako se osvajaju meseci.
 ## Zašto baš sada
-Kraj godine je trenutak kada svi žele da daju i dobiju nešto što ima smisla. Poklon koji kaže: vidim te. Nameru koja kaže: ove godine idem do kraja. Decembar ti daje oba.
+Kraj godine je trenutak kada svi žele da daju i dobiju nešto što ima smisla. Poklon koji kaže: vidim te. Nameru koja kaže: ove godine idem do kraja. Decembar ti daje oba, samo moraš da ispružiš ruku.
 > Ne moraš da čekaš januar da bi počela iz početka.
-Ceo decembar te ovde čeka po jedan tekst dnevno. Ljubav, novac, mitovi o zabranjenim ljubavima i kamenje koje prati svaku temu. Vrati se sutra.
+Ceo decembar te ovde čeka po jedan tekst dnevno. Ljubav, novac, mitovi o zabranjenim ljubavima i kamenje koje prati svaku temu. Vrati se sutra, a do tada uđi u decembar sa nakitom koji govori kada ti ćutiš.
+![Nakit koji govori kada ti ćutiš](dec-nebo-3.jpg)
 [Pogledaj nakit](nakit)
 `},
 {id:'devica',d:'2026-12-02',k:'Astro kutak',t:'Devica: ljubav koja se dokazuje delom',x:`
