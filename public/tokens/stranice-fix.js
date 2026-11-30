@@ -2,7 +2,7 @@
 (function(){
   var P=location.pathname;
   var css=document.createElement('style');
-  css.textContent='#mj-baner,#mj-kbaner{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-baner img,#mj-kbaner img{display:block;width:100%;height:auto}';
+  css.textContent='a.scp0[href="/kamen/"]{display:none!important}.mj-hide{display:none!important}#mj-baner,#mj-kbaner{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-baner img,#mj-kbaner img{display:block;width:100%;height:auto}';
   document.head.appendChild(css);
   function marquees(){
     document.querySelectorAll('div,section').forEach(function(e){
@@ -52,7 +52,36 @@
       if(w>=700)e.classList.add('mj-kr-sub');else if(w>=600)e.classList.add('mj-kr-lead');else e.classList.add('mj-kr-body');
     });
   }
-  function all(){marquees();script();baner();kbaner();kristali()}
+  function hide(e){if(e&&!e.classList.contains('mj-hide'))e.classList.add('mj-hide')}
+  function cistac(){
+    var T=document.body.innerText||'';
+    /* 1 min čitanja, Po porudžbini oznaka (žuta) */
+    document.querySelectorAll('body *').forEach(function(e){
+      if(e.children.length||e.closest('#mfoot,nav'))return;var t=e.textContent.trim();
+      if(/^\d+\s*min\.?\s*čitanja$/i.test(t)||/^po porudžbini$/i.test(t)&&e.tagName!=='A')hide(e);
+    });
+    /* blog lista: brojevi uz filtere, red '32 teksta', veliki brojevi, 'Pročitaj' */
+    document.querySelectorAll('button sup').forEach(hide);
+    var r=document.querySelector('[data-dc-tpl="63"]>[data-dc-tpl="64"]');if(r&&/tekst/i.test(r.textContent))hide(r);
+    document.querySelectorAll('a[data-row]').forEach(function(a){
+      if(a.dataset.mjc)return;a.dataset.mjc=1;
+      if(a.children[0])hide(a.children[0]);if(a.children[2])hide(a.children[2]);
+      a.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
+    });
+    /* blog naslov bliže slici */
+    var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /svaki\s+dan\s+jedan/i.test(x.textContent)});
+    if(h){var hd=h.closest('header');if(hd)hd.style.setProperty('padding-top','28px','important')}
+    /* tekst: sadržaj "U ovom tekstu" i brojevi 01, 02.. uz naslove */
+    if(/U OVOM TEKSTU/i.test(T)){
+      document.querySelectorAll('body *').forEach(function(e){
+        if(e.closest('#mfoot,nav'))return;
+        if(!e.children.length&&/^0\d$/.test(e.textContent.trim()))hide(e);
+        if(e.children.length&&/^U ovom tekstu/i.test(e.textContent.trim())&&e.textContent.length<400)hide(e);
+      });
+    }
+    /* 'Sledeći' i slični u blog tekstu */
+  }
+  function all(){marquees();script();baner();kbaner();kristali();cistac()}
   setInterval(all,1500);all();
   new MutationObserver(function(){setTimeout(all,100)}).observe(document.documentElement,{childList:true,subtree:true});
 })();
