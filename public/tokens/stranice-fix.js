@@ -42,7 +42,7 @@
     var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /^o meni$/i.test(x.textContent.trim())});
     if(!h)return;var ar=h.parentElement;if(!ar)return;
     if(!document.getElementById('mj-omeni')){
-      var o=document.createElement('div');o.id='mj-omeni';o.innerHTML='<img src="/assets/blog/o-meni.jpg" alt="Ko sam ja: o meni">';
+      var o=document.createElement('div');o.id='mj-omeni';o.innerHTML='<img src="/assets/blog/o-meni.jpg?v=2" alt="Ko sam ja: o meni">';
       var sec=h.closest('section');var top=sec&&sec.parentNode?sec:ar;top.parentNode.insertBefore(o,top);
     }
     [].slice.call(ar.children).forEach(function(c,i){if(c===h||(i<3&&c.tagName==='DIV'))hide(c)});
