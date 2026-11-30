@@ -1,4 +1,5 @@
 (function(){
+  try{history.scrollRestoration='manual';if(/^\/celik\/?$/.test(location.pathname)){scrollTo(0,0);setTimeout(function(){scrollTo(0,0)},300)}}catch(e){}
   var done=false,loading=false;
   function foot(b){var i=document.querySelector('#mfoot img.e');if(!i)return;var u=b?'/assets/kamen/koverta.webp?v=1':'/assets/kamen/koverta-sampanj.webp?v=1';if(i.getAttribute('src')!==u)i.setAttribute('src',u);}
   function place(){
@@ -24,7 +25,7 @@
       var r=sec.getBoundingClientRect();
       if(r.top<innerHeight+800&&r.bottom>-800){
         loading=true;clearInterval(t);removeEventListener('scroll',go);
-        var s=document.createElement('script');s.src='/nakit/koverta.js?v=29';
+        var s=document.createElement('script');s.src='/nakit/koverta.js?v=30';
         s.onload=function(){var host=document.createElement('div');sec.appendChild(host);window.MJKoverta.mount(host);};
         document.head.appendChild(s);
       }

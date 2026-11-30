@@ -15,7 +15,7 @@
   "@font-face{font-family:MjT;font-weight:500;font-display:swap;src:url(/fonts/montserrat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}"+
   "@font-face{font-family:MjS;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA}"+
   "@font-face{font-family:MjS;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}"+
-  ".mjh{position:relative;margin:0 0 28px;text-align:center;background:none;padding:0}"+
+  ".mjh{position:relative;margin:-36px 0 28px;text-align:center;background:none;padding:0}"+
   ".mjh .pic{position:relative;height:auto;display:block}"+
   ".mjh img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}"+
   ".mjh .k{margin-top:26px;font:500 11px MjT,Montserrat,sans-serif;letter-spacing:.28em;color:#3A2E22;text-transform:uppercase}"+
@@ -31,7 +31,7 @@
     var h=document.createElement('div');h.className='mjh';
     h.innerHTML='<div class="mjhw"><span class="bk">← Nakit</span></div><div class="pic"><img src="/assets/nakit-uvod/'+c.s+'.jpg?v=2" alt="'+c.n+'"></div><div class="k">Nakit od poludragog kamenja i hirurškog čelika</div><p>'+c.d+'</p>';
     row.parentNode.insertBefore(h,row);
-    h.querySelector('.bk').onclick=function(){location.hash='#nakit';location.reload()};
+    h.querySelector('.bk').onclick=function(){location.href='/nakit/'};
         row.style.display='none';
     return true;
   }
