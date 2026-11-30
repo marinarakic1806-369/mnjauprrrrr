@@ -238,7 +238,7 @@ class Component extends DCLogic {
   }
   anim() { return this.props.animacije !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
   componentDidUpdate(pp, ps) {
-    if (ps.filter !== this.state.filter && this.anim()) requestAnimationFrame(() => document.querySelectorAll('[data-card]').forEach((c, i) => { c.style.clipPath = 'none'; c.animate([{ opacity: 0, transform: 'translateY(30px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); }));
+    if (ps && ps.filter !== this.state.filter && this.anim()) requestAnimationFrame(() => document.querySelectorAll('[data-card]').forEach((c, i) => { c.style.clipPath = 'none'; c.animate([{ opacity: 0, transform: 'translateY(30px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); }));
   }
   componentDidMount() {
     const E = 'cubic-bezier(.2,.7,.2,1)';
@@ -373,5 +373,5 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/footer/krem.js?v=10"></script><script src="/tokens/herobtn.js?v=4"></script><script src="/tokens/liquid.js?v=1"></script><script src="/nakit/cat-head.js?v=13"></script><script src="/nakit/cat-prod.js?v=27"></script><script src="/nakit/prod-extra.js?v=14"></script><script src="/nakit/nakit-uvod.js?v=8"></script><script src="/tokens/home-snap.js?v=1" defer></script><script src="/tokens/stranice-fix.js?v=28" defer></script></body>
+<script src="/footer/krem.js?v=10"></script><script src="/tokens/herobtn.js?v=4"></script><script src="/tokens/liquid.js?v=1"></script><script src="/nakit/cat-head.js?v=13"></script><script src="/nakit/cat-prod.js?v=27"></script><script src="/nakit/prod-extra.js?v=14"></script><script src="/nakit/nakit-uvod.js?v=8"></script><script src="/tokens/home-snap.js?v=1" defer></script><script src="/tokens/stranice-fix.js?v=29" defer></script></body>
 </html>
