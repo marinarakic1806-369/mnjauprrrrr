@@ -79,7 +79,15 @@
         if(e.children.length&&/^U ovom tekstu/i.test(e.textContent.trim())&&e.textContent.length<400)hide(e);
       });
     }
-    /* 'Sledeći' i slični u blog tekstu */
+    document.querySelectorAll('aside').forEach(function(a){
+      if(a.classList.contains('mj-hide')&&a.parentElement&&!a.parentElement.dataset.mjg){var g=a.parentElement;g.dataset.mjg=1;
+        g.style.setProperty('grid-template-columns','minmax(0,720px)','important');g.style.setProperty('justify-content','center','important')}
+    });
+    document.querySelectorAll('a[href="/kamen/"],a[href$="mnjauprrrrr.com/kamen/"]').forEach(function(a){if(/saznaj/i.test(a.textContent)&&/ne znaš/i.test(a.textContent))hide(a)});
+    document.querySelectorAll('body *').forEach(function(e){
+      if(e.children.length||e.closest('#mfoot,nav'))return;
+      if(/^sledeći\s*→?$/i.test(e.textContent.trim())){var a=e.closest('a');if(a)hide(a)}
+    });
   }
   function all(){marquees();script();baner();kbaner();kristali();cistac()}
   setInterval(all,1500);all();
