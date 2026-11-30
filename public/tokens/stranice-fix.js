@@ -2,7 +2,7 @@
 (function(){
   var P=location.pathname;
   var css=document.createElement('style');
-  css.textContent='a.scp0[href="/kamen/"]{display:none!important}.mj-hide{display:none!important}#mj-sreca{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-sreca img{display:block;width:100%;height:auto}#mj-baner,#mj-kbaner{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-baner img,#mj-kbaner img{display:block;width:100%;height:auto}';
+  css.textContent='a.scp0[href="/kamen/"]{display:none!important}.mj-hide{display:none!important}#mj-omeni{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-omeni img{display:block;width:100%;height:auto}#mj-zvoni{display:block;text-align:center;margin:40px auto 30px}#mj-zvoni img{display:block;width:min(420px,80%);height:auto;margin:0 auto}#mj-zvoni .mj-zv{margin-top:26px;font:400 clamp(40px,5.5vw,72px)/1 "Instrument Serif",Georgia,serif;letter-spacing:.07em;text-transform:uppercase;color:#1D1A17}#mj-sreca{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-sreca img{display:block;width:100%;height:auto}#mj-baner,#mj-kbaner{display:block;width:100%;max-width:1440px;margin:0 auto}#mj-baner img,#mj-kbaner img{display:block;width:100%;height:auto}';
   document.head.appendChild(css);
   function marquees(){
     document.querySelectorAll('div,section').forEach(function(e){
@@ -31,7 +31,26 @@
     if(!h)return;var sec=h.closest('section')||h.parentElement.parentElement;if(!sec||!sec.parentNode)return;
     var d=document.createElement('div');d.id='mj-baner';d.innerHTML='<img src="/assets/blog/baner.jpg?v=2" alt="Blog svaki dan uz kaficu: astro">';
     sec.parentNode.insertBefore(d,sec);
-    var d2=document.createElement('div');d2.id='mj-sreca';d2.className='mj-ban';d2.innerHTML='<img src="/assets/blog/sreca.jpg" alt="Otvori vrata: sreća voli hrabre">';sec.parentNode.insertBefore(d2,sec);
+  }
+  function srecaDno(){
+    if(!document.getElementById('mj-baner')||document.getElementById('mj-sreca'))return;
+    var row=document.querySelector('a[data-row]');if(!row)return;var sec=row.closest('section');if(!sec||!sec.parentNode)return;
+    var d=document.createElement('div');d.id='mj-sreca';d.className='mj-ban';d.innerHTML='<img src="/assets/blog/sreca.jpg" alt="Otvori vrata: sreća voli hrabre">';
+    sec.parentNode.insertBefore(d,sec.nextSibling);
+  }
+  function onama(){
+    var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /^o meni$/i.test(x.textContent.trim())});
+    if(!h)return;var ar=h.parentElement;if(!ar)return;
+    if(!document.getElementById('mj-omeni')){
+      var o=document.createElement('div');o.id='mj-omeni';o.innerHTML='<img src="/assets/blog/o-meni.jpg" alt="Ko sam ja: o meni">';
+      var sec=h.closest('section');var top=sec&&sec.parentNode?sec:ar;top.parentNode.insertBefore(o,top);
+    }
+    [].slice.call(ar.children).forEach(function(c,i){if(c===h||(i<3&&c.tagName==='DIV'))hide(c)});
+    var q=[].slice.call(ar.querySelectorAll('p')).find(function(x){return /Jupiiii/.test(x.textContent)});
+    if(q&&!document.getElementById('mj-zvoni')){
+      var z=document.createElement('div');z.id='mj-zvoni';z.innerHTML='<img src="/assets/blog/zvoni.jpg" alt="Press for jewelry"><div class="mj-zv">Nakit leči.</div>';
+      q.parentNode.insertBefore(z,q);hide(q);
+    }
   }
   function kbaner(){
     if(document.getElementById('mj-kbaner'))return;
@@ -103,7 +122,7 @@
       if(/^sledeći\s*→?$/i.test(e.textContent.trim())){var a=e.closest('a');if(a)hide(a)}
     });
   }
-  function all(){marquees();script();baner();kbaner();kristali();cistac()}
+  function all(){marquees();script();baner();srecaDno();onama();kbaner();kristali();cistac()}
   setInterval(all,1500);all();
   new MutationObserver(function(){setTimeout(all,100)}).observe(document.documentElement,{childList:true,subtree:true});
 })();
