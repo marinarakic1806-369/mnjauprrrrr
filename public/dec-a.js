@@ -1,5 +1,5 @@
 window.MJ_NOV=(window.MJ_NOV||[]).concat([
-{id:'decembar-nebo',d:'2026-12-01',k:'Tranziti',t:'Decembar: mesec kad konačno kreneš',x:`
+{id:'decembar-nebo',otvoren:1,d:'2026-12-01',k:'Tranziti',t:'Decembar: mesec kad konačno kreneš',x:`
 Ceo novembar si čekala. Odluke su stajale, ljudi su se vraćali iz prošlosti, novac je kasnio. Dosta. Decembar ne pita jesi li spremna, on te hvata za ramena i okreće točak. Ne naglo, nego sigurno, i to tamo gde si se najviše ustalila.
 ![Decembar dolazi, uhvati ga za rogove](dec-nebo-1.jpg)
 ## Šta se dešava na nebu
