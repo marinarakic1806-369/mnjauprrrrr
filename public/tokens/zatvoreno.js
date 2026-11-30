@@ -1,5 +1,7 @@
 /* Privremeno zatvoren sajt. Marina ulazi preko mnjauprrrrr.com/?ja (pamti se na tom uredjaju). */
 (function(){
+  var OTVOREN=true; /* 30.11: sajt objavljen. Za ponovno zatvaranje: false */
+  if(OTVOREN)return;
   try{
     var q=location.search+location.hash;
     try{var nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.name)q+=' '+nav.name;}catch(e2){}
