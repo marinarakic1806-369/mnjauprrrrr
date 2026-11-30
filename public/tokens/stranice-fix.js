@@ -27,7 +27,7 @@
   }
   function baner(){
     if(!/^\/blog\/?$/.test(P)||document.getElementById('mj-baner'))return;
-    var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /svaki dan jedan/i.test(x.textContent)});
+    var h=[].slice.call(document.querySelectorAll('h1')).find(function(x){return /svaki\s+dan\s+jedan/i.test(x.textContent)});
     if(!h)return;var sec=h.closest('section')||h.parentElement.parentElement;if(!sec||!sec.parentNode)return;
     var d=document.createElement('div');d.id='mj-baner';d.innerHTML='<img src="/assets/blog/baner.jpg" alt="Blog svaki dan uz kaficu: astro">';
     sec.parentNode.insertBefore(d,sec);
