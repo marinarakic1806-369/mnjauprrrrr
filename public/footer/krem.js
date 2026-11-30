@@ -37,6 +37,8 @@ function clr(){
   });
 }
 var ct=0;(function t(){clr();if(ct++<12)setTimeout(t,400)})();
+function dd(){document.querySelectorAll('div[style*="min-width: 260px"]').forEach(function(p){if(!p.querySelector('a,span,button')){var w=p.parentElement;if(w)w.style.setProperty('display','none','important')}})}
+setInterval(dd,400);
 var ctm=null;function lazy(){clearTimeout(ctm);ctm=setTimeout(clr,250)}
 new MutationObserver(lazy).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});
 addEventListener('hashchange',function(){lazy();setTimeout(clr,900)});
