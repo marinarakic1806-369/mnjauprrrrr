@@ -3604,9 +3604,9 @@ const STONE_IMG = {
     alt: 'Ogrlica od zelenog aventurina na postolju'
   },
   'crni-ahat': {
-    src: 'ahat-jarac.jpg',
-    pos: '50% 60%',
-    alt: 'Prsten od crnog ahata sa znakom Jarca na postolju'
+    src: 'p-ahat-zvezdica.jpg',
+    pos: '50% 55%',
+    alt: 'Prsten Zvezdica od crnog ahata sa zlatnom zvezdicom'
   },
   'rozenkvarc': {
     src: 'bik-ogrlica.jpg',

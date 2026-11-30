@@ -60,6 +60,13 @@
     var d=document.createElement('div');d.id='mj-kbaner';d.className='mj-ban';d.innerHTML='<img src="/assets/blog/kristali-baner.jpg?v=2" alt="Energija kristala: energetski kutak">';
     hero.parentNode.insertBefore(d,hero);hero.style.setProperty('display','none','important');
   }
+  function kamenNazivi(){
+    if(!document.getElementById('mj-ws')){var ff=document.createElement('style');ff.id='mj-ws';ff.textContent="@font-face{font-family:'WindSong';font-weight:400;font-display:swap;src:url(/fonts/windsong-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}@font-face{font-family:'WindSong';font-weight:400;font-display:swap;src:url(/fonts/windsong-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}";document.head.appendChild(ff)}
+    document.querySelectorAll('div[style*="bottom: 100%"][style*="margin-bottom: 8px"]').forEach(function(e){
+      if(e.dataset.mjw)return;if(e.children.length||!e.closest('article'))return;e.dataset.mjw=1;
+      e.style.setProperty('font-family','"WindSong","Great Vibes",cursive','important');e.style.setProperty('font-size','44px','important');
+      e.style.setProperty('text-transform','none','important');e.style.setProperty('letter-spacing','0','important');e.style.setProperty('line-height','1.2','important');e.style.setProperty('margin-bottom','4px','important');e.style.setProperty('padding-right','10px','important')});
+  }
   function kristali(){
     if(!/^\/kristali\/?$/.test(P))return;
     if(!document.getElementById('mj-kr-css')){var s=document.createElement('style');s.id='mj-kr-css';
@@ -145,7 +152,13 @@
     m.style.setProperty('mask-position','50% '+y0.toFixed(2)+'px','important');
     m.style.setProperty('-webkit-mask-position','50% '+y0.toFixed(2)+'px','important');
   }
-  function all(){mobil();marquees();script();baner();srecaDno();onama();kbaner();kristali();cistac();leoSeam()}
+  function all(){mobil();marquees();script();baner();srecaDno();onama();kbaner();kristali();kamenNazivi();cistac();leoSeam()}
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest&&ev.target.closest('a');if(!a||!document.documentElement.classList.contains('mj-li'))return;var h1=document.querySelector('h1');if(!h1||h1.textContent.trim()!=='Čelik')return;
+    if(!a.closest('nav,[data-menu2],div[style*="top: 56px"]'))return;
+    var t=(a.textContent||'').trim().toLowerCase();
+    if(t==='nakit'||t==='ogrlice'||t==='narukvice'||t==='prstenje'||t==='minđuše'){ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();location.href=t==='nakit'?'/nakit/':'/nakit/'}
+  },true);
   setInterval(all,1500);all();(function r(n){all();var blog=/^\/blog\/?$/.test(location.pathname);if(!blog||document.getElementById('mj-baner')||n>8){if(window.mjReveal)window.mjReveal()}else setTimeout(function(){r(n+1)},120)})(0);setTimeout(function(){all();if(window.mjReveal)window.mjReveal()},350);
   new MutationObserver(function(){setTimeout(all,100)}).observe(document.documentElement,{childList:true,subtree:true});
 })();
