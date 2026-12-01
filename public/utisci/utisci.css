@@ -244,3 +244,7 @@
 /* 28.11 i: manji razmak izmedju utisaka i footera */
 #utisci{padding-bottom:clamp(20px,2.4vw,34px)!important}
 #utisci::after{height:30px!important}
+
+/* svetlije dno kartice da se nakit vidi */
+#utisci .u-c::after{height:34%!important;background:linear-gradient(180deg,rgba(24,16,9,0),rgba(24,16,9,.22) 40%,rgba(24,16,9,.58))!important}
+#utisci .u-t{text-shadow:0 1px 8px rgba(18,12,7,.55)}
