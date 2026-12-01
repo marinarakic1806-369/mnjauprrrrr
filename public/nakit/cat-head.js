@@ -26,16 +26,24 @@
   document.head.appendChild(st);}
   function go(){
     var cnt=[].slice.call(document.querySelectorAll('span')).find(function(e){return e.children.length==0&&/KOMAD/i.test(e.textContent)});
-    if(!cnt||document.querySelector('.mjh'))return !!document.querySelector('.mjh');
-    var row=cnt.parentElement;var tt=(row.textContent||'').replace(/[0-9]+\s*komad\w*/i,'').trim();k=K[tt];if(!k)return false;c=C[k];addStyle();
-    var h=document.createElement('div');h.className='mjh';
+    if(!cnt)return !!document.querySelector('.mjh');
+    var row=cnt.parentElement;var tt=(row.textContent||'').replace(/[0-9]+\s*komad\w*/i,'').trim();var kk=K[tt];
+    var ex=document.querySelector('.mjh');
+    if(ex){
+      /* zaglavlje vec postoji: uskladi ga sa kategorijom koja je STVARNO izabrana (React ume prvo da prikaze drugu) */
+      if(kk&&ex.dataset.k!==kk){var c2=C[kk];ex.dataset.k=kk;ex.querySelector('img').src='/assets/nakit-uvod/'+c2.s+'.jpg?v=2';ex.querySelector('img').alt=c2.n;ex.querySelector('p').textContent=c2.d}
+      if(ex.nextElementSibling!==row&&row.parentNode){row.parentNode.insertBefore(ex,row)}
+      if(row.style.display!=='none')row.style.display='none';
+      return true}
+    k=kk;if(!k)return false;c=C[k];addStyle();
+    var h=document.createElement('div');h.className='mjh';h.dataset.k=k;
     h.innerHTML='<div class="mjhw"><span class="bk">← Nakit</span></div><div class="pic"><img src="/assets/nakit-uvod/'+c.s+'.jpg?v=2" alt="'+c.n+'"></div><div class="k">Nakit od poludragog kamenja i hirurškog čelika</div><p>'+c.d+'</p>';
     row.parentNode.insertBefore(h,row);
     h.querySelector('.bk').onclick=function(){location.href='/nakit/'};
-        row.style.display='none';
+    row.style.display='none';
     return true;
   }
-  var mo=new MutationObserver(function(){if(go())mo.disconnect()});
+  var mo=new MutationObserver(function(){go()});
   mo.observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',go);
   var t=0,iv=setInterval(function(){if(go()||++t>60)clearInterval(iv)},250);

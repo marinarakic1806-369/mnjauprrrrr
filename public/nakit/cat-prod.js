@@ -10,6 +10,19 @@
   ".mjp button[aria-label]{display:none!important}"+
   ".mjp .mj-badge{display:none!important}";
   css+="@container (max-width:260px){.mjt{gap:3px}}";
+  css+=".mjt .i{display:none}"+
+  ".mj-wall .mjw{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(40px,6vw,96px) clamp(28px,5vw,80px)!important;padding:clamp(70px,7vw,120px) clamp(48px,8vw,150px)!important;background:linear-gradient(180deg,#E9E0D3,#E4D9CA)!important;position:relative;box-sizing:border-box}"+
+  ".mj-wall .mjw::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#E9E0D3,#E4D9CA);outline:2px solid #F3ECE2;outline-offset:-16px;pointer-events:none;z-index:0}"+
+  ".mj-wall .mjw::after{content:'';position:absolute;inset:34px;border:1px solid rgba(255,255,255,.75);pointer-events:none}"+
+  ".mj-wall .mjw>*{position:relative;z-index:1}"+
+  ".mj-wall .mjp{background:transparent!important;aspect-ratio:1/1!important;width:100%!important}"+
+  ".mj-wall .mjp img.pc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}"+
+  ".mj-wall .mjt{padding:14px 0 0 4px;gap:7px}"+
+  ".mj-wall .mjt .n{font-size:clamp(14px,1.25vw,19px)!important;letter-spacing:.14em}"+
+  ".mj-wall .mjt .s{font-size:clamp(11px,.9vw,13px)!important}"+
+  ".mj-wall .mjt .i{display:block;font-size:clamp(12px,.95vw,14px)!important}"+
+  ".mj-wall .mjt .c{font-size:clamp(14px,1.1vw,16px)!important}"+
+  "@media(max-width:700px){.mj-wall .mjw{padding:44px 26px!important;gap:30px 16px!important}.mj-wall .mjw::before{outline-offset:-8px}.mj-wall .mjw::after{inset:18px}}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   function info(p){var o=[];(p.info||[]).forEach(function(i){var k=i[0],v=i[1];
     if(k=='Veličina priveska')o.push('Privezak '+v);else if(k=='Veličina kamena na prstenu')o.push('Kamen '+v);else if(k=='Veličina')o.push(v);});return o.join(' · ')}
@@ -28,8 +41,13 @@
       /* skloni zlatni ram oko kartice */
       var b=box;for(var d=0;d<4&&b;d++,b=b.parentElement){var s=b.getAttribute('style')||'';if(/197, ?160, ?89/.test(s)){b.style.border='0';b.style.padding='0';break}}
       tx.className='mjt';tx.removeAttribute('style');
-      tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span><span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
+      tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span>'+(info(p)?'<span class="i">'+info(p)+'</span>':'')+'<span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
     });
+    var hh=document.querySelector('.mjh'),wm=!!(hh&&hh.dataset.k==='prstenje');
+    document.documentElement.classList.toggle('mj-wall',wm);
+    [].slice.call(document.querySelectorAll('.mjw')).forEach(function(g){g.classList.remove('mjw')});
+    var f=document.querySelector('.mjp');
+    if(f&&wm){var g=f;while(g.parentElement&&g.parentElement.querySelectorAll('.mjp').length<2)g=g.parentElement;if(g.parentElement)g.parentElement.classList.add('mjw')}
   }
   new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',go);go();
