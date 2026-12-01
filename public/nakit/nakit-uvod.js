@@ -23,7 +23,7 @@
   "html{overflow-x:clip}"+
   ".mju-a,.mju-d,.nk-gw{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important}"+
   ".nk-gw{display:none;position:relative;overflow:hidden;background:#E7DCCD;height:calc(960px*var(--gs,1))}"+
-  "@media(min-width:861px){.nk-gw{display:block}.mju-a{display:none!important}.mju-d{margin-top:90px!important}}"+
+  "@media(min-width:861px){.nk-gw{display:block}.mju-a{display:none!important}.mju-d .vp{aspect-ratio:auto!important;height:min(calc(100svh - 96px),56.25vw);background:#E4D5C8}.mju-d .tr img{object-fit:contain!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}}"+
   "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}"+
   "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}"+
   ".nk-s{position:absolute;left:50%;top:0;width:1440px;height:960px;transform-origin:50% 0;transform:translateX(-50%) scale(var(--gs,1))}"+
