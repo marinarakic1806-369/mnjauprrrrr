@@ -17,10 +17,10 @@
   ".mju-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:9px}"+
   ".mju-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);display:block;cursor:pointer;transition:background .3s}"+
   ".mju-dots i.on{background:#fff}"+
-  ".mju-t{text-align:center;padding:clamp(18px,2.2vw,32px) 20px calc(var(--mjg) + 8px);color:#1D1A17}.mju-t.t1{padding:clamp(18px,2.2vw,32px) 20px clamp(10px,1.4vw,20px)}.mju-t.t2{padding:clamp(70px,8vw,130px) 20px clamp(46px,5vw,80px)}.mju-t.t2 .w{font:400 clamp(60px,6.6vw,100px)/1 'WindSong',cursive;color:#1D1A17;padding-right:.05em}.mju-t.t2 .h{margin:clamp(14px,2vw,30px) 0 0;font-size:clamp(34px,4vw,60px);letter-spacing:.14em;text-indent:.14em}"+
+  ".mju-t{text-align:center;padding:clamp(18px,2.2vw,32px) 20px calc(var(--mjg) + 8px);color:#1D1A17}.mju-t.t1{padding:clamp(18px,2.2vw,32px) 20px clamp(10px,1.4vw,20px)}.mju-t.t2{padding:clamp(40px,4.5vw,76px) 20px clamp(56px,6vw,96px)}.mju-t.t2 .h{margin:0;font-size:clamp(34px,4.2vw,64px);letter-spacing:.1em;text-indent:.1em;white-space:nowrap}"+
   ".mju-t .k{display:inline-block;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;border-bottom:1px solid #1D1A17;padding-bottom:5px}"+
   ".mju-t .h{margin:14px 0 0;font:400 clamp(40px,6.4vw,84px)/1.05 'Instrument Serif',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#1D1A17}"+
-  ".mju-hide{display:none!important}"+
+  ".mju-hide{display:none!important}.mju-d{box-shadow:0 0 0 100vmax #EDE4D8;clip-path:inset(0 -100vmax)}"+
   "html{overflow-x:clip}"+
   ".mju-a,.mju-d,.nk-gw{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important}"+
   ".nk-gw{display:none;position:relative;overflow:hidden;background:#E7DCCD;height:calc(960px*var(--gs,1))}"+
@@ -44,7 +44,7 @@
   ".mju-d{position:relative;width:100%;margin:0}"+
   ".mju-d .vp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EDE4D8}"+
   ".mju-d .tr{position:relative;display:block;height:100%}"+
-  ".mju-d .tr .ts{position:absolute;inset:0;cursor:pointer;opacity:0;transition:opacity 1.2s ease}.mju-d .tr .ts.on{opacity:1}.mju-d .tr .ts img,.mju-d .tr .ts svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.mju-d .tr .ts svg{overflow:visible}.mju-d .tr .ts svg text{font-family:'Instrument Serif',Georgia,serif;fill:rgb(218,203,184);text-transform:uppercase}.mju-d .tr .ts svg text.l{opacity:0}.mju-d .tr .ts.on svg text.l{animation:lIn 1.3s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*110ms)}.mju-d .tr .ts.on svg{animation:twBr 5s ease-in-out 2.4s infinite alternate}@keyframes lIn{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}@keyframes twBr{from{opacity:.78}to{opacity:1}}.nk-ek{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:100svh}.nk-ek .li-opening{width:100%}.mju-off .nk-ek{display:none!important}html.nk-top aside{box-shadow:none!important}html.nk-top nav{background:rgba(237,228,216,.92)!important;box-shadow:none!important;border-bottom:0!important}"+
+  ".mju-d .tr .ts{position:absolute;inset:0;cursor:pointer;opacity:0;transition:opacity 1.2s ease}.mju-d .tr .ts.on{opacity:1}.mju-d .tr .ts img,.mju-d .tr .ts svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.mju-d .tr .ts svg{overflow:visible}.mju-d .tr .ts svg text{font-family:'Instrument Serif',Georgia,serif;fill:rgb(218,203,184);text-transform:uppercase}.mju-d .tr .ts svg text.l{opacity:0}.mju-d .tr .ts.on svg text.l{animation:lIn 1.3s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*110ms)}.mju-d .tr .ts.on svg{animation:twBr 5s ease-in-out 2.4s infinite alternate}@keyframes lIn{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}@keyframes twBr{from{opacity:.78}to{opacity:1}}.nk-ek{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:100svh}.nk-ek .li-opening{width:100%}.mju-off .nk-ek{display:none!important}html.nk-top aside{box-shadow:none!important}html.nk-top nav{background:rgba(237,228,216,.92)!important;box-shadow:0 0 0 100vmax rgba(237,228,216,.92)!important;clip-path:inset(0 -100vmax)!important;border-bottom:0!important}"+
   ".mju-cap{text-align:center;margin:var(--mjg2) 0;color:#1D1A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}"+
   ".mju-cap b{font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}"+
   ".mju-cap span{margin-left:14px;font:300 16px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.75)}"+
@@ -88,7 +88,7 @@
     sec.appendChild(cp);sec.appendChild(a);
     /* hero sa pocetne (galerijski zid) ide dole na desktopu */
     var g=document.createElement('div');g.className='nk-gw';
-    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt nk-c"><div class="nk-h"><span class="nk-ser">Lepota</span><span class="nk-ser">jednostavnosti.</span></div><div class="nk-btn"><div class="nk-gb" id="nkgb"><canvas id="nkgc" aria-hidden="true"></canvas><a class="nk-cta"><span class="nk-lbl">Istraži</span></a></div></div></div></div>';
+    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt nk-c"><div class="nk-h"><span class="nk-ser">Lepota</span><span class="nk-ser">jednostavnosti</span></div><div class="nk-btn"><div class="nk-gb" id="nkgb"><canvas id="nkgc" aria-hidden="true"></canvas><a class="nk-cta"><span class="nk-lbl">Istraži</span></a></div></div></div></div>';
     sec.appendChild(g);
     function gs(){g.style.setProperty('--gs',(g.clientWidth||innerWidth)/1440)}
     gs();addEventListener('resize',gs);
@@ -97,7 +97,7 @@
     /* 2) centriran natpis */
     var t=document.createElement('div');t.className='mju-t';
     t.className='mju-t t1';t.innerHTML='<div class="k">Kolekcija</div>';
-    var t2=document.createElement('div');t2.className='mju-t t2';t2.innerHTML='<div class="w">Mnjauprrrrr</div><h2 class="h">kolekcija</h2>';
+    var t2=document.createElement('div');t2.className='mju-t t2';t2.innerHTML='<h2 class="h">Kolekcija nakita</h2>';
     wrap.insertBefore(t,wrap.firstChild);
     var ek=document.createElement('section');ek.className='nk-ek';t.after(ek);ek.after(t2);
     for(var an=ek.parentElement;an&&an.id!=='root'&&an!==document.body;an=an.parentElement){var cs=getComputedStyle(an);if(/hidden|auto|scroll/.test(cs.overflowX+' '+cs.overflowY))an.style.setProperty('overflow','clip','important')}
