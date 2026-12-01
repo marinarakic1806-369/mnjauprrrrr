@@ -177,7 +177,7 @@
     var shadow='drop-shadow(14px 12px 14px rgba(70,45,15,.30))';
     c0.style.width=px(L.vSolo);
     var fo=still?0:eio(span(p,[.89,.92]));c0.style.opacity=(a1*(1-fo)).toFixed(3);
-    var by=L.compact?L.byF:mix(L.byA,L.byF,wo);
+    var by=L.compact?L.byF:mix(L.byA,L.byF,wo)-H*0.035;
     c0.style.transform='translate3d('+px((L.compact?L.bx:mix(L.ax,L.bx,wo))-L.vSolo/2)+','+px(by-L.vSolo*RV/2+(1-a1)*22)+',0) scale('+(0.9+0.1*a1).toFixed(4)+')';
     c0.style.filter=((1-a1)>.01?'blur('+((1-a1)*16).toFixed(2)+'px) ':'')+shadow;
     c0.style.visibility=(a1*(1-fo))<.002?'hidden':'visible';
