@@ -34,8 +34,8 @@
   ".nk-txt{position:absolute;left:876px;width:540px;top:120px;z-index:4;color:#54402F}"+
   ".nk-l1,.nk-l2{display:block;font:400 62px/72px 'Instrument Serif',Georgia,serif;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}"+
   ".nk-pen{font:400 82px/0 'WindSong',cursive;text-transform:none;letter-spacing:0;margin-left:.22em}"+
-  ".nk-btn{margin:44px 0 0 calc(50% - 112px)}"+
-  ".nk-big{font-size:84px;line-height:88px;margin-left:4px}.nk-wl{font-size:90px!important;margin-left:.05em!important;display:block;line-height:.7!important;margin-top:38px}.nk-l2{height:92px}.nk-sm{margin:20px 0 0 4px;font:400 19px/1.5 Montserrat,sans-serif;color:#54402F;letter-spacing:.01em}"+
+  ".nk-btn{margin:44px 0 0 4px}"+
+  ".nk-big{font-size:84px;line-height:88px;margin-left:4px}.nk-wl{font-size:90px!important;margin-left:.05em!important;display:block;line-height:.7!important;margin-top:20px}.nk-l2{height:80px}.nk-sm{margin:0 0 0 4px;max-width:470px;font:400 30px/1.4 Montserrat,sans-serif;color:#2A1D14;letter-spacing:.005em}.nk-h,.nk-b{transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s ease}.nk-b{position:absolute;left:0;top:70px;opacity:0;filter:blur(8px);transform:translateY(12px);pointer-events:none}.nk-b.on{opacity:1;filter:none;transform:none;pointer-events:auto}.nk-h.off{opacity:0;filter:blur(10px);transform:translateY(-10px)}.nk-h .nk-l1,.nk-h .nk-pen{color:#2A1D14}"+
   ".nk-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:136.5px;height:39px;border-radius:999px;cursor:pointer;color:#6B4E1C;background:linear-gradient(180deg,rgba(255,250,240,.82),rgba(250,240,222,.55) 60%,rgba(255,250,240,.7));box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7)}"+
   ".nk-gb{position:relative;display:inline-block}.nk-gb canvas{position:absolute;left:-160px;top:-150px;width:calc(100% + 320px);height:calc(100% + 260px);z-index:3;pointer-events:none;filter:blur(4.5px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%)}.nk-gb .nk-cta{position:relative;z-index:2;isolation:isolate;transition:transform .3s}.nk-gb .nk-cta:hover{transform:scale(1.05)}.nk-gb .nk-cta.flash{filter:brightness(1.05);box-shadow:0 0 16px 3px rgba(255,251,244,.6),0 2px 8px rgba(120,86,30,.14),inset 0 0 12px 8px rgba(255,250,240,.5)}"+
   ".nk-lbl{font:400 14px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:#2A1D10}"+
@@ -86,7 +86,7 @@
     sec.appendChild(cp);sec.appendChild(a);
     /* hero sa pocetne (galerijski zid) ide dole na desktopu */
     var g=document.createElement('div');g.className='nk-gw';
-    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt"><div><span class="nk-l1 nk-big">Energija</span><span class="nk-l2"><span class="nk-pen nk-wl">ne laže</span></span><p class="nk-sm">Kad je za tebe, čuješ i šapat.</p></div><div class="nk-btn"><div class="nk-gb" id="nkgb"><canvas id="nkgc" aria-hidden="true"></canvas><a class="nk-cta"><span class="nk-lbl">Kolekcija</span></a></div></div></div></div>';
+    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt"><div class="nk-h"><span class="nk-l1 nk-big">Energija</span><span class="nk-l2"><span class="nk-pen nk-wl">ne laže</span></span></div><div class="nk-b"><p class="nk-sm">Kad je za tebe, čuješ i šapat.</p><div class="nk-btn"><div class="nk-gb" id="nkgb"><canvas id="nkgc" aria-hidden="true"></canvas><a class="nk-cta"><span class="nk-lbl">Kolekcija</span></a></div></div></div></div>';
     sec.appendChild(g);
     function gs(){g.style.setProperty('--gs',(g.clientWidth||innerWidth)/1440)}
     gs();addEventListener('resize',gs);
@@ -163,4 +163,4 @@
   }
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))requestAnimationFrame(tick);
 })();
-
+(function(){var ph=0;function step(){var h=document.querySelector('.nk-h'),b=document.querySelector('.nk-b');if(!h||!b)return;if(ph===0){h.classList.add('off');setTimeout(function(){b.classList.add('on')},900)}else{b.classList.remove('on');setTimeout(function(){h.classList.remove('off')},900)}ph=1-ph}setInterval(step,ph===0?5600:5600);})();
