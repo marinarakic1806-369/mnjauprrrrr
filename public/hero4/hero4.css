@@ -178,7 +178,7 @@ html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-anim
 .gw .gw-txt{position:absolute;right:0;left:auto;top:0;bottom:0;width:31%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 3vw;box-sizing:border-box}
 .gw .gt-l1,.gw .gt-l2{font-size:4.1vw;line-height:1.04}
 .gw .gt-pen{display:block;font-size:5.3vw;line-height:.95;margin:.12em 0 0 .48em}
-.gw .gw-btn{margin:clamp(28px,3vw,56px) 2.4vw 0 0;align-self:flex-end}
+.gw .gw-btn{margin:clamp(28px,3vw,56px) 0 0 3.35vw}
 .gw .gw-btn .cta{width:140px;height:42px}
 .gw .gw-btn .lbl{font-size:14px}
 
