@@ -7,6 +7,7 @@
     {f:'prstenje',n:'Prstenje',d:'Mali krug koji nosiš na ruci.'},
     {f:'narukvice',n:'Narukvice',d:'Kamen na tvom zglobu, svaki dan.'}
   ];
+  var WD={ogrlice:[396,411,132,'OGRLICE'],mindjuse:[421,405,132,'MINĐUŠE'],prstenje:[448,405,132,'PRSTENJE'],narukvice:[517,405,132,'NARUKVICE']};
   var css=":root{--mjg:clamp(30px,4.4vw,60px);--mjg2:clamp(26px,3.6vw,48px)}"+
   ".mju-off .mju-a,.mju-off .mju-d,.mju-off .mju-t,.mju-off .mju-cap,.mju-off [data-mju-grid]{display:none!important}"+
   ".mju-t .k{cursor:pointer}"+
@@ -16,14 +17,14 @@
   ".mju-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:9px}"+
   ".mju-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);display:block;cursor:pointer;transition:background .3s}"+
   ".mju-dots i.on{background:#fff}"+
-  ".mju-t{text-align:center;padding:var(--mjg) 20px calc(var(--mjg) + 8px);color:#1D1A17}"+
+  ".mju-t{text-align:center;padding:clamp(18px,2.2vw,32px) 20px calc(var(--mjg) + 8px);color:#1D1A17}"+
   ".mju-t .k{display:inline-block;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;border-bottom:1px solid #1D1A17;padding-bottom:5px}"+
   ".mju-t .h{margin:14px 0 0;font:400 clamp(40px,6.4vw,84px)/1.05 'Instrument Serif',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#1D1A17}"+
   ".mju-hide{display:none!important}"+
   "html{overflow-x:clip}"+
   ".mju-a,.mju-d,.nk-gw{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important}"+
   ".nk-gw{display:none;position:relative;overflow:hidden;background:#E7DCCD;height:calc(960px*var(--gs,1))}"+
-  "@media(min-width:861px){html.nk-top nav{box-sizing:border-box!important;width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;padding:0 max(60px,calc((100vw - 1440px)/2 + 86px))!important}.nk-gw{display:block}.mju-a{display:none!important}.mju-d{margin-top:0!important}.mju-d .vp{aspect-ratio:auto!important;height:max(calc(100svh - 91px),520px);background:#EDE4D8}.mju-d .tr img{inset:auto!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:auto!important;max-width:none!important;height:min(94%,720px)!important;aspect-ratio:16/9;object-fit:contain!important}}}"+
+  "@media(min-width:861px){html.nk-top nav{box-sizing:border-box!important;width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;padding:0 max(60px,calc((100vw - 1440px)/2 + 86px))!important}.nk-gw{display:block}.mju-a{display:none!important}.mju-d{margin-top:0!important}.mju-d .vp{--nkh:min(calc(max(calc(100svh - 91px),520px) * .94),720px);--nkup:0px;aspect-ratio:auto!important;height:calc(max(calc(100svh - 91px),520px) - clamp(60px,20svh,170px));background:#EDE4D8}.mju-d .tr .ts{inset:auto!important;left:50%!important;top:calc(50% - var(--nkup,0px))!important;transform:translate(-50%,-50%)!important;width:calc(var(--nkh) * 16 / 9)!important;height:var(--nkh)!important}}}"+
   "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}"+
   "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}"+
   ".nk-s{position:absolute;left:50%;top:0;width:1440px;height:960px;transform-origin:50% 0;transform:translateX(-50%) scale(var(--gs,1))}"+
@@ -43,7 +44,7 @@
   ".mju-d{position:relative;width:100%;margin:0}"+
   ".mju-d .vp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EDE4D8}"+
   ".mju-d .tr{position:relative;display:block;height:100%}"+
-  ".mju-d .tr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;opacity:0;transition:opacity 1.2s ease}.mju-d .tr img.on{opacity:1}html.nk-top aside{box-shadow:none!important}html.nk-top nav{background:rgba(237,228,216,.92)!important;box-shadow:none!important;border-bottom:0!important}"+
+  ".mju-d .tr .ts{position:absolute;inset:0;cursor:pointer;opacity:0;transition:opacity 1.2s ease}.mju-d .tr .ts.on{opacity:1}.mju-d .tr .ts img,.mju-d .tr .ts svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.mju-d .tr .ts svg{overflow:visible}.mju-d .tr .ts svg text{font-family:'Instrument Serif',Georgia,serif;fill:rgb(218,203,184);text-transform:uppercase}.mju-d .tr .ts.on svg{animation:twIn 2.2s cubic-bezier(.22,.7,.2,1) both}.mju-d .tr .ts.on svg text{animation:twBr 5s ease-in-out 2.2s infinite alternate}@keyframes twIn{from{clip-path:inset(0 100% 0 0);transform:translateY(18px);opacity:0}to{clip-path:inset(0 0 0 0);transform:none;opacity:1}}@keyframes twBr{from{opacity:.78}to{opacity:1}}.nk-ek{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:100svh}.nk-ek .li-opening{width:100%}.mju-off .nk-ek{display:none!important}html.nk-top aside{box-shadow:none!important}html.nk-top nav{background:rgba(237,228,216,.92)!important;box-shadow:none!important;border-bottom:0!important}"+
   ".mju-cap{text-align:center;margin:var(--mjg2) 0;color:#1D1A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}"+
   ".mju-cap b{font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}"+
   ".mju-cap span{margin-left:14px;font:300 16px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.75)}"+
@@ -97,9 +98,15 @@
     var t=document.createElement('div');t.className='mju-t';
     t.innerHTML='<div class="k">Kolekcija</div><h2 class="h">Čarolija detalja</h2>';
     wrap.insertBefore(t,wrap.firstChild);
+    var ek=document.createElement('section');ek.className='nk-ek';t.after(ek);
+    for(var an=ek.parentElement;an&&an.id!=='root'&&an!==document.body;an=an.parentElement){var cs=getComputedStyle(an);if(/hidden|auto|scroll/.test(cs.overflowX+' '+cs.overflowY))an.style.setProperty('overflow','clip','important')}
+    (function(){var ld=false;function mnt(){var h=document.createElement('div');ek.appendChild(h);window.MJKoverta.mount(h)}
+      function chk(){if(ld||!ek.isConnected)return;var r=ek.getBoundingClientRect();if(r.top<innerHeight+800&&r.bottom>-800){ld=true;removeEventListener('scroll',chk);clearInterval(iv);
+        if(window.MJKoverta)mnt();else{var sc=document.createElement('script');sc.src='/nakit/koverta.js?v=32';sc.onload=mnt;document.head.appendChild(sc)}}}
+      var iv=setInterval(chk,700);addEventListener('scroll',chk,{passive:true});chk()})();
     /* 4) slajd kao u videu, ispod kartica */
     var d=document.createElement('div');d.className='mju-d';
-    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){return '<img src="/assets/nakit-uvod/tr-'+x.f+'.png?v=3" alt="'+x.n+'" data-n="'+x.n+'">'}).join('')+'</div></div>';
+    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){var w=WD[x.f];return '<div class="ts" data-n="'+x.n+'"><svg class="tw" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="640" y="'+w[1]+'" text-anchor="middle" font-size="'+w[2]+'" textLength="'+w[0]+'" lengthAdjust="spacing">'+w[3]+'</text></svg><img src="/assets/nakit-uvod/jw-'+x.f+'.png?v=1" alt="'+x.n+'"></div>'}).join('')+'</div></div>';
     sec.insertBefore(d,wrap);
     slide(a,[].slice.call(a.querySelectorAll('img')),2800);
     var tr=d.querySelector('.tr'),b=cp.querySelector('b'),sp=cp.querySelector('span'),k=0;
