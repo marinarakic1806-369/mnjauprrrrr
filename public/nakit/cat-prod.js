@@ -9,7 +9,7 @@
   ".mjt .c{margin-top:2px;font:500 max(11px,4.4cqw)/1.3 Montserrat,sans-serif;letter-spacing:.1em;color:#1D1A17}"+
   ".mjp button[aria-label]{display:none!important}"+
   ".mjp .mj-badge{display:none!important}";
-  css+=".mjp img.pc.cut{inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important;filter:drop-shadow(0 14px 14px rgba(70,45,15,.28))!important}.mjp img.pc.cut.sm{inset:15%!important;width:70%!important;height:70%!important}";
+  css+=".mjp.mjm{background:#EDE0CC!important}.mjp.mjm img.pc{mix-blend-mode:multiply}";css+=".mjp img.pc.cut{inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important;filter:drop-shadow(0 14px 14px rgba(70,45,15,.28))!important}.mjp img.pc.cut.sm{inset:15%!important;width:70%!important;height:70%!important}";
   css+="@container (max-width:260px){.mjt{gap:3px}}";
   var CUT={'prsten-riznica':['27',0],'ahat-zvezdica':['38',1],'ahat-slagalica':['39',0],'labradorit':['16',0],'jaspis-sapice':['18',0],'amazonit-krug':['36',1],'amazonit-jabuka':['37',0],'ametist':['35',0],'aventurin-kruna':['34',0]};
   css+=".mjt .i{display:none}"+
@@ -37,7 +37,7 @@
       var card=box.parentElement;var tx=card&&card.children[1];if(tx&&tx.classList.contains('mjt'))return;
       if(!tx||!tx.querySelector('span')||!/RSD/.test(tx.textContent))return;
       im.dataset.cp='1';im.dataset.pid=p.id;
-      box.classList.add('mjp');
+      box.classList.add('mjp');if(/^Min/.test((p.cat&&p.cat[0])||''))box.classList.add('mjm');
       [].slice.call(box.children).forEach(function(ch){if(ch.tagName=='SPAN'&&ch.children.length==0&&/^(novo|new|akcija|popust)$/i.test((ch.textContent||'').trim()))ch.className+=' mj-badge'});
       im.className='pc';im.removeAttribute('srcset');
       /* skloni zlatni ram oko kartice */
