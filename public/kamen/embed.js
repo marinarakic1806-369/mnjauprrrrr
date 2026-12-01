@@ -92,7 +92,7 @@
     }
     [b0,bq].forEach(function(b){b.querySelector('h2').style.fontSize=px(ts*1.25)});
     beats[1].style.top=px(tp-H*0.01);
-    [b0,bq].forEach(function(b){b.style.top=px(Math.max(H*0.08,(H-b.offsetHeight)/2+H*0.04))});
+    [b0,bq].forEach(function(b){b.style.top=px(L.wide?Math.max(H*0.08,(H-b.offsetHeight)/2+H*0.04):H*0.05)});
   }
 
   // liquid glass: gold strokes that follow the finger or drift on their own behind the button
@@ -164,18 +164,18 @@
     cam.style.transform='scale('+z.toFixed(4)+')';
 
     // the big word: sharpens in behind, then floats up and blurs away
-    var wi=still?1:eo(span(p,[.31,.47])),wo=still?1:eio(span(p,L.compact?[.58,.68]:[.58,.67]));
+    var wi=still?1:eo(span(p,[.37,.49])),wo=still?1:eio(span(p,L.compact?[.58,.68]:[.58,.67]));
     var wop=wi*(1-Math.min(1,wo*1.5)),wb=(1-wi)*18+wo*1.6,wsc=mix(1,L.wsF,wo),wy=mix(L.ay-H*0.07,L.wyF,wo),wx=mix(L.ax,L.wxF,wo);
     word.style.opacity=wop.toFixed(3);
     word.style.transform='translate3d('+px(wx-WW/2)+','+px(wy-WH/2)+',0) scale('+wsc.toFixed(4)+')';
     word.style.filter=(wb>.05?'blur('+wb.toFixed(2)+'px) ':'')+'drop-shadow(0 2px 14px rgba(120,80,20,.22))';
     word.style.backgroundPosition=((p*260)).toFixed(1)+'% 0';
     word.style.visibility=wop<.002?'hidden':'visible';
-    var sw=Math.min(L.zw||560,Math.max(300,W*0.4)),so=still?1:eo(span(p,[.38,.48]))*(1-Math.min(1,wo*1.8));
+    var sw=Math.min(L.zw||560,Math.max(300,W*0.4)),so=still?1:eo(span(p,[.42,.52]))*(1-Math.min(1,wo*1.8));
     wsub.style.width=px(sw);wsub.style.transform='translate3d('+px(L.ax-sw/2)+','+px(L.ay-H*0.07+WH/2+H*0.03)+',0)';wsub.style.opacity=so.toFixed(3);wsub.style.filter=(1-so>.05&&wo<.02?'blur('+((1-so)*8).toFixed(1)+'px)':'');wsub.style.visibility=so<.002?'hidden':'visible';
 
     // the bracelet sharpens out of the haze, with a soft shadow to the right
-    var a1=still?1:eo(span(p,L.compact?[.62,.72]:[.60,.70]));
+    var a1=still?1:eo(span(p,L.compact?[.64,.74]:[.66,.75]));
     var shadow='drop-shadow(14px 12px 14px rgba(70,45,15,.30))';
     c0.style.width=px(L.vSolo);
     var fo=still?0:eio(span(p,[.935,.96]));c0.style.opacity=(a1*(1-fo)).toFixed(3);

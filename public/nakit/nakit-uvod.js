@@ -64,6 +64,7 @@
         if(k&&x[k].onClick&&x.tagName=='DIV'){x[k].onClick();window.scrollTo(0,0);return true}
       }}
     return false}
+  window.__mjPick=pickCat;
   function sync(){
     var off=!!document.querySelector('.mjh');
     document.documentElement.classList.toggle('mju-off',off);

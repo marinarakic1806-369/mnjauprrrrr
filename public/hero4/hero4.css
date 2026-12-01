@@ -198,3 +198,11 @@ html.hv2 .gw .gt-petal{display:block;position:absolute;left:calc(var(--u)*328);t
 html.hv2 .gw .gw-btn{margin:calc(var(--u)*34) 0 0 calc(var(--u)*6)}
 }
 
+
+/* 2.12: telefon, manji razmaci oko dugmeta Kolekcija */
+@media (max-width:860px){
+  html body [data-marq]{height:auto!important;padding-bottom:14px!important}
+  html body .mq-b{margin-top:6px!important;height:auto!important}
+  html body .mq-b .hb-wrap{margin-top:0!important}
+  html body [data-sidepic]{height:calc(100svh - 72px - 190px)!important}
+}

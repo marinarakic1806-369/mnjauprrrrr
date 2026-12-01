@@ -15,7 +15,7 @@
     grid.style.setProperty('display','none','important');
     if(!document.getElementById('mj-cbaner')){var cb0=document.createElement('div');cb0.id='mj-cbaner';cb0.dataset.mjm=1;cb0.style.cssText='display:block;width:100%;max-width:1440px;margin:0 auto';cb0.innerHTML='<picture><source media="(max-width:860px)" srcset="/assets/blog/m-celik.jpg?v=1"><img src="/assets/blog/celik-baner.jpg" alt="Jak kao hirurški čelik" style="display:block;width:100%;height:auto"></picture>';grid.parentNode.insertBefore(cb0,grid)}
     if(sec&&sec.previousElementSibling===grid)return;
-    if(!sec){sec=document.createElement('section');sec.id='li-koverta';sec.style.cssText='position:relative;width:100%;pointer-events:none;margin-top:'+(innerWidth<=860?'-95px':'0');}
+    if(!sec){sec=document.createElement('section');sec.id='li-koverta';sec.style.cssText='position:relative;width:100%;pointer-events:none;margin-top:'+(innerWidth<=860?'-215px':'0');}
     [].slice.call(grid.querySelectorAll('div')).forEach(function(d){var c=getComputedStyle(d);if(c.position==='absolute'&&(c.backdropFilter&&c.backdropFilter!=='none'||c.webkitBackdropFilter&&c.webkitBackdropFilter!=='none'))d.style.setProperty('display','none','important');});grid.style.setProperty('padding-bottom','0','important');
     grid.parentNode.insertBefore(sec,grid.nextSibling);
     if(!document.getElementById('mj-cbaner')){var cb=document.createElement('div');cb.id='mj-cbaner';cb.style.cssText='display:block;width:100%;max-width:1440px;margin:0 auto';cb.innerHTML='<picture><source media="(max-width:860px)" srcset="/assets/blog/m-celik.jpg?v=1"><img src="/assets/blog/celik-baner.jpg" alt="Jak kao hirurški čelik" style="display:block;width:100%;height:auto"></picture>';grid.parentNode.insertBefore(cb,grid)}

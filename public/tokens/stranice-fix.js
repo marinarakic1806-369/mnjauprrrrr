@@ -176,3 +176,16 @@
   setInterval(all,1500);all();var P0=location.pathname;(function r(n){all();var need=/^\/blog\/?$/.test(P0)?'mj-baner':/^\/celik\/?$/.test(P0)?'mj-cbaner':'';if(!need||document.getElementById(need)||n>14){if(window.mjReveal)window.mjReveal()}else setTimeout(function(){r(n+1)},120)})(0);setTimeout(function(){all();if(window.mjReveal)window.mjReveal()},350);
   new MutationObserver(function(){setTimeout(all,100)}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* mailto na racunaru: otvori Gmail kad nema mejl programa (dugme E-knjiga, Posalji upit) */
+(function(){
+  if(window.__mjMail)return;window.__mjMail=1;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');
+    if(!a||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))return;
+    var m=a.getAttribute('href').replace(/^mailto:/,''),q=m.split('?'),to=q[0],su='',bo='';
+    (q[1]||'').split('&').forEach(function(p){var kv=p.split('=');if(kv[0]==='subject')su=kv[1]||'';if(kv[0]==='body')bo=kv[1]||''});
+    e.preventDefault();e.stopPropagation();
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+su+'&body='+bo,'_blank');
+  },true);
+})();
