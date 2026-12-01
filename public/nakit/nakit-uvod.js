@@ -72,6 +72,7 @@
     var wrap=h.parentElement;if(!wrap||wrap.dataset.mju)return;
     var sec=wrap.parentElement;if(!sec)return;
     wrap.dataset.mju='1';
+    sec.style.setProperty('overflow','visible','important');
     if(wrap.lastElementChild)wrap.lastElementChild.setAttribute('data-mju-grid','');
     /* stari natpis (eyebrow + h1) se sklanja */
     h.classList.add('mju-hide');if(h.previousElementSibling)h.previousElementSibling.classList.add('mju-hide');
