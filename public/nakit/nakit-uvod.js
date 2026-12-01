@@ -31,11 +31,11 @@
   ".nk-vid{position:absolute;left:29.95%;top:6.8%;width:16.9%;height:34.5%;overflow:hidden;z-index:3;background:#17130f}"+
   ".nk-vid video{display:block;width:100%;height:100%;object-fit:cover}"+
   ".nk-vid::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 14px 2px rgba(30,20,8,.5),inset 0 7px 12px -5px rgba(0,0,0,.55)}"+
-  ".nk-txt{position:absolute;left:876px;width:540px;top:130px;z-index:4;color:#54402F}"+
+  ".nk-txt{position:absolute;left:876px;width:540px;top:120px;z-index:4;color:#54402F}"+
   ".nk-l1,.nk-l2{display:block;font:400 62px/72px 'Instrument Serif',Georgia,serif;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}"+
   ".nk-pen{font:400 82px/0 'WindSong',cursive;text-transform:none;letter-spacing:0;margin-left:.22em}"+
-  ".nk-btn{margin:14px 0 0 calc(50% - 112px)}"+
-  ".nk-big{font-size:84px;line-height:88px;margin-left:4px}.nk-wl{font-size:90px!important;margin-left:.05em!important;display:block;line-height:.7!important;margin-top:16px}.nk-l2{height:74px}.nk-sm{margin:22px 0 0 4px;font:400 19px/1.5 Montserrat,sans-serif;color:#54402F;letter-spacing:.01em}"+
+  ".nk-btn{margin:24px 0 0 calc(50% - 112px)}"+
+  ".nk-big{font-size:84px;line-height:88px;margin-left:4px}.nk-wl{font-size:90px!important;margin-left:.05em!important;display:block;line-height:.7!important;margin-top:38px}.nk-l2{height:92px}.nk-sm{margin:20px 0 0 4px;font:400 19px/1.5 Montserrat,sans-serif;color:#54402F;letter-spacing:.01em}"+
   ".nk-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:136.5px;height:39px;border-radius:999px;cursor:pointer;color:#6B4E1C;background:linear-gradient(180deg,rgba(255,250,240,.82),rgba(250,240,222,.55) 60%,rgba(255,250,240,.7));box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7)}"+
   ".nk-lbl{font:400 14px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:#2A1D10}"+
   ".mju-d{position:relative;width:100%;margin:0}"+
