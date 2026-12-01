@@ -3584,7 +3584,7 @@ const STONE_IMG = {
     alt: 'Prsten od amazonita sa zlatnim kockicama'
   },
   'ametist': {
-    src: 'kr-prsten-ametist.jpg?v=6',
+    src: 'kr-prsten-ametist.jpg?v=7',
     pos: '50% 50%',
     alt: 'Prsten sa ametistom na kamenom postolju'
   },
