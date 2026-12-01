@@ -5,7 +5,7 @@
     var h=document.querySelector('[data-hero]'),s=document.querySelector('.gw-s');
     if(!s||!h||!h.clientWidth)return;
     if(window.innerWidth<=860){h.style.removeProperty('height');return}
-    var W=h.clientWidth,hh=Math.max(520,Math.min((window.innerHeight-72)*1.18,SH*W/SW)),k=Math.max(W/SW,hh/SH);
+    var W=h.clientWidth,hh=Math.max(520,Math.min((window.innerHeight-72)*1.18,SH*W/SW)),k=Math.max(W/SW,hh/SH);if(document.querySelector('.gw-ss'))hh=Math.round(W*0.7*9/16);
     s.style.setProperty('--gs',k);s.style.top='0px';
     h.style.setProperty('height',(72+hh)+'px','important');
   }
