@@ -44,13 +44,13 @@
     var hh=document.querySelector('.mjh'),on=!!(hh&&hh.dataset.k==='prstenje'),ex=document.querySelector('.mjk');
     if(!on){
       if(ex)ex.remove();
-      [].slice.call(document.querySelectorAll('[data-mjhid]')).forEach(function(g){g.style.removeProperty('display');g.removeAttribute('data-mjhid')});
+      [].slice.call(document.querySelectorAll('[data-mjhid]')).forEach(function(g){g.style.display=g.getAttribute('data-mjhd')||'';g.removeAttribute('data-mjhid');g.removeAttribute('data-mjhd')});
       return}
     var f=document.querySelector('.mjp');if(!f)return;
     var g=f;while(g.parentElement&&g.parentElement.querySelectorAll('.mjp').length<2)g=g.parentElement;
     g=g.parentElement;if(!g)return;
     if(!ex){ex=build();g.parentNode.insertBefore(ex,g.nextSibling)}
-    g.style.setProperty('display','none','important');g.setAttribute('data-mjhid','1');
+    if(!g.getAttribute('data-mjhid')){g.setAttribute('data-mjhd',g.style.display||'')}g.style.setProperty('display','none','important');g.setAttribute('data-mjhid','1');
   }
   new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',go);go();
