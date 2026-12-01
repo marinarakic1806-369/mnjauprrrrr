@@ -34,7 +34,8 @@
   ".nk-txt{position:absolute;left:876px;width:540px;top:164px;z-index:4;color:#54402F}"+
   ".nk-l1,.nk-l2{display:block;font:400 62px/72px 'Instrument Serif',Georgia,serif;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}"+
   ".nk-pen{font:400 82px/0 'WindSong',cursive;text-transform:none;letter-spacing:0;margin-left:.22em}"+
-  ".nk-btn{margin:101px 0 0 calc(50% - 112px)}"+
+  ".nk-btn{margin:52px 0 0 calc(50% - 112px)}"+
+  ".nk-big{font-size:96px;line-height:100px;margin-left:4px}.nk-wl{font-size:112px!important;margin-left:.35em!important;display:block;line-height:.7!important;margin-top:20px}.nk-l2{height:92px}.nk-sm{margin:30px 0 0 4px;font:400 21px/1.5 Montserrat,sans-serif;color:#54402F;letter-spacing:.01em}"+
   ".nk-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:136.5px;height:39px;border-radius:999px;cursor:pointer;color:#6B4E1C;background:linear-gradient(180deg,rgba(255,250,240,.82),rgba(250,240,222,.55) 60%,rgba(255,250,240,.7));box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7)}"+
   ".nk-lbl{font:400 14px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:#2A1D10}"+
   ".mju-d{position:relative;width:100%;margin:0}"+
@@ -84,7 +85,7 @@
     sec.appendChild(cp);sec.appendChild(a);
     /* hero sa pocetne (galerijski zid) ide dole na desktopu */
     var g=document.createElement('div');g.className='nk-gw';
-    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt"><div><span class="nk-l1">Nakit koji govori</span><span class="nk-l2">i kada <span class="nk-pen">ti ćutiš</span></span></div><div class="nk-btn"><a class="nk-cta"><span class="nk-lbl">Kolekcija</span></a></div></div></div>';
+    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt"><div><span class="nk-l1 nk-big">Energija</span><span class="nk-l2"><span class="nk-pen nk-wl">ne laže</span></span><p class="nk-sm">Kad je za tebe, čuješ i šapat.</p></div><div class="nk-btn"><a class="nk-cta"><span class="nk-lbl">Kolekcija</span></a></div></div></div>';
     sec.appendChild(g);
     function gs(){g.style.setProperty('--gs',(g.clientWidth||innerWidth)/1440)}
     gs();addEventListener('resize',gs);
