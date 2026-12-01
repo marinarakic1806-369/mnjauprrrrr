@@ -169,3 +169,10 @@ html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-anim
   html body .mq-b .hb,html body #kp .cta{width:158px!important;height:44px!important;font-size:13px!important}
   html body #kp .cta .lbl{font-size:13px!important}
 }
+
+@media (min-width:861px){
+.gw-ss{position:absolute;left:0;top:0;width:1440px;height:960px;z-index:1;background:#EFE5D8}
+.gw-ss img{position:absolute;left:0;top:0;width:1440px;height:960px;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1.6s ease,transform 8s ease-out}
+.gw-ss img.on{opacity:1;transform:scale(1)}
+.gw-ss::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(244,237,226,.78) 0,rgba(244,237,226,.55) 32%,rgba(244,237,226,0) 62%)}
+}

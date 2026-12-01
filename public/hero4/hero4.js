@@ -74,3 +74,6 @@
   }
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))requestAnimationFrame(tick);
 })();
+
+(function(){var i=0,t;function go(){var l=document.querySelectorAll('.gw-ss img');if(l.length<2)return;l[i].classList.remove('on');i=(i+1)%l.length;l[i].classList.add('on')}
+t=setInterval(go,4500);})();

@@ -20,6 +20,10 @@
   ".mju-t .k{display:inline-block;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;border-bottom:1px solid #1D1A17;padding-bottom:5px}"+
   ".mju-t .h{margin:14px 0 0;font:400 clamp(40px,6.4vw,84px)/1.05 'Instrument Serif',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;color:#1D1A17}"+
   ".mju-hide{display:none!important}"+
+  "html{overflow-x:clip}"+
+  ".mju-a,.mju-d,.nk-gw{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important}"+
+  ".nk-gw{display:none;position:relative;overflow:hidden;background:#E7DCCD;height:calc(960px*var(--gs,1))}"+
+  "@media(min-width:861px){.nk-gw{display:block}.mju-a{display:none!important}.nk-gw .gw-txt{left:876px;top:164px}}"+
   ".mju-d{position:relative;width:100%;margin:0}"+
   ".mju-d .vp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EAD9CB}"+
   ".mju-d .tr{display:flex;height:100%;transition:transform 1s cubic-bezier(.65,0,.35,1)}"+
@@ -63,6 +67,14 @@
     a.innerHTML=A.map(function(s){return '<img src="'+s+'" alt="">'}).join('')+'<div class="mju-dots">'+A.map(function(){return '<i></i>'}).join('')+'</div>';
     var cp=document.createElement('div');cp.className='mju-cap';cp.innerHTML='<b></b><span></span>';
     sec.appendChild(cp);sec.appendChild(a);
+    /* hero sa pocetne (galerijski zid) ide dole na desktopu */
+    var g=document.createElement('div');g.className='nk-gw';
+    g.innerHTML='<div class="gw-s"><img class="gw-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="gw-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="gw-txt"><div class="gt-h"><span class="gt-l1">Nakit koji govori</span><span class="gt-l2">i kada <span class="gt-pen">ti ćutiš</span></span></div><div class="gw-btn"><a class="cta"><span class="lbl">Kolekcija</span></a></div></div></div>';
+    sec.appendChild(g);
+    function gs(){g.style.setProperty('--gs',(g.clientWidth||innerWidth)/1440)}
+    gs();addEventListener('resize',gs);
+    var gv=g.querySelector('video');gv.muted=true;setInterval(function(){if(innerWidth>860&&gv.paused){var r=gv.play();if(r&&r.catch)r.catch(function(){})}},1500);
+    g.querySelector('.cta').onclick=function(){pickCat('Ogrlice')};
     /* 2) centriran natpis */
     var t=document.createElement('div');t.className='mju-t';
     t.innerHTML='<div class="k">Kolekcija</div><h2 class="h">Čarolija detalja</h2>';
