@@ -3,13 +3,13 @@
   var KC='Kamen 3 cm, podesiv';
   var R=[
     ['prsten-riznica','27','riznica','Mesečev Kamen · Hematit · Crni Ahat','Podesiv',2700],
-    ['amazonit-jabuka','37','jabuka','Mlečno Beli Kamen',KC,2400],
+    ['amazonit-jabuka','37','jabuka','Beli Kamen',KC,2400],
     ['ahat-slagalica','39','slagalica','Crni Ahat',KC,2600],
     ['noc','08','noć','Crni Ahat',KC,2600],
     ['labradorit','16','polarna','Labradorit',KC,2600],
     ['jaspis-sapice','18','prvi koraci','Dalmatinski Jaspis',KC,2600],
     ['aventurin-kruna','34','kruna','Zeleni Aventurin',KC,2600],
-    ['amazonit-krug','36','svetlost','Mlečno Beli Kamen · Vulkanska Lava',KC,2600],
+    ['amazonit-krug','36','svetlost','Beli Kamen · Vulkanska Lava',KC,2600],
     ['lapis','14','nebo','Lapis Lazuli · Vulkanska Lava',KC,2600],
     ['ahat-zvezdica','38','padalica','Crni Ahat',KC,2600],
     ['ametist','35','mesec','Ametist','Kamen 3 cm, podesiv',2400]
@@ -18,10 +18,10 @@
   var css=".mjk{box-sizing:border-box;width:100%;border:70px solid transparent;border-image:url(/assets/prs/okvir.jpg) 160 fill/70px stretch;padding:30px clamp(10px,3vw,50px) 40px;margin:0 0 20px}"+
   ".mjk .mk-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4vw;max-width:1180px;margin:0 auto}"+
   ".mjk .mk-c{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-items:start;justify-items:start;color:#1D1A17;text-decoration:none}"+
-  ".mjk .mk-it{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;margin-bottom:4px;cursor:pointer;text-decoration:none}"+
+  ".mjk .mk-it{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;margin-bottom:14px;cursor:pointer;text-decoration:none}"+
   ".mjk .mk-ring{position:relative;max-width:66%;max-height:66%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(70,45,15,.35));transition:scale .4s cubic-bezier(.2,.7,.2,1)}"+
-  ".mjk .mk-it:hover .mk-ring{scale:1.16}"+
-  ".mjk .mk-n{margin:0 0 3px;font-weight:400;white-space:nowrap;display:flex;align-items:baseline;gap:8px}"+
+  ".mjk .mk-it:hover .mk-ring{scale:1.08}.mjk .mk-n,.mjk .mk-st,.mjk .mk-inf,.mjk .mk-pr{position:relative;z-index:3}"+
+  ".mjk .mk-n{margin:0 0 9px;font-weight:400;white-space:nowrap;display:flex;align-items:baseline;gap:8px}"+
   ".mjk .mk-p{font:400 19px/1.1 'Instrument Serif',Georgia,serif;text-transform:uppercase;letter-spacing:.06em}"+
   ".mjk .mk-w{font:400 40px/1 'WindSong',cursive;text-transform:none;color:#1D1A17}"+
   ".mjk .mk-st{font:400 12.5px/1.35 Montserrat,sans-serif;margin-bottom:1px}"+
@@ -35,8 +35,8 @@
     var h='<div class="mk-g">';
     R.forEach(function(r){
       var href=HAS[r[0]]?'/nakit/'+r[0]+'/':'mailto:marina.rakic1806@gmail.com?subject='+encodeURIComponent('Upit: Prsten '+r[2]);
-      var sp=r[1]=='36'?' style="max-width:76%;max-height:76%;width:76%"':(r[1]=='38'?' style="position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);max-width:none;max-height:none;width:104%"':'');
-      h+='<article class="mk-c"><a class="mk-it" href="'+href+'"><img class="mk-ring" src="/assets/prs/'+r[1]+'.png?v=1"'+sp+' alt="Prsten '+r[2]+'" loading="lazy"></a>'+
+      var SZ={'36':56,'38':58,'37':58,'35':58};var sp=SZ[r[1]]?' style="max-width:'+SZ[r[1]]+'%;max-height:'+SZ[r[1]]+'%"':'';
+      h+='<article class="mk-c"><a class="mk-it" href="'+href+'"><img class="mk-ring" src="/assets/prs/'+r[1]+'.png?v=2"'+sp+' alt="Prsten '+r[2]+'" loading="lazy"></a>'+
         '<h3 class="mk-n"><span class="mk-p">Prsten</span><span class="mk-w">'+r[2]+'</span></h3><div class="mk-st">'+r[3]+'</div><div class="mk-inf">'+r[4]+'</div><div class="mk-pr">'+r[5].toLocaleString('de-DE')+' RSD</div></article>';
     });
     w.innerHTML=h+'</div>';return w}

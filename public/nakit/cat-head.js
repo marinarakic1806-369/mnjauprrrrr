@@ -31,13 +31,13 @@
     var ex=document.querySelector('.mjh');
     if(ex){
       /* zaglavlje vec postoji: uskladi ga sa kategorijom koja je STVARNO izabrana (React ume prvo da prikaze drugu) */
-      if(kk&&ex.dataset.k!==kk){var c2=C[kk];ex.dataset.k=kk;ex.querySelector('img').src='/assets/nakit-uvod/'+c2.s+'.jpg?v=2';ex.querySelector('img').alt=c2.n;ex.querySelector('p').textContent=c2.d}
+      if(kk&&ex.dataset.k!==kk){var c2=C[kk];ex.dataset.k=kk;ex.querySelector('img').src='/assets/nakit-uvod/'+c2.s+'.jpg?v=3';ex.querySelector('img').alt=c2.n;ex.querySelector('p').textContent=c2.d}
       if(ex.nextElementSibling!==row&&row.parentNode){row.parentNode.insertBefore(ex,row)}
       if(row.style.display!=='none')row.style.display='none';
       return true}
     k=kk;if(!k)return false;c=C[k];addStyle();
     var h=document.createElement('div');h.className='mjh';h.dataset.k=k;
-    h.innerHTML='<div class="mjhw"><span class="bk">← Nakit</span></div><div class="pic"><img src="/assets/nakit-uvod/'+c.s+'.jpg?v=2" alt="'+c.n+'"></div><div class="k">Nakit od poludragog kamenja i hirurškog čelika</div><p>'+c.d+'</p>';
+    h.innerHTML='<div class="mjhw"><span class="bk">← Nakit</span></div><div class="pic"><img src="/assets/nakit-uvod/'+c.s+'.jpg?v=3" alt="'+c.n+'"></div><div class="k">Nakit od poludragog kamenja i hirurškog čelika</div><p>'+c.d+'</p>';
     row.parentNode.insertBefore(h,row);
     h.querySelector('.bk').onclick=function(){location.href='/nakit/'};
     row.style.display='none';

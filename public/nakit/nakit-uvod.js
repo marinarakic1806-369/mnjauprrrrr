@@ -107,7 +107,7 @@
       var iv=setInterval(chk,700);addEventListener('scroll',chk,{passive:true});chk()})();
     /* 4) slajd kao u videu, ispod kartica */
     var d=document.createElement('div');d.className='mju-d';
-    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){var w=WD[x.f];return '<div class="ts" data-n="'+x.n+'"><svg class="tw" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="640" y="'+w[1]+'" text-anchor="middle" font-size="'+w[2]+'" textLength="'+w[0]+'" lengthAdjust="spacing">'+w[3]+'</text></svg><img src="/assets/nakit-uvod/jw-'+x.f+'.png?v=2" alt="'+x.n+'"></div>'}).join('')+'</div></div>';
+    d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){var w=WD[x.f];return '<div class="ts" data-n="'+x.n+'"><svg class="tw" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="640" y="'+w[1]+'" text-anchor="middle" font-size="'+w[2]+'" textLength="'+w[0]+'" lengthAdjust="spacing">'+w[3]+'</text></svg><img src="/assets/nakit-uvod/jw-'+x.f+'.png?v=3" alt="'+x.n+'"></div>'}).join('')+'</div></div>';
     sec.insertBefore(d,wrap);
     (function(){function run(n){var left=0;d.querySelectorAll('svg.tw').forEach(function(sv){var t=sv.querySelector('text');if(!t)return;var str=t.textContent,xs=[];
         try{for(var i=0;i<str.length;i++)xs.push(t.getStartPositionOfChar(i).x)}catch(e){left++;return}
