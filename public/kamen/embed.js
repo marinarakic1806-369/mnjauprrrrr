@@ -92,7 +92,7 @@
     }
     [b0,bq].forEach(function(b){b.querySelector('h2').style.fontSize=px(ts*1.25)});
     beats[1].style.top=px(tp-H*0.01);
-    [b0,bq].forEach(function(b){b.style.top=px(L.wide?Math.max(H*0.08,(H-b.offsetHeight)/2+H*0.04):H*0.05)});
+    [b0,bq].forEach(function(b){b.style.top=px(Math.max(H*0.08,(H-b.offsetHeight)/2-H*0.02))});
   }
 
   // liquid glass: gold strokes that follow the finger or drift on their own behind the button
