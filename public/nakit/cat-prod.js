@@ -9,7 +9,7 @@
   ".mjt .c{margin-top:2px;font:500 max(11px,4.4cqw)/1.3 Montserrat,sans-serif;letter-spacing:.1em;color:#1D1A17}"+
   ".mjp button[aria-label]{display:none!important}"+
   ".mjp .mj-badge{display:none!important}";
-  css+=".mjp img.pc.cut{inset:7%!important;width:86%!important;height:86%!important;object-fit:contain!important;filter:drop-shadow(0 14px 14px rgba(70,45,15,.28))!important}.mjp img.pc.cut.sm{inset:15%!important;width:70%!important;height:70%!important}";
+  css+=".mjp img.pc.cut{inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important;filter:drop-shadow(0 14px 14px rgba(70,45,15,.28))!important}.mjp img.pc.cut.sm{inset:15%!important;width:70%!important;height:70%!important}";
   css+="@container (max-width:260px){.mjt{gap:3px}}";
   var CUT={'prsten-riznica':['27',0],'ahat-zvezdica':['38',1],'ahat-slagalica':['39',0],'labradorit':['16',0],'jaspis-sapice':['18',0],'amazonit-krug':['36',1],'amazonit-jabuka':['37',0],'ametist':['35',0],'aventurin-kruna':['34',0]};
   css+=".mjt .i{display:none}"+
@@ -45,7 +45,7 @@
       tx.className='mjt';tx.removeAttribute('style');
       tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span>'+(info(p)?'<span class="i">'+info(p)+'</span>':'')+'<span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
     });
-    [].slice.call(document.querySelectorAll('.mjp img.pc[data-pid]')).forEach(function(im){var c=CUT[im.dataset.pid];if(!c)return;var u='/assets/prs/'+c[0]+'.png?v=2';if(im.getAttribute('src')!==u){im.removeAttribute('srcset');im.setAttribute('src',u)}im.classList.add('cut');if(c[1])im.classList.add('sm')});
+    [].slice.call(document.querySelectorAll('.mjp img.pc[data-pid]')).forEach(function(im){var c=CUT[im.dataset.pid];if(!c)return;var u='/assets/prs/n/'+c[0]+'.png?v=2';if(im.getAttribute('src')!==u){im.removeAttribute('srcset');im.setAttribute('src',u)}im.classList.add('cut')});
     var hh=null,wm=false;
     document.documentElement.classList.toggle('mj-wall',wm);
     [].slice.call(document.querySelectorAll('.mjw')).forEach(function(g){g.classList.remove('mjw')});
