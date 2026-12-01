@@ -142,7 +142,7 @@
 
   var lastCta=-1;
   function render(p){
-    try{var uh=document.querySelector('#utisci .u-head');if(uh){var ut=uh.getBoundingClientRect().top,vh=window.innerHeight,uo=Math.max(0,Math.min(1,(vh*.8-ut)/(vh*.18)));uh.style.opacity=uo.toFixed(3);uh.style.transform='none'}}catch(e){}
+    try{var uh=document.querySelector('#utisci .u-head');if(uh){var ut=uh.getBoundingClientRect().top,vh=window.innerHeight,uo=Math.max(0,Math.min(1,(vh*.66-ut)/(vh*.14)));uh.style.opacity=uo.toFixed(3);uh.style.transform='none'}}catch(e){}
     var pr=p;p=still?p:clamp((p-D)/(1-D));
     // envelope: big in the middle, then up into the corner
     var e=still?1:eio(span(p,[.28,.42]));
@@ -178,7 +178,7 @@
     var a1=still?1:eo(span(p,L.compact?[.64,.74]:[.66,.75]));
     var shadow='drop-shadow(14px 12px 14px rgba(70,45,15,.30))';
     c0.style.width=px(L.vSolo);
-    var fo=still?0:eio(span(p,[.935,.96]));c0.style.opacity=(a1*(1-fo)).toFixed(3);
+    var fo=still?0:eio(span(p,[.9,.93]));c0.style.opacity=(a1*(1-fo)).toFixed(3);
     var by=L.compact?L.byF:mix(L.byA,L.byF,wo)-H*0.035;
     c0.style.transform='translate3d('+px((L.compact?L.bx:mix(L.ax,L.bx,wo))-L.vSolo/2)+','+px(by-L.vSolo*RV/2+(1-a1)*22)+',0) scale('+(0.9+0.1*a1).toFixed(4)+')';
     c0.style.filter=((1-a1)>.01?'blur('+((1-a1)*16).toFixed(2)+'px) ':'')+shadow;
