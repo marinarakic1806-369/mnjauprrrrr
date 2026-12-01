@@ -48,7 +48,14 @@
   }
 
   function go(){
-    var p=proizvod();if(!p)return;
+    var p=proizvod();
+    if(!p){
+      if(document.documentElement.classList.contains('mjluxp')){
+        document.body.classList.remove('mjluxp');document.documentElement.classList.remove('mjluxp');
+        [document.documentElement,document.body].forEach(function(e){e.style.removeProperty('background-image');e.style.removeProperty('background-color')});
+        [].slice.call(document.querySelectorAll('.mj-leopard[data-mjhl]')).forEach(function(e){e.style.display='';e.removeAttribute('data-mjhl')});
+      }
+      return}
     var h1=document.querySelector('h1');if(!h1)return;
     var kol=kontejner(h1);if(!kol)return;
 
@@ -58,7 +65,7 @@
       e.style.setProperty('background-image','none','important');
       e.style.setProperty('background-color','#F4EDE2','important');
     });
-    [].slice.call(document.querySelectorAll('.mj-leopard')).forEach(function(e){e.style.display='none'});
+    [].slice.call(document.querySelectorAll('.mj-leopard')).forEach(function(e){if(e.style.display!=='none'){e.setAttribute('data-mjhl','1');e.style.display='none'}});
 
     /* dugme Pošalji upit (u glavnom bloku, ne u mreži preporuka) */
     [].slice.call(kol.querySelectorAll('a,button')).forEach(function(b){
