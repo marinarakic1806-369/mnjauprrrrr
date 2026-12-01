@@ -181,4 +181,20 @@ html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-anim
 .gw .gw-btn{margin:clamp(28px,3vw,56px) 0 0 clamp(8px,1.4vw,28px)}
 .gw .gw-btn .cta{width:140px;height:42px}
 .gw .gw-btn .lbl{font-size:14px}
+
+/* varijanta 2 (?hero2): cela strana, slika po visini, ravna boja do kraja */
+.gw-v2{display:none}
+.gw .gt-petal{display:none}
+.gw .gbr{display:inline}
+html.hv2 .gw .gw-s{background:#EDE4D8}
+html.hv2 .gw .gw-ss{display:none}
+html.hv2 .gw .gw-v2{display:block;position:absolute;left:0;top:0;bottom:0;right:0;background:#EDE4D8;overflow:hidden}
+html.hv2 .gw .gw-v2 img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;display:block}
+html.hv2 .gw .gw-txt{--u:calc(var(--hh,664px)/720);left:calc(50% + var(--u)*290);transform:translateX(-50%);top:calc(var(--u)*160);bottom:auto;width:auto;padding:0;display:block}
+html.hv2 .gw .gt-l1,html.hv2 .gw .gt-l2{font-size:calc(var(--u)*107);line-height:calc(var(--u)*95);white-space:nowrap}
+html.hv2 .gw .gbr{display:block;height:0;overflow:hidden}
+html.hv2 .gw .gt-pen{display:block;font-size:calc(var(--u)*120);line-height:calc(var(--u)*100);margin:calc(var(--u)*10) 0 0 calc(var(--u)*6)}
+html.hv2 .gw .gt-petal{display:block;position:absolute;left:calc(var(--u)*328);top:calc(var(--u)*196);width:calc(var(--u)*102);height:auto;pointer-events:none}
+html.hv2 .gw .gw-btn{margin:calc(var(--u)*34) 0 0 calc(var(--u)*6)}
 }
+
