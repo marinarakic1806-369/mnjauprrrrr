@@ -172,12 +172,12 @@ html body .mq-pen{animation:none!important;clip-path:none!important;-webkit-anim
 
 @media (min-width:861px){
 .gw .gw-s{left:0;top:0;right:0;bottom:0;width:auto;height:auto;transform:none!important;--gs:1!important;background:#F1E9DE}
-.gw-ss{position:absolute;right:0;top:0;bottom:0;width:70%;background:#EFE5D8;overflow:hidden}
-.gw-ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.gw-ss{position:absolute;right:0;top:0;bottom:0;width:69%;background:#EFE5D8;overflow:hidden}
+.gw-ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%;opacity:0;transition:opacity 1.4s ease}.gw-ss img:nth-child(2),.gw-ss img:nth-child(4){object-position:100% 50%}.gw-ss img:nth-child(3){object-position:50% 50%}
 .gw-ss img.on{opacity:1}
-.gw .gw-txt{position:absolute;left:0;top:0;bottom:0;width:30%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 clamp(26px,3.6vw,70px);box-sizing:border-box}
-.gw .gt-l1,.gw .gt-l2{font-size:clamp(30px,3.1vw,62px);line-height:1.16}
-.gw .gt-pen{font-size:clamp(40px,4.1vw,82px)}
+.gw .gw-txt{position:absolute;left:0;top:0;bottom:0;width:31%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 3.2vw;box-sizing:border-box}
+.gw .gt-l1,.gw .gt-l2{font-size:5vw;line-height:1.02}
+.gw .gt-pen{display:block;font-size:7.2vw;line-height:.95;margin:.12em 0 0 .42em}
 .gw .gw-btn{margin:clamp(28px,3vw,56px) 0 0 clamp(8px,1.4vw,28px)}
 .gw .gw-btn .cta{width:140px;height:42px}
 .gw .gw-btn .lbl{font-size:14px}
