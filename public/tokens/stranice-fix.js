@@ -49,9 +49,11 @@
     }
     [].slice.call(ar.children).forEach(function(c,i){if(c===h||(i<3&&c.tagName==='DIV'))hide(c)});
     var q=[].slice.call(ar.querySelectorAll('p')).find(function(x){return /Jupiiii/.test(x.textContent)});
-    if(q&&!document.getElementById('mj-zvoni')){
-      var z=document.createElement('div');z.id='mj-zvoni';z.innerHTML='<img src="/assets/blog/zvoni.jpg" alt="Press for jewelry"><div class="mj-zv">Nakit leči.</div>';
-      q.parentNode.insertBefore(z,q);hide(q);
+    if(q)hide(q);
+    if(!document.getElementById('mj-zvoni')){
+      if(!document.getElementById('mj-zv-css')){var zc=document.createElement('style');zc.id='mj-zv-css';zc.textContent='#mj-zvoni .mj-zt{max-width:640px;margin:34px auto 0;font:400 19px/1.75 Montserrat,Inter,sans-serif;color:#2A2420}#mj-zvoni .mj-zb{display:inline-flex;align-items:center;justify-content:center;margin-top:28px;width:196px;height:52px;border-radius:999px;text-decoration:none;color:#7A5A2C;font:400 14px/1 "Instrument Serif",Georgia,serif;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;background:linear-gradient(180deg,rgba(255,250,240,.82),rgba(250,240,222,.55) 60%,rgba(255,250,240,.7));box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7);transition:transform .3s}#mj-zvoni .mj-zb:hover{transform:scale(1.05)}';document.head.appendChild(zc)}
+      var z=document.createElement('div');z.id='mj-zvoni';z.innerHTML='<img src="/assets/blog/zvoni.jpg" alt="Press for jewelry"><div class="mj-zv">Nakit leči.</div><p class="mj-zt">Nakit obožavam i sve vrste sređivanja, uređivanja i kreiranja, to ima veze sa mojim podznakom – Vaga. Ako želiš da znaš više o svom natalu:</p><a class="mj-zb" href="mailto:marina.rakic1806@gmail.com?subject=Ebook">Ebook</a>';
+      ar.appendChild(z);
     }
   }
   function kbaner(){
