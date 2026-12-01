@@ -9,7 +9,7 @@
   ".mjt .c{margin-top:2px;font:500 max(11px,4.4cqw)/1.3 Montserrat,sans-serif;letter-spacing:.1em;color:#1D1A17}"+
   ".mjp button[aria-label]{display:none!important}"+
   ".mjp .mj-badge{display:none!important}";
-  css+=".mjp.mjm{background:#EDE0CC!important}.mjp.mjm img.pc{mix-blend-mode:multiply}";css+=".mjp img.pc.cut{inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important;filter:drop-shadow(0 14px 14px rgba(70,45,15,.28))!important}.mjp img.pc.cut.sm{inset:15%!important;width:70%!important;height:70%!important}";
+  css+=".mjp.mjm{background:#F9F4EC!important}.mjp.mjm img.pc{mix-blend-mode:multiply}";css+=".mjp img.pc.cut{inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important;filter:drop-shadow(0 14px 14px rgba(70,45,15,.28))!important}.mjp img.pc.cut.sm{inset:15%!important;width:70%!important;height:70%!important}";
   css+="@container (max-width:260px){.mjt{gap:3px}}";
   var CUT={'prsten-riznica':['27',0],'ahat-zvezdica':['38',1],'ahat-slagalica':['39',0],'labradorit':['16',0],'jaspis-sapice':['18',0],'amazonit-krug':['36',1],'amazonit-jabuka':['37',0],'ametist':['35',0],'aventurin-kruna':['34',0]};
   css+=".mjt .i{display:none}"+
