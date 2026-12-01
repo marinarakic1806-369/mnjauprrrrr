@@ -43,7 +43,7 @@
       tx.className='mjt';tx.removeAttribute('style');
       tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span>'+(info(p)?'<span class="i">'+info(p)+'</span>':'')+'<span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
     });
-    var hh=document.querySelector('.mjh'),wm=!!(hh&&hh.dataset.k==='prstenje');
+    var hh=null,wm=false;
     document.documentElement.classList.toggle('mj-wall',wm);
     [].slice.call(document.querySelectorAll('.mjw')).forEach(function(g){g.classList.remove('mjw')});
     var f=document.querySelector('.mjp');
