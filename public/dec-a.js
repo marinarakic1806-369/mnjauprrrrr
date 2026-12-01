@@ -38,6 +38,8 @@ Ovog meseca Mars prolazi kroz Devicu. Svima nama treba malo njene energije: spis
 ## Kamenje za Devicu
 Zeleni Aventurin za mir, Amazonit da kaže šta misli i Dalmatinski Jaspis da se ponekad samo nasmeje i pusti.
 Ogrlicu sa znakom Device imamo na sajtu.
+![Devica i kafa](dec-devica-kafa.jpg)
+![Ogrlica Devica](dec-devica-ogrlica.jpg)
 [Ogrlica Devica](nakit/devica)
 `},
 {id:'pirit',d:'2026-12-03',k:'Magija kristala',t:'Pirit: kamen koji zove novac',x:`
