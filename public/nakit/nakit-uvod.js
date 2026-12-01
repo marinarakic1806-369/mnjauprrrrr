@@ -23,7 +23,20 @@
   "html{overflow-x:clip}"+
   ".mju-a,.mju-d,.nk-gw{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important}"+
   ".nk-gw{display:none;position:relative;overflow:hidden;background:#E7DCCD;height:calc(960px*var(--gs,1))}"+
-  "@media(min-width:861px){.nk-gw{display:block}.mju-a{display:none!important}.nk-gw .gw-txt{left:876px;top:164px}}"+
+  "@media(min-width:861px){.nk-gw{display:block}.mju-a{display:none!important}.mju-d{margin-top:90px!important}}"+
+  "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}"+
+  "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}"+
+  ".nk-s{position:absolute;left:50%;top:0;width:1440px;height:960px;transform-origin:50% 0;transform:translateX(-50%) scale(var(--gs,1))}"+
+  ".nk-bg{position:absolute;left:0;top:0;width:1440px;height:960px;display:block;user-select:none;pointer-events:none}"+
+  ".nk-vid{position:absolute;left:29.95%;top:6.8%;width:16.5%;height:34.5%;overflow:hidden;z-index:3;background:#17130f}"+
+  ".nk-vid video{display:block;width:100%;height:100%;object-fit:cover}"+
+  ".nk-vid::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 14px 2px rgba(30,20,8,.5),inset 0 7px 12px -5px rgba(0,0,0,.55)}"+
+  ".nk-txt{position:absolute;left:876px;width:540px;top:164px;z-index:4;color:#54402F}"+
+  ".nk-l1,.nk-l2{display:block;font:400 62px/72px 'Instrument Serif',Georgia,serif;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}"+
+  ".nk-pen{font:400 82px/0 'WindSong',cursive;text-transform:none;letter-spacing:0;margin-left:.22em}"+
+  ".nk-btn{margin:101px 0 0 calc(50% - 112px)}"+
+  ".nk-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:136.5px;height:39px;border-radius:999px;cursor:pointer;color:#6B4E1C;background:linear-gradient(180deg,rgba(255,250,240,.82),rgba(250,240,222,.55) 60%,rgba(255,250,240,.7));box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7)}"+
+  ".nk-lbl{font:400 14px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:#2A1D10}"+
   ".mju-d{position:relative;width:100%;margin:0}"+
   ".mju-d .vp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EAD9CB}"+
   ".mju-d .tr{display:flex;height:100%;transition:transform 1s cubic-bezier(.65,0,.35,1)}"+
@@ -69,12 +82,12 @@
     sec.appendChild(cp);sec.appendChild(a);
     /* hero sa pocetne (galerijski zid) ide dole na desktopu */
     var g=document.createElement('div');g.className='nk-gw';
-    g.innerHTML='<div class="gw-s"><img class="gw-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="gw-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="gw-txt"><div class="gt-h"><span class="gt-l1">Nakit koji govori</span><span class="gt-l2">i kada <span class="gt-pen">ti ćutiš</span></span></div><div class="gw-btn"><a class="cta"><span class="lbl">Kolekcija</span></a></div></div></div>';
+    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt"><div><span class="nk-l1">Nakit koji govori</span><span class="nk-l2">i kada <span class="nk-pen">ti ćutiš</span></span></div><div class="nk-btn"><a class="nk-cta"><span class="nk-lbl">Kolekcija</span></a></div></div></div>';
     sec.appendChild(g);
     function gs(){g.style.setProperty('--gs',(g.clientWidth||innerWidth)/1440)}
     gs();addEventListener('resize',gs);
     var gv=g.querySelector('video');gv.muted=true;setInterval(function(){if(innerWidth>860&&gv.paused){var r=gv.play();if(r&&r.catch)r.catch(function(){})}},1500);
-    g.querySelector('.cta').onclick=function(){pickCat('Ogrlice')};
+    g.querySelector('.nk-cta').onclick=function(){pickCat('Ogrlice')};
     /* 2) centriran natpis */
     var t=document.createElement('div');t.className='mju-t';
     t.innerHTML='<div class="k">Kolekcija</div><h2 class="h">Čarolija detalja</h2>';
