@@ -6,13 +6,13 @@
     if(stable>=2){ (function(){
 (function(){
   var $=function(s){return document.querySelector(s)};
-  var root=$('#kp'),stage=$('#stage'),cam=$('#cam'),env=$('#env'),word=$('#word'),l1=$('#l1'),l2=$('#l2'),hint=$('#hint'),cta=document.getElementById('cta')||document.createElement('a');
+  var root=$('#kp'),stage=$('#stage'),cam=$('#cam'),env=$('#env'),word=$('#word'),wsub=$('#wsub'),l1=$('#l1'),l2=$('#l2'),hint=$('#hint'),cta=document.getElementById('cta')||document.createElement('a');
   var c0=$('#c0'),b0=$('#b0'),bq=$('#bq'),beats=[b0,$('#b1'),$('#b3')],D=.34;
   var clamp=function(v){return v<0?0:v>1?1:v};
   var span=function(p,a,b){if(a.length){b=a[1];a=a[0]}return clamp((p-a)/(b-a))};
   var eio=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},eo=function(t){return 1-Math.pow(1-t,3)},mix=function(a,b,t){return a+(b-a)*t};
   var RATIO=1566/1368,RV=837/800;
-  var BEATS=[[.34,.39,.46,.50],[.54,.59,.70,.74],[.74,.78,.935,.96]];
+  var BEATS=[[.34,.39,.46,.50],[.62,.67,.74,.78],[.76,.80,.935,.96]];
   var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,L={},WW=0,WH=0;
   function px(v){return v.toFixed(2)+'px'}
@@ -164,16 +164,18 @@
     cam.style.transform='scale('+z.toFixed(4)+')';
 
     // the big word: sharpens in behind, then floats up and blurs away
-    var wi=still?1:eo(span(p,[.31,.47])),wo=still?1:eio(span(p,L.compact?[.46,.60]:[.50,.61]));
-    var wop=wi*(1-Math.min(1,wo*1.5)),wb=(1-wi)*18+wo*1.6,wsc=mix(1,L.wsF,wo),wy=mix(L.ay,L.wyF,wo),wx=mix(L.ax,L.wxF,wo);
+    var wi=still?1:eo(span(p,[.31,.47])),wo=still?1:eio(span(p,L.compact?[.58,.68]:[.58,.67]));
+    var wop=wi*(1-Math.min(1,wo*1.5)),wb=(1-wi)*18+wo*1.6,wsc=mix(1,L.wsF,wo),wy=mix(L.ay-H*0.07,L.wyF,wo),wx=mix(L.ax,L.wxF,wo);
     word.style.opacity=wop.toFixed(3);
     word.style.transform='translate3d('+px(wx-WW/2)+','+px(wy-WH/2)+',0) scale('+wsc.toFixed(4)+')';
     word.style.filter=(wb>.05?'blur('+wb.toFixed(2)+'px) ':'')+'drop-shadow(0 2px 14px rgba(120,80,20,.22))';
     word.style.backgroundPosition=((p*260)).toFixed(1)+'% 0';
     word.style.visibility=wop<.002?'hidden':'visible';
+    var sw=Math.min(L.zw||560,Math.max(300,W*0.4)),so=still?1:eo(span(p,[.38,.48]))*(1-Math.min(1,wo*1.8));
+    wsub.style.width=px(sw);wsub.style.transform='translate3d('+px(L.ax-sw/2)+','+px(L.ay-H*0.07+WH/2+H*0.03)+',0)';wsub.style.opacity=so.toFixed(3);wsub.style.filter=(1-so>.05&&wo<.02?'blur('+((1-so)*8).toFixed(1)+'px)':'');wsub.style.visibility=so<.002?'hidden':'visible';
 
     // the bracelet sharpens out of the haze, with a soft shadow to the right
-    var a1=still?1:eo(span(p,L.compact?[.56,.68]:[.50,.62]));
+    var a1=still?1:eo(span(p,L.compact?[.62,.72]:[.60,.70]));
     var shadow='drop-shadow(14px 12px 14px rgba(70,45,15,.30))';
     c0.style.width=px(L.vSolo);
     var fo=still?0:eio(span(p,[.935,.96]));c0.style.opacity=(a1*(1-fo)).toFixed(3);
