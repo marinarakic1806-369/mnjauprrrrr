@@ -22,10 +22,10 @@
     '#mjkf .kf-btn{margin-top:auto;display:inline-flex;align-items:center;height:46px;padding:2px 30px 0;border-radius:999px;background:#E5D7CC;color:#1D1A17;text-decoration:none;font:400 19px "Instrument Serif",Georgia,serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 20px rgba(60,40,10,.12)}',
     '#mjkf .kf-soon{margin-top:auto;font:400 34px/1 WindSong,cursive;color:#1D1A17}',
     '#mjkf .kf-i{height:100%;box-sizing:border-box;padding:22px 24px 22px 6px;background-origin:content-box;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#F4EEE2}#mjkf .kf-i.kf-no{background-size:cover;background-origin:border-box;padding:0}',
-    '#mjkf .kf-nav{position:absolute;right:0;top:calc(100% + 24px);display:flex;gap:14px}',
-    '#mjkf .kf-nav button{all:unset;cursor:pointer;font:400 30px/1 "Instrument Serif",serif;color:#1D1A17;opacity:.7;padding:0 6px}',
-    '#mjkf .kf-nav button:hover{opacity:1}',
-    '#mjkf .kf-count{position:absolute;left:0;top:calc(100% + 28px);font:600 11px Montserrat,sans-serif;letter-spacing:.2em;color:#6B6258}',
+    '#mjkfnav{display:flex;align-items:center;gap:6px}',
+    '#mjkfnav button{all:unset;cursor:pointer;font:400 30px/1 "Instrument Serif",serif;color:#1D1A17;opacity:.7;padding:0 6px}',
+    '#mjkfnav button:hover{opacity:1}',
+    '#mjkfnav .kf-count{font:600 11px Montserrat,sans-serif;letter-spacing:.2em;color:#6B6258}',
     '#mjkf .kf-body{margin-top:84px;column-count:2;column-gap:56px;transition:opacity .5s ease}',
     '#mjkf .kf-body p{margin:0 0 18px;font:400 16px/1.6 Montserrat,sans-serif;break-inside:avoid;color:#1D1A17}',
     '#mjkf .kf-body b{font-weight:700}',
@@ -70,17 +70,18 @@
     return t+i;
   }
   function build(){
-    if(document.getElementById('mjkf'))return;
+    if(document.getElementById('mjkf'))return;var o=document.getElementById('mjkfnav');if(o)o.remove();
     var c=collect();if(!c)return;
     var D=c.data,cur=0,busy=false;
     var h=(location.hash||'').replace('#','');
     D.forEach(function(d,i){if(d.id===h)cur=i});
     var w=document.createElement('section');w.id='mjkf';
     w.innerHTML='<div class="kf-card"><div class="kf-l kf-top"><div class="kf-face"></div></div><div class="kf-l kf-bot"><div class="kf-face"></div></div><div class="kf-l kf-otop"><div class="kf-face"></div></div><div class="kf-l kf-obot"><div class="kf-face"></div></div></div>'+
-      '<div class="kf-count"></div><div class="kf-nav"><button type="button" title="Prethodni">&#8249;</button><button type="button" title="Sledeći">&#8250;</button></div><div class="kf-body"></div>';
-    c.nav.parentNode.insertBefore(w,c.nav.nextSibling);
+      '<div class="kf-body"></div>';
+    var kn=document.createElement('div');kn.className='kf-nav';kn.id='mjkfnav';kn.innerHTML='<button type="button" title="Prethodni">&#8249;</button><span class="kf-count"></span><button type="button" title="Sledeći">&#8250;</button>';
+    c.nav.parentNode.insertBefore(w,c.nav.nextSibling);c.nav.parentNode.insertBefore(kn,w);kn.style.margin='18px 0 -24px';
     document.documentElement.classList.add('mjkf');
-    var L={st:w.querySelector('.kf-top'),sb:w.querySelector('.kf-bot'),ot:w.querySelector('.kf-otop'),ob:w.querySelector('.kf-obot')},body=w.querySelector('.kf-body'),cnt=w.querySelector('.kf-count');
+    var L={st:w.querySelector('.kf-top'),sb:w.querySelector('.kf-bot'),ot:w.querySelector('.kf-otop'),ob:w.querySelector('.kf-obot')},body=w.querySelector('.kf-body'),cnt=kn.querySelector('.kf-count');
     function setFace(l,d){l.querySelector('.kf-face').innerHTML=face(d)}
     function mark(){[].slice.call(document.querySelectorAll('nav.chips a')).forEach(function(a){a.classList.toggle('kfon',(a.getAttribute('href')||'').replace('#','')===D[cur].id)});cnt.textContent=String(cur+1).padStart(2,'0')+' / '+String(D.length).padStart(2,'0')}
     ['st','sb','ot','ob'].forEach(function(k){setFace(L[k],D[cur])});
@@ -118,7 +119,7 @@
     },true)}
     window.__kfGo=function(id){D.forEach(function(d,i){if(d.id===id)go(i)})};
     setInterval(mark,800);
-    var bs=w.querySelectorAll('.kf-nav button');
+    var bs=kn.querySelectorAll('button');
     bs[0].onclick=function(){go(cur-1)};bs[1].onclick=function(){go(cur+1)};
   }
   setInterval(build,600);build();
