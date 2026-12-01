@@ -23,12 +23,12 @@
   "html{overflow-x:clip}"+
   ".mju-a,.mju-d,.nk-gw{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important}"+
   ".nk-gw{display:none;position:relative;overflow:hidden;background:#E7DCCD;height:calc(960px*var(--gs,1))}"+
-  "@media(min-width:861px){.nk-gw{display:block}.mju-a{display:none!important}.mju-d .vp{aspect-ratio:auto!important;height:min(calc(100svh - 96px),56.25vw);background:#E4D6C9!important}.mju-d .tr img{object-fit:contain!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}}"+
+  "@media(min-width:861px){.nk-gw{display:block}.mju-a{display:none!important}.mju-d{margin-top:-91px!important}.mju-d .vp{aspect-ratio:auto!important;height:max(100svh,560px);background:#E4D6C9}.mju-d .tr img{object-fit:cover!important;object-position:50% 50%}}}"+
   "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}"+
   "@font-face{font-family:'WindSong';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/windsong-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}"+
   ".nk-s{position:absolute;left:50%;top:0;width:1440px;height:960px;transform-origin:50% 0;transform:translateX(-50%) scale(var(--gs,1))}"+
   ".nk-bg{position:absolute;left:0;top:0;width:1440px;height:960px;display:block;user-select:none;pointer-events:none}"+
-  ".nk-vid{position:absolute;left:29.95%;top:6.8%;width:16.5%;height:34.5%;overflow:hidden;z-index:3;background:#17130f}"+
+  ".nk-vid{position:absolute;left:29.95%;top:6.8%;width:16.9%;height:34.5%;overflow:hidden;z-index:3;background:#17130f}"+
   ".nk-vid video{display:block;width:100%;height:100%;object-fit:cover}"+
   ".nk-vid::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 14px 2px rgba(30,20,8,.5),inset 0 7px 12px -5px rgba(0,0,0,.55)}"+
   ".nk-txt{position:absolute;left:876px;width:540px;top:164px;z-index:4;color:#54402F}"+
