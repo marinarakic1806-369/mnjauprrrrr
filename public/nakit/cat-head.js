@@ -1,10 +1,10 @@
 /* Zaglavlje kategorija nakita: tapeta iz heroja, bleda velika slova, komad bez pozadine, tanak font */
 (function(){
   var C={
-    ogrlice:{s:'s1',n:'Ogrlice',w:'OGRLICE',h:270,top:0,wt:150,d:'Biraj kamen koji nosiš blizu srca.'},
-    narukvice:{s:'s8',n:'Narukvice',w:'NARUKVICE',h:200,top:30,wt:70,d:'Kamen na tvom zglobu, svaki dan. Hirurški čelik i poludragi kamen.'},
-    prstenje:{s:'s5',n:'Prstenje',w:'PRSTENJE',h:150,top:34,wt:72,d:'Mali krug koji nosiš na ruci. Hirurški čelik i kamen koji biraš po sebi.'},
-    mindjuse:{s:'s7',n:'Minđuše',w:'MINĐUŠE',h:250,top:28,wt:100,d:'Za dane kad želiš da te vide. Hirurški čelik i kamenje.'}
+    ogrlice:{f:'hd-ogrlice',s:'s1',n:'Ogrlice',w:'OGRLICE',h:270,top:0,wt:150,d:'Biraj kamen koji nosiš blizu srca.'},
+    narukvice:{f:'hd-narukvice',s:'s8',n:'Narukvice',w:'NARUKVICE',h:200,top:30,wt:70,d:'Kamen na tvom zglobu, svaki dan. Hirurški čelik i poludragi kamen.'},
+    prstenje:{f:'hd-prstenje',s:'s5',n:'Prstenje',w:'PRSTENJE',h:150,top:34,wt:72,d:'Mali krug koji nosiš na ruci. Hirurški čelik i kamen koji biraš po sebi.'},
+    mindjuse:{f:'hd-mindjuse',s:'s7',n:'Minđuše',w:'MINĐUŠE',h:250,top:28,wt:100,d:'Za dane kad želiš da te vide. Hirurški čelik i kamenje.'}
   };
   var K={'Ogrlice':'ogrlice','Narukvice':'narukvice','Prstenje':'prstenje','Minđuše':'mindjuse'},k,c;
   var pre=document.currentScript&&/\/nakit\/(ogrlice|narukvice|prstenje|mindjuse)\//.test(document.referrer+location.href)||true;
@@ -31,13 +31,13 @@
     var ex=document.querySelector('.mjh');
     if(ex){
       /* zaglavlje vec postoji: uskladi ga sa kategorijom koja je STVARNO izabrana (React ume prvo da prikaze drugu) */
-      if(kk&&ex.dataset.k!==kk){var c2=C[kk];ex.dataset.k=kk;ex.querySelector('img').src='/assets/nakit-uvod/'+c2.s+'.jpg?v=4';ex.querySelector('img').alt=c2.n;ex.querySelector('p').textContent=c2.d}
+      if(kk&&ex.dataset.k!==kk){var c2=C[kk];ex.dataset.k=kk;ex.querySelector('img').src='/assets/nakit-uvod/'+c2.f+'.jpg?v=5';ex.querySelector('img').alt=c2.n;ex.querySelector('p').textContent=c2.d}
       if(ex.nextElementSibling!==row&&row.parentNode){row.parentNode.insertBefore(ex,row)}
       if(row.style.display!=='none')row.style.display='none';
       return true}
     k=kk;if(!k)return false;c=C[k];addStyle();
     var h=document.createElement('div');h.className='mjh';h.dataset.k=k;
-    h.innerHTML='<div class="mjhw"><span class="bk">← Nakit</span></div><div class="pic"><img src="/assets/nakit-uvod/'+c.s+'.jpg?v=4" alt="'+c.n+'"></div><div class="k">Nakit od poludragog kamenja i hirurškog čelika</div><p>'+c.d+'</p>';
+    h.innerHTML='<div class="mjhw"><span class="bk">← Nakit</span></div><div class="pic"><img src="/assets/nakit-uvod/'+c.f+'.jpg?v=5" alt="'+c.n+'"></div><div class="k">Nakit od poludragog kamenja i hirurškog čelika</div><p>'+c.d+'</p>';
     row.parentNode.insertBefore(h,row);
     h.querySelector('.bk').onclick=function(){location.href='/nakit/'};
     row.style.display='none';
