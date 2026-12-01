@@ -7,7 +7,7 @@
 (function(){
   var $=function(s){return document.querySelector(s)};
   var root=$('#kp'),stage=$('#stage'),cam=$('#cam'),env=$('#env'),word=$('#word'),l1=$('#l1'),l2=$('#l2'),hint=$('#hint'),cta=document.getElementById('cta')||document.createElement('a');
-  var c0=$('#c0'),b0=$('#b0'),bq=$('#bq'),beats=[b0,$('#b1'),$('#b3')],D=.22;
+  var c0=$('#c0'),b0=$('#b0'),bq=$('#bq'),beats=[b0,$('#b1'),$('#b3')],D=.27;
   var clamp=function(v){return v<0?0:v>1?1:v};
   var span=function(p,a,b){if(a.length){b=a[1];a=a[0]}return clamp((p-a)/(b-a))};
   var eio=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},eo=function(t){return 1-Math.pow(1-t,3)},mix=function(a,b,t){return a+(b-a)*t};
@@ -91,7 +91,7 @@
       c0.style.width=px(L.vSolo);
     }
     [b0,bq].forEach(function(b){b.querySelector('h2').style.fontSize=px(ts*1.25)});
-    [b0,bq].forEach(function(b){b.style.top=px(Math.max(H*0.08,(H-b.offsetHeight)/2-H*0.02))});
+    [b0,bq].forEach(function(b){b.style.top=px(Math.max(H*0.08,(H-b.offsetHeight)/2+H*0.04))});
   }
 
   // liquid glass: gold strokes that follow the finger or drift on their own behind the button
@@ -146,7 +146,7 @@
     var e=still?1:eio(span(p,[.28,.42]));
     var s=mix(1,0.8,e),y=mix(L.cy0,-L.bw*RATIO*0.62,e);
     env.style.transform='translate3d('+px(L.cx0-L.bw/2)+','+px(y-L.bw*RATIO/2)+',0) scale('+s.toFixed(4)+')';
-    var eop=(1-(still?1:eio(span(p,[.31,.42]))))*(still?1:eo(span(pr,[.185,.235])));
+    var eop=(1-(still?1:eio(span(p,[.31,.42]))))*(still?1:eo(span(pr,[.225,.27])));
     env.style.opacity=eop.toFixed(3);env.style.visibility=eop<.002?'hidden':'visible';
     // writing on the paper
     var t=still?1:eo(span(p,[.08,.24]));
@@ -181,9 +181,9 @@
     c0.style.visibility=a1<.002?'hidden':'visible';
 
     // uvodni tekstovi pre koverte: Ti nisi samo tvoj znak -> Otkrij energiju koja nedostaje tvom natalu
-    [[b0,0,0,.07,.105],[bq,.105,.14,.175,.21]].forEach(function(a){
+    [[b0,0,0,.06,.125],[bq,.115,.18,.205,.245]].forEach(function(a){
       var b=a[0],o=0,dy=0,bl=0;
-      if(!still){var en=b===b0?1:eo(span(pr,[a[1],a[2]])),ex=eio(span(pr,[a[3],a[4]]));o=en*(1-ex);dy=(1-en)*14-ex*14;bl=(1-en)*6+ex*6}
+      if(!still){var en=b===b0?1:eo(span(pr,[a[1],a[2]])),ex=eio(span(pr,[a[3],a[4]]));o=en*(1-ex);dy=(1-en)*28-ex*28;bl=(1-en)*12+ex*12}
       b.style.opacity=o.toFixed(3);b.style.transform='translate3d(0,'+px(dy)+',0)';
       b.style.filter=bl>.05&&o>.002?'blur('+bl.toFixed(2)+'px)':'none';b.style.visibility=o<.002?'hidden':'visible';
     });
