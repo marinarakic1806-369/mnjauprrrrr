@@ -25,7 +25,6 @@ Ceo decembar te ovde čeka po jedan tekst dnevno. Ljubav, novac, mitovi o zabran
 `},
 {id:'devica',d:'2026-12-02',k:'Astro kutak',t:'Devica: ljubav koja se dokazuje delom',x:`
 Devica neće reći „volim te" deset puta dnevno. Ali će zapamtiti da ne voliš luk, da ti je hladno u kolenima i da ti se ujutru ne priča. Pa će ćutati, skuvati kafu i staviti ćebe preko tebe.
-![Devica: ljubav koja se dokazuje delom](dec-devica.jpg)
 ## Znak koji primećuje sve
 Devica je zemljani znak kojim vlada Merkur. Promenljiva je, prilagodljiva, uvek u pokretu. Ona vidi ono što drugi preskoče: mrlju, grešku, tvoj umoran pogled.
 ## Senka Device
