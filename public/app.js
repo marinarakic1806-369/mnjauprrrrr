@@ -3579,23 +3579,23 @@ const STONE_IMG = {
     alt: 'Ogrlica sa gorskim kristalom i biserima na zlatnom lančiću'
   },
   'amazonit': {
-    src: 'p-amazonit-krug.jpg',
-    pos: '50% 55%',
+    src: 'kr-prsten-amazonit.jpg?v=1',
+    pos: '50% 50%',
     alt: 'Prsten od amazonita sa zlatnim kockicama'
   },
   'ametist': {
-    src: 'p-ametist.jpg',
-    pos: '50% 55%',
+    src: 'kr-prsten-ametist.jpg?v=1',
+    pos: '50% 50%',
     alt: 'Prsten sa ametistom na kamenom postolju'
   },
   'lapis-lazuli': {
-    src: 'p-lapis.jpg',
-    pos: '50% 55%',
+    src: 'kr-prsten-lapis-lazuli.jpg?v=1',
+    pos: '50% 50%',
     alt: 'Prsten od lapis lazulija sa zlatnim kockicama'
   },
   'dalmatinski-jaspis': {
-    src: 'polu-jaspis-prsten.jpg',
-    pos: '50% 62%',
+    src: 'kr-prsten-dalmatinski-jaspis.jpg?v=1',
+    pos: '50% 50%',
     alt: 'Prsten od dalmatinskog jaspisa na kamenom postolju'
   },
   'zeleni-aventurin': {
@@ -3604,8 +3604,8 @@ const STONE_IMG = {
     alt: 'Ogrlica od zelenog aventurina na postolju'
   },
   'crni-ahat': {
-    src: 'p-ahat-zvezdica.jpg',
-    pos: '50% 55%',
+    src: 'kr-prsten-crni-ahat.jpg?v=1',
+    pos: '50% 50%',
     alt: 'Prsten Zvezdica od crnog ahata sa zlatnom zvezdicom'
   },
   'rozenkvarc': {

@@ -9,7 +9,9 @@
   ".mjt .c{margin-top:2px;font:500 max(11px,4.4cqw)/1.3 Montserrat,sans-serif;letter-spacing:.1em;color:#1D1A17}"+
   ".mjp button[aria-label]{display:none!important}"+
   ".mjp .mj-badge{display:none!important}";
+  css+=".mjp img.pc.cut{inset:7%!important;width:86%!important;height:86%!important;object-fit:contain!important;filter:drop-shadow(0 14px 14px rgba(70,45,15,.28))!important}.mjp img.pc.cut.sm{inset:15%!important;width:70%!important;height:70%!important}";
   css+="@container (max-width:260px){.mjt{gap:3px}}";
+  var CUT={'prsten-riznica':['27',0],'ahat-zvezdica':['38',1],'ahat-slagalica':['39',0],'labradorit':['16',0],'jaspis-sapice':['18',0],'amazonit-krug':['36',1],'amazonit-jabuka':['37',0],'ametist':['35',0],'aventurin-kruna':['34',0]};
   css+=".mjt .i{display:none}"+
   ".mj-wall .mjw{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(40px,6vw,96px) clamp(28px,5vw,80px)!important;padding:clamp(70px,7vw,120px) clamp(48px,8vw,150px)!important;background:linear-gradient(180deg,#E9E0D3,#E4D9CA)!important;position:relative;box-sizing:border-box}"+
   ".mj-wall .mjw::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#E9E0D3,#E4D9CA);outline:2px solid #F3ECE2;outline-offset:-16px;pointer-events:none;z-index:0}"+
@@ -34,7 +36,7 @@
       var p=P.filter(function(x){return x.img.split('?')[0]==src})[0];if(!p)return;
       var card=box.parentElement;var tx=card&&card.children[1];if(tx&&tx.classList.contains('mjt'))return;
       if(!tx||!tx.querySelector('span')||!/RSD/.test(tx.textContent))return;
-      im.dataset.cp='1';
+      im.dataset.cp='1';im.dataset.pid=p.id;
       box.classList.add('mjp');
       [].slice.call(box.children).forEach(function(ch){if(ch.tagName=='SPAN'&&ch.children.length==0&&/^(novo|new|akcija|popust)$/i.test((ch.textContent||'').trim()))ch.className+=' mj-badge'});
       im.className='pc';im.removeAttribute('srcset');
@@ -43,6 +45,7 @@
       tx.className='mjt';tx.removeAttribute('style');
       tx.innerHTML='<span class="n">'+p.name+'</span><span class="s">'+(p.stone||'')+'</span>'+(info(p)?'<span class="i">'+info(p)+'</span>':'')+'<span class="c">'+p.price.toLocaleString('de-DE')+' RSD</span>';
     });
+    [].slice.call(document.querySelectorAll('.mjp img.pc[data-pid]')).forEach(function(im){var c=CUT[im.dataset.pid];if(!c)return;var u='/assets/prs/'+c[0]+'.png?v=2';if(im.getAttribute('src')!==u){im.removeAttribute('srcset');im.setAttribute('src',u)}im.classList.add('cut');if(c[1])im.classList.add('sm')});
     var hh=null,wm=false;
     document.documentElement.classList.toggle('mj-wall',wm);
     [].slice.call(document.querySelectorAll('.mjw')).forEach(function(g){g.classList.remove('mjw')});

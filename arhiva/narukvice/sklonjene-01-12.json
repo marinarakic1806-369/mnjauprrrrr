@@ -1,0 +1,32 @@
+[
+ {
+  "id": "pirit-ahat",
+  "name": "Ogrlice i narukvica Moćni set",
+  "stone": "Dalmatinski Jaspis · Ahat · Vulkanska Lava",
+  "cat": [
+   "Narukvice"
+  ],
+  "el": "Vatra",
+  "price": 8000,
+  "img": "assets/site/p-pirit-ahat.jpg",
+  "opis": "Vatra Vulkanske Lave, uzemljena radošću Dalmatinskog Jaspisa i stabilnošću Ahata. Set za snagu, hrabrost i prizemljenu energiju. Hirurški čelik – uzmi ceo set ili pojedinačno.",
+  "opts": [
+   [
+    "Ceo set",
+    8000
+   ],
+   [
+    "Prva ogrlica",
+    3500
+   ],
+   [
+    "Druga ogrlica",
+    3500
+   ],
+   [
+    "Narukvica",
+    2500
+   ]
+  ]
+ }
+]
