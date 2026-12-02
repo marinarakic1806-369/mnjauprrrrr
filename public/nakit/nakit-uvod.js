@@ -9,7 +9,7 @@
   ];
   var WD={ogrlice:[396,411,132,'OGRLICE'],mindjuse:[421,405,132,'MINĐUŠE'],prstenje:[448,405,132,'PRSTENJE'],narukvice:[517,405,132,'NARUKVICE']};
   var css=":root{--mjg:clamp(30px,4.4vw,60px);--mjg2:clamp(26px,3.6vw,48px)}"+
-  ".mju-off .mju-a,.mju-off .mju-d,.mju-off .mju-t,.mju-off .mju-cap,.mju-off [data-mju-grid]{display:none!important}"+
+  ".mju-off .nk-ek,.mju-off .mju-a,.mju-off .mju-d,.mju-off .mju-t,.mju-off .mju-cap,.mju-off [data-mju-grid]{display:none!important}"+
   ".mju-t .k{cursor:pointer}"+
   ".mju-a{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#EFE3D6;margin:0}"+
   ".mju-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 7s ease-out}"+
@@ -49,7 +49,7 @@
   ".mju-cap{text-align:center;margin:var(--mjg2) 0;color:#1D1A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}"+
   ".mju-cap b{font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}"+
   ".mju-cap span{margin-left:14px;font:300 16px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.75)}"+
-  "@media(max-width:860px){html.nk-ph .mju-t.t1{display:none!important}html.nk-ph .mju-a{margin-top:0}html.nk-ph .mju-cap{padding-top:18px}html.nk-ph [data-mju-grid]{grid-template-columns:1fr!important;gap:18px!important}}"+
+  "@media(max-width:860px){html.nk-ph .mju-t.t1{display:none!important}html.nk-ph .mju-a{margin-top:0}html.nk-ph .mju-cap{padding-top:18px;padding-bottom:20px}html.nk-ph .nk-ek{margin-top:-130px!important}html.nk-ph [data-mju-grid]{grid-template-columns:1fr!important;gap:18px!important}}"+
   "@media(max-width:700px){.mju-cap{white-space:normal}.mju-cap b,.mju-cap span{display:block;margin:0}.mju-cap span{margin-top:6px}.mju-a{aspect-ratio:4/3}.mju-d .vp{aspect-ratio:4/3}}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -106,7 +106,7 @@
     for(var an=ek.parentElement;an&&an.id!=='root'&&an!==document.body;an=an.parentElement){var cs=getComputedStyle(an);if(/hidden|auto|scroll/.test(cs.overflowX+' '+cs.overflowY))an.style.setProperty('overflow','clip','important')}
     (function(){var ld=false;function mnt(){var h=document.createElement('div');ek.appendChild(h);window.MJKoverta.mount(h)}
       function chk(){if(ld||!ek.isConnected)return;var r=ek.getBoundingClientRect();if(r.top<innerHeight+800&&r.bottom>-800){ld=true;removeEventListener('scroll',chk);clearInterval(iv);
-        if(window.MJKoverta)mnt();else{var sc=document.createElement('script');sc.src='/nakit/koverta.js?v=32';sc.onload=mnt;document.head.appendChild(sc)}}}
+        if(window.MJKoverta)mnt();else{var sc=document.createElement('script');sc.src='/nakit/koverta.js?v=34';sc.onload=mnt;document.head.appendChild(sc)}}}
       var iv=setInterval(chk,700);addEventListener('scroll',chk,{passive:true});chk()})();
     /* 4) slajd kao u videu, ispod kartica */
     var d=document.createElement('div');d.className='mju-d';

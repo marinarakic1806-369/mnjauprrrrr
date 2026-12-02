@@ -4492,3 +4492,6 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
+
+
+;(function(){function upd(){var fl=document.querySelectorAll('.li-flap');for(var i=0;i<fl.length;i++){var f=fl[i],m=/rotateX\((-?[\d.]+)deg\)/.exec(f.getAttribute('style')||'');if(!m)continue;var a=Math.abs(parseFloat(m[1]))%360,back=a>90&&a<270,fr=f.querySelector('.li-flap-front'),ins=f.querySelector('.li-flap-inside'),v1=back?'hidden':'visible',v2=back?'visible':'hidden';if(fr&&fr.style.visibility!==v1)fr.style.visibility=v1;if(ins&&ins.style.visibility!==v2)ins.style.visibility=v2}requestAnimationFrame(upd)}requestAnimationFrame(upd)})();
