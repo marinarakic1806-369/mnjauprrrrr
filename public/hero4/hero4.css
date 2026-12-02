@@ -206,3 +206,17 @@ html.hv2 .gw .gw-btn{margin:calc(var(--u)*34) 0 0 calc(var(--u)*6)}
   html body .mq-b .hb-wrap{margin-top:0!important}
   html body [data-sidepic]{height:calc(100svh - 72px - 190px)!important}
 }
+
+/* 2.12 telefon: hero = slika sa nakitom, natpis iza nakita klizi s desna na levo */
+.mhm{display:none}
+@media (max-width:860px){
+  html body [data-sidepic]{background:#EDE6DB!important}
+  [data-sidepic] [data-mob],[data-sidepic] [data-dsk]{display:none!important}
+  .mhm{display:block;position:absolute;left:0;top:0;width:100%;aspect-ratio:4/5;overflow:hidden;container-type:inline-size;background:#EDE6DB}
+  .mhm img{position:absolute;left:0;top:0;width:100%!important;height:100%!important;object-fit:fill!important;object-position:0 0!important;display:block}
+  .mhm-t{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+  .mhm-tr{position:absolute;left:0;top:34.4%;display:flex;white-space:nowrap;width:max-content;font:400 19cqw/1 'Instrument Serif',Georgia,serif;text-transform:uppercase;letter-spacing:.02em;color:#E6DDCC;animation:mhmslide 34s linear infinite;will-change:transform}
+  .mhm-tr span{display:block;padding-right:.9em}
+  @keyframes mhmslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.mhm-tr{animation:none}}
