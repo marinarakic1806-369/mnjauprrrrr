@@ -24,7 +24,7 @@
   ".mjh .k{margin-top:26px;font:500 11px MjT,Montserrat,sans-serif;letter-spacing:.28em;color:#3A2E22;text-transform:uppercase}"+
   ".mjh p{margin:16px auto 0;font:300 15px/1.75 MjT,Montserrat,sans-serif;color:#4A4036;max-width:420px}"+
   ".mjh .bk,.mjh .nx{position:absolute;bottom:18px;z-index:3;display:flex;align-items:center;gap:7px;margin:0;font:500 11px/1 MjT,Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#1D1A17;cursor:pointer;border:0;padding:0}.mjh .bk{left:20px}.mjh .nx{right:20px}.mjh .bk small,.mjh .nx small{font-size:8px!important;letter-spacing:0!important}"+
-    "@media(max-width:700px){.mjh{margin-top:-36px}.mjh img{aspect-ratio:4/3}}";
+    "@media(min-width:701px){.mjh{margin:-60px -115px 28px}}@media(max-width:700px){.mjh{margin:-36px -16px 28px}.mjh img{aspect-ratio:4/3}}";
   document.head.appendChild(st);}
   function hideDup(){var h=document.querySelector('.mjh');if(!h)return;var sec=h.closest('section');var pv=sec&&sec.previousElementSibling;while(pv){if(pv.tagName==='SECTION'&&/Ogrlice/i.test(pv.textContent)&&/Min.u.e/i.test(pv.textContent)&&!pv.querySelector('.mjh')){pv.style.setProperty('display','none','important');break}pv=pv.previousElementSibling}}
   function go(){
