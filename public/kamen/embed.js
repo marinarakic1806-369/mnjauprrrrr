@@ -143,13 +143,13 @@
   var lastCta=-1;
   function render(p){
     try{var uh=document.querySelector('#utisci .u-head');if(uh){var ut=uh.getBoundingClientRect().top,vh=window.innerHeight,uo=Math.max(0,Math.min(1,(vh*.66-ut)/(vh*.14)));uh.style.opacity=uo.toFixed(3);uh.style.transform='none'}}catch(e){}
-    var pr=p;p=still?p:clamp((p-D)/(1-D));
+    var pr=p;p=still?p:clamp((p-D)/(1-D));var MOB=!still&&window.innerWidth<=860;if(MOB)p=.5+.5*pr;
     // envelope: big in the middle, then up into the corner
     var e=still?1:eio(span(p,[.28,.42]));
     var s=mix(1,0.8,e),y=mix(L.cy0,-L.bw*RATIO*0.62,e);
     env.style.transform='translate3d('+px(L.cx0-L.bw/2)+','+px(y-L.bw*RATIO/2)+',0) scale('+s.toFixed(4)+')';
     var eop=(1-(still?1:eio(span(p,[.31,.42]))))*(still?1:eo(span(pr,[.29,.34])));
-    env.style.opacity=eop.toFixed(3);env.style.visibility=eop<.002?'hidden':'visible';
+    env.style.opacity=MOB?'0':eop.toFixed(3);env.style.visibility=(MOB||eop<.002)?'hidden':'visible';
     // writing on the paper
     var t=still?1:eo(span(p,[.08,.24]));
     var t1=span(t,0,.55),t2=span(t,.45,1);
@@ -164,7 +164,7 @@
     cam.style.transform='scale('+z.toFixed(4)+')';
 
     // the big word: sharpens in behind, then floats up and blurs away
-    var wi=still?1:eo(span(p,[.37,.49])),wo=still?1:eio(span(p,L.compact?[.58,.68]:[.58,.67]));
+    var wi=still?1:eo(span(p,[.37,.49])),wo=still?1:eio(span(p,MOB?[.56,.64]:(L.compact?[.58,.68]:[.58,.67])));
     var wop=wi*(1-Math.min(1,wo*1.5)),wb=(1-wi)*18+wo*1.6,wsc=mix(1,L.wsF,wo),wy=mix(L.ay-H*0.07,L.wyF,wo),wx=mix(L.ax,L.wxF,wo);
     word.style.opacity=wop.toFixed(3);
     word.style.transform='translate3d('+px(wx-WW/2)+','+px(wy-WH/2)+',0) scale('+wsc.toFixed(4)+')';
@@ -175,7 +175,7 @@
     wsub.style.width=px(sw);wsub.style.transform='translate3d('+px(L.ax-sw/2)+','+px(L.ay-H*0.07+WH/2+H*0.03)+',0)';wsub.style.opacity=so.toFixed(3);wsub.style.filter=(1-so>.05&&wo<.02?'blur('+((1-so)*8).toFixed(1)+'px)':'');wsub.style.visibility=so<.002?'hidden':'visible';
 
     // the bracelet sharpens out of the haze, with a soft shadow to the right
-    var a1=still?1:eo(span(p,L.compact?[.64,.74]:[.66,.75]));
+    var a1=still?1:eo(span(p,MOB?[.6,.7]:(L.compact?[.64,.74]:[.66,.75])));
     var shadow='drop-shadow(14px 12px 14px rgba(70,45,15,.30))';
     c0.style.width=px(L.vSolo);
     var fo=still?0:eio(span(p,[.9,.93]));c0.style.opacity=(a1*(1-fo)).toFixed(3);
@@ -186,7 +186,7 @@
 
     // uvodni tekstovi pre koverte: Ti nisi samo tvoj znak -> Otkrij energiju koja nedostaje tvom natalu
     [[b0,0,0,.06,.125],[bq,.115,.18,.27,.325]].forEach(function(a){
-      var b=a[0],o=0,dy=0,bl=0;
+      var b=a[0],o=0,dy=0,bl=0;if(MOB){b.style.opacity='0';b.style.visibility='hidden';return}
       if(!still){var en=b===b0?1:eo(span(pr,[a[1],a[2]])),ex=eio(span(pr,[a[3],a[4]]));o=en*(1-ex);dy=(1-en)*28-ex*28;bl=(1-en)*12+ex*12}
       b.style.opacity=o.toFixed(3);b.style.transform='translate3d(0,'+px(dy)+',0)';
       b.style.filter=bl>.05&&o>.002?'blur('+bl.toFixed(2)+'px)':'none';b.style.visibility=o<.002?'hidden':'visible';
@@ -200,7 +200,7 @@
         var en=eo(span(p,[q[0],q[1]])),ex=eio(span(p,[q[2],q[3]]));
         o=en*(1-ex);dy=(1-en)*14-ex*14;bl=(1-en)*6+ex*6;
       }
-      var b=beats[j];
+      var b=beats[j];if(MOB&&j===1)o=0;
       b.style.opacity=o.toFixed(3);
       b.style.transform='translate3d(0,'+px(dy)+',0)';
       b.style.filter=bl>.05&&o>.002?'blur('+bl.toFixed(2)+'px)':'none';
