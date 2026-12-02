@@ -39,7 +39,7 @@
   ".nk-big{font-size:84px;line-height:88px;margin-left:4px}.nk-wl{font-size:68px!important;margin-left:.05em!important;display:block;line-height:.7!important;margin-top:20px}.nk-l2{height:80px}.nk-sm{margin:0 0 0 4px;max-width:470px;font:400 30px/1.4 Montserrat,sans-serif;color:#2A1D14;letter-spacing:.005em}.nk-h,.nk-b{transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s ease}.nk-b{position:absolute;left:0;top:70px;opacity:0;filter:blur(8px);transform:translateY(12px);pointer-events:none}.nk-b.on{opacity:1;filter:none;transform:none;pointer-events:auto}.nk-h.off{opacity:0;filter:blur(10px);transform:translateY(-10px)}.nk-h .nk-l1,.nk-h .nk-pen{color:#2A1D14}"+
   ".nk-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:136.5px;height:39px;border-radius:999px;cursor:pointer;color:#6B4E1C;background:linear-gradient(180deg,rgba(255,250,240,.82),rgba(250,240,222,.55) 60%,rgba(255,250,240,.7));box-shadow:0 2px 8px rgba(120,86,30,.16),0 0 14px rgba(232,201,130,.3),inset 0 0 14px 6px rgba(255,255,255,.5),inset 0 1px 1px rgba(255,255,255,.7)}"+
   ".nk-gb{position:relative;display:inline-block}.nk-gb canvas{position:absolute;left:-160px;top:-150px;width:calc(100% + 320px);height:calc(100% + 260px);z-index:3;pointer-events:none;filter:blur(4.5px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 100%)}.nk-gb .nk-cta{position:relative;z-index:2;isolation:isolate;transition:transform .3s}.nk-gb .nk-cta:hover{transform:scale(1.05)}.nk-gb .nk-cta.flash{filter:brightness(1.05);box-shadow:0 0 16px 3px rgba(255,251,244,.6),0 2px 8px rgba(120,86,30,.14),inset 0 0 12px 8px rgba(255,250,240,.5)}"+
-  ".nk-c{text-align:center;display:flex;flex-direction:column;align-items:center}.nk-c .nk-h{position:static!important;opacity:1!important;filter:none!important;transform:none!important}.nk-ser{display:block;font:400 62px/1.08 'Instrument Serif',Georgia,serif;text-transform:uppercase;letter-spacing:.015em;color:#503A28}.nk-c .nk-btn{margin:38px 0 0!important}"+
+  ".nk-c{text-align:center;display:flex;flex-direction:column;align-items:center}.nk-c .nk-h{position:static!important;opacity:1!important;filter:none!important;transform:none!important}.nk-ser{display:block;font:400 62px/1.08 'Instrument Serif',Georgia,serif;text-transform:uppercase;letter-spacing:.015em;color:#503A28}.nk-simp{display:block;font:400 58px/1.3 'WindSong',cursive;color:#4A3A2C;white-space:nowrap}.nk-c .nk-btn{margin:58px 0 0!important}"+
   ".nk-lbl{font:400 14px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;color:#2A1D10}"+
   ".mju-d{position:relative;width:100%;margin:0}"+
   ".mju-d .vp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#EDE4D8}"+
@@ -89,12 +89,12 @@
     sec.appendChild(cp);sec.appendChild(a);
     /* hero sa pocetne (galerijski zid) ide dole na desktopu */
     var g=document.createElement('div');g.className='nk-gw';
-    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt nk-c"><div class="nk-h"><span class="nk-ser">Lepota</span><span class="nk-ser">jednostavnosti</span></div><div class="nk-btn"><div class="nk-gb" id="nkgb"><canvas id="nkgc" aria-hidden="true"></canvas><a class="nk-cta"><span class="nk-lbl">Istraži</span></a></div></div></div></div>';
+    g.innerHTML='<div class="nk-s"><img class="nk-bg" src="/hero4/hero-bg.webp?v=5" alt=""><div class="nk-vid"><video src="/hero4/hero-frame2.mp4?v=2" poster="/hero4/hero-poster.webp?v=1" autoplay muted loop playsinline preload="auto"></video></div><div class="nk-txt nk-c"><div class="nk-h"><span class="nk-simp">Simplicity</span></div><div class="nk-btn"><div class="nk-gb" id="nkgb"><canvas id="nkgc" aria-hidden="true"></canvas><a class="nk-cta"><span class="nk-lbl">Istraži</span></a></div></div></div></div>';
     sec.appendChild(g);
     function gs(){g.style.setProperty('--gs',(g.clientWidth||innerWidth)/1440)}
     gs();addEventListener('resize',gs);
     var gv=g.querySelector('video');gv.muted=true;setInterval(function(){if(innerWidth>860&&gv.paused){var r=gv.play();if(r&&r.catch)r.catch(function(){})}},1500);
-    g.querySelector('.nk-cta').onclick=function(){pickCat('Ogrlice')};
+    g.querySelector('.nk-cta').onclick=function(){if(!pickCat('Narukvice'))location.href='/nakit/narukvice/'};
     /* 2) centriran natpis */
     var t=document.createElement('div');t.className='mju-t';
     t.className='mju-t t1';t.innerHTML='<div class="k">Kolekcija</div>';
