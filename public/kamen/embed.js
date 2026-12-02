@@ -39,6 +39,7 @@
       X.byA=H*0.53;X.byF=H*0.51;X.wyF=H*0.25;
     }
     var NV=parseFloat(root.style.getPropertyValue('--navh'))||0;X.NV=NV;X.short=!wide&&(H+NV)<W*1.5;if(X.short)X.ay=H*0.28;
+    if(window.innerWidth<=860&&!wide){X.ay=H*0.5+H*0.055-58}
     L=X;
     document.getElementById('note').style.top=wide?'19.5%':'20%';
     env.style.width=px(L.bw);
@@ -143,13 +144,13 @@
   var lastCta=-1;
   function render(p){
     try{var uh=document.querySelector('#utisci .u-head');if(uh){var ut=uh.getBoundingClientRect().top,vh=window.innerHeight,uo=Math.max(0,Math.min(1,(vh*.66-ut)/(vh*.14)));uh.style.opacity=uo.toFixed(3);uh.style.transform='none'}}catch(e){}
-    var pr=p;p=still?p:clamp((p-D)/(1-D));var MOB=!still&&window.innerWidth<=860;if(MOB)p=.5+.5*pr;
+    var pr=p;p=still?p:clamp((p-D)/(1-D));var MOB=!still&&window.innerWidth<=860;if(MOB)p=.2+.8*pr;
     // envelope: big in the middle, then up into the corner
     var e=still?1:eio(span(p,[.28,.42]));
     var s=mix(1,0.8,e),y=mix(L.cy0,-L.bw*RATIO*0.62,e);
     env.style.transform='translate3d('+px(L.cx0-L.bw/2)+','+px(y-L.bw*RATIO/2)+',0) scale('+s.toFixed(4)+')';
-    var eop=(1-(still?1:eio(span(p,[.31,.42]))))*(still?1:eo(span(pr,[.29,.34])));
-    env.style.opacity=MOB?'0':eop.toFixed(3);env.style.visibility=(MOB||eop<.002)?'hidden':'visible';
+    var eop=(1-(still?1:eio(span(p,[.31,.42]))))*(still?1:eo(span(MOB?1:pr,[.29,.34])));
+    env.style.opacity=eop.toFixed(3);env.style.visibility=eop<.002?'hidden':'visible';
     // writing on the paper
     var t=still?1:eo(span(p,[.08,.24]));
     var t1=span(t,0,.55),t2=span(t,.45,1);
