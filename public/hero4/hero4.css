@@ -220,3 +220,18 @@ html.hv2 .gw .gw-btn{margin:calc(var(--u)*34) 0 0 calc(var(--u)*6)}
   @keyframes mhmslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 }
 @media (max-width:860px) and (prefers-reduced-motion:reduce){.mhm-tr{animation:none}}
+
+/* 2.12 telefon: dugme Kolekcija bez ramova, samo podvuceno (animacija ostaje) */
+@media (max-width:860px){
+  html body .mq-b .hb,html body .mq-b .hb.flash,html body .mq-b .hb.tapflash{background:none!important;box-shadow:none!important;filter:none!important;border:0!important}
+  html body .mq-b .hb .lbl{border-bottom:1px solid #2A1D10!important;padding-bottom:4px!important;display:inline-block!important}
+  html body .mq-b .hb.flash .lbl,html body .mq-b .hb.tapflash .lbl{text-shadow:0 0 10px rgba(255,251,244,.9)}
+}
+
+/* 2.12 telefon: bez praznog prostora izmedju hero trake i teksta Ti nisi samo svoj znak */
+@media (max-width:860px){
+  html body [data-marq]{position:relative;z-index:9}
+  html body #kp{margin-top:-30svh!important}
+}
+@media (max-width:860px){html body [data-sidepic]{height:min(125vw,calc(100svh - 72px - 190px))!important;min-height:0!important}}
+@media (max-width:860px){html body .mq-b .hb,html body .mq-b .hb .lbl{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:5px!important;border-bottom:0!important;padding-bottom:0!important}}
