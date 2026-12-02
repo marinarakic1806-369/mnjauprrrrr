@@ -24,7 +24,7 @@
   ".mj-wall .mjt .s{font-size:clamp(11px,.9vw,13px)!important}"+
   ".mj-wall .mjt .i{display:block;font-size:clamp(12px,.95vw,14px)!important}"+
   ".mj-wall .mjt .c{font-size:clamp(14px,1.1vw,16px)!important}"+
-  "@media(max-width:700px){.mj-wall .mjw{padding:44px 26px!important;gap:30px 16px!important}.mj-wall .mjw::before{outline-offset:-8px}.mj-wall .mjw::after{inset:18px}}";
+  "@media(max-width:700px){.mj-wall .mjw{grid-template-columns:1fr!important;padding:44px 22px!important;gap:30px 16px!important}.mj-wall .mjw::before{outline-offset:-8px}.mj-wall .mjw::after{inset:18px}}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   function info(p){var o=[];(p.info||[]).forEach(function(i){var k=i[0],v=i[1];
     if(k=='Veličina priveska')o.push('Privezak '+v);else if(k=='Veličina kamena na prstenu')o.push('Kamen '+v);else if(k=='Veličina')o.push(v);});return o.join(' · ')}

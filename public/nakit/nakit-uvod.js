@@ -49,6 +49,7 @@
   ".mju-cap{text-align:center;margin:var(--mjg2) 0;color:#1D1A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}"+
   ".mju-cap b{font:500 12px/1.4 Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase}"+
   ".mju-cap span{margin-left:14px;font:300 16px/1.7 Montserrat,sans-serif;color:rgba(29,26,23,.75)}"+
+  "@media(max-width:860px){html.nk-ph .mju-t.t1{display:none!important}html.nk-ph .mju-a{margin-top:0}html.nk-ph .mju-cap{padding-top:18px}html.nk-ph [data-mju-grid]{grid-template-columns:1fr!important;gap:18px!important}}"+
   "@media(max-width:700px){.mju-cap{white-space:normal}.mju-cap b,.mju-cap span{display:block;margin:0}.mju-cap span{margin-top:6px}.mju-a{aspect-ratio:4/3}.mju-d .vp{aspect-ratio:4/3}}";
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -111,6 +112,7 @@
     var d=document.createElement('div');d.className='mju-d';
     d.innerHTML='<div class="vp"><div class="tr">'+D.map(function(x){var w=WD[x.f];return '<div class="ts" data-n="'+x.n+'"><svg class="tw" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><text x="640" y="'+w[1]+'" text-anchor="middle" font-size="'+w[2]+'" textLength="'+w[0]+'" lengthAdjust="spacing">'+w[3]+'</text></svg><img src="/assets/nakit-uvod/jw-'+x.f+'.png?v=3" alt="'+x.n+'"></div>'}).join('')+'</div></div>';
     sec.insertBefore(d,wrap);
+    if(innerWidth<=860){sec.insertBefore(a,d);sec.insertBefore(cp,d);sec.appendChild(d);document.documentElement.classList.add('nk-ph')}
     (function(){function run(n){var left=0;d.querySelectorAll('svg.tw').forEach(function(sv){var t=sv.querySelector('text');if(!t)return;var str=t.textContent,xs=[];
         try{for(var i=0;i<str.length;i++)xs.push(t.getStartPositionOfChar(i).x)}catch(e){left++;return}
         if(xs.length<2||xs[xs.length-1]<=xs[0]){left++;return}
