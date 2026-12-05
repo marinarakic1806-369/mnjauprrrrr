@@ -150,7 +150,7 @@ a{color:inherit}
         <span class="chk"><input type="checkbox" id="nz"><span>Ne znam tačan sat <span class="hint">(sat piše u izvodu iz matične knjige rođenih)</span></span></span></div>
       <div class="f full"><label for="mesto">Mesto rođenja</label><input id="mesto" list="gradovi" placeholder="Počni da kucaš, npr. Kragujevac" autocomplete="off" required>
         <span class="hint">Gradovi iz Srbije i bivše Jugoslavije. Ako je tvoj grad mali, izaberi najbliži veći.</span></div>
-      <label class="chk full" style="grid-column:1/-1;font-weight:400"><input type="checkbox" id="ok" required><span>Želim da mi Marina šalje mejlove o kamenju, astrologiji i Zvezdanom krugu. Mogu da se odjavim kad poželim.</span></label>
+      <label class="chk full" style="grid-column:1/-1;font-weight:400"><input type="checkbox" id="ok" required><span>Želim da mi Marina šalje mejlove o kamenju, astrologiji i Zvezdanom krugu. Mogu da se odjavim kad poželim. Datum, sat i mesto rođenja čuvaju se samo da bi Marina mogla da ti tumači&nbsp;kartu.</span></label>
       <div class="err" id="err"></div>
     </form>
     <datalist id="gradovi"></datalist>
@@ -338,7 +338,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
   var tot=sc.reduce(function(a,b){return a+b},0),pc=sc.map(function(x){return Math.round(x/tot*1000)/10});
   var ord=[0,1,2,3].sort(function(a,b){return (sc[a]-sc[b])||(cn[a]-cn[b])||(W2(a,k,nz)-W2(b,k,nz))}),low=[ord[0],ord[1]];
   // MailerLite
-  try{var fd=new FormData();fd.append('fields[email]',mejl);fd.append('fields[name]',ime);fd.append('fields[company]','Karta: fali '+ELN[low[0]]+' i '+ELN[low[1]]);fd.append('ml-submit','1');fd.append('anticsrf','true');
+  try{var fd=new FormData();fd.append('fields[email]',mejl);fd.append('fields[name]',ime);fd.append('fields[company]','Karta: fali '+ELN[low[0]]+' i '+ELN[low[1]]);fd.append('fields[datum_rodjenja]',dat);fd.append('fields[sat_rodjenja]',nz?'ne zna':v);fd.append('fields[mesto_rodjenja]',g[0]);fd.append('ml-submit','1');fd.append('anticsrf','true');
     fetch('https://assets.mailerlite.com/jsonp/2736473/forms/202130325138048300/subscribe',{method:'POST',body:fd,mode:'no-cors'}).catch(function(){})}catch(x){}
   // prikaz
   document.getElementById('rLab').textContent='Tvoja karta · '+ime;
