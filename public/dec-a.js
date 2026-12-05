@@ -79,18 +79,25 @@ Sutra počinjemo seriju o zabranjenim ljubavima iz mitova. Prva je najmračnija:
 [Rozenkvarc](nakit|kamen:Rozenkvarc)
 `},
 {id:'persefona-i-had',d:'2026-12-05',k:'Mitovi i zvezde',t:'Persefona i Had: zrno koje te veže',x:`
-Brala je cveće na livadi. Jedan cvet bio je lepši od svih ostalih. Kad je pružila ruku ka njemu, zemlja se otvorila. Iz mraka su izleteli crni konji, a za uzdama je stajao on. Gospodar podzemlja.
+Pevušila je dok je brala cveće na livadi. Jedan cvet se izdvajao od svih ostalih — boja mu je bila jača, oblik savršeniji, kao da je cvetao samo za nju. Pružila je ruku ka njemu.
+Zemlja se otvorila.
+Iz mraka su izleteli crni konji, a za uzdama je stajao on. Gospodar podzemlja.
 ![Persefona i Had: zrno koje te veže](dec-persefona-i-had.jpg)
 ## Otmica
-Ovako počinje Homerska himna Demetri, stara oko 2.600 godina. Had je oteo Persefonu uz znanje njenog oca Zevsa. Niko nije pitao nju. Njena majka Demetra, boginja žita, tražila ju je danima noseći baklje. Kad je saznala istinu, prestala je da daje plodove. Zemlja je zamrla. Ljudi su gladovali.
-## Zrno nara
-Zevs je popustio i poslao Hermesa da je vrati. Had ju je pustio. Ali pre nego što je otišla, dao joj je da pojede zrno nara. Ko jede hranu podzemlja, pripada podzemlju.
-U Himni je to jedno zrno. Kod Ovidija sedam. U nekim kasnijim pričama šest, po jedno za svaki mesec u mraku. Himna kaže da je zato provodila trećinu godine dole, a ostatak gore sa majkom. Kad je dole, majka tuguje i dolazi zima.
+Ovako počinje Homerska himna Demetri, stara oko 2.600 godina. Had je oteo Persefonu uz znanje njenog oca Zevsa — nju niko nije pitao. Njena majka Demetra, boginja žita, tražila ju je danima noseći baklje kroz mrak. Kad je saznala istinu, prestala je da daje plodove. Zemlja je zamrla. Ljudi su gladovali. Jedna majka je zaustavila ceo svet dok nije dobila ćerku nazad.
+## Zrno nara: zabranjeno voće
+Zevs je popustio i poslao Hermesa da je vrati. Had ju je pustio.
+Ali pre nego što je otišla, pružio joj je zrno nara. Jedno jedino zrno, crveno i sjajno kao kap krvi.
+Ona ga je uzela. Stavila ga je u usta. Progutala.
+Ko jede hranu podzemlja, pripada podzemlju.
+U Himni je to jedno zrno. Kod Ovidija sedam. U nekim kasnijim pričama šest, po jedno za svaki mesec koji provodi u mraku. Zato je trećinu godine dole, a ostatak gore sa majkom. Kad je dole, majka tuguje i dolazi zima.
 ## Da li je znala?
-Himna ne kaže jasno da li je znala šta jede. Ja volim da verujem da jeste. Da je u mraku pronašla nešto svoje. Jer devojka koja je otišla dole više se nikad nije vratila. Gore se vratila kraljica.
+Himna ne kaže jasno da li je znala šta jede. Ja volim da verujem da jeste. Da je, dok je zrno stajalo na njenom jeziku, znala tačno šta bira. Da je u mraku pronašla nešto svoje — nešto što na livadi, u suncu, među cvećem, nikad ne bi pronašla.
+Jer devojka koja je otišla dole više se nikad nije vratila. Gore se vratila kraljica.
 > Neke žene ne izađu iz mraka iste. Izađu krunisane.
 ## Persefona u tvojoj karti
-Ovaj mit je Škorpija, Pluton i osma kuća. On je svaka ljubav posle koje nisi ista. Svaki gubitak koji te je naterao da odrasteš. Zanimljivo, baš 9. decembra Venera u Škorpiji pravi kvadrat sa Plutonom, vladarom podzemlja. Persefona i Had na nebu, ovog meseca.
+Ovaj mit je Škorpija, Pluton i osma kuća. On je svaka ljubav posle koje nisi ista. Svaki gubitak koji te je naterao da odrasteš, svaka tama kroz koju si morala sama da prođeš da bi izašla jača.
+Zanimljivo, baš 9. decembra Venera u Škorpiji pravi kvadrat sa Plutonom, vladarom podzemlja. Persefona i Had, na nebu, ovog meseca. Ljubav i opsesija, žudnja i gubitak kontrole — sve što Venera inače krije, Pluton izvlači na videlo.
 ## Tvoje pitanje za danas
 Šta je tvoje zrno nara? Šta si jednom okusila i više ne možeš da se vratiš na staro?
 [Crni Ahat](nakit|kamen:Crni Ahat)
