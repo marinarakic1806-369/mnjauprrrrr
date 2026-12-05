@@ -116,6 +116,20 @@ a{color:inherit}
 #karta .note{font:400 12.5px/1.6 Montserrat,sans-serif;color:#7a6650;margin-top:16px}
 #karta .note a{border-bottom:1px solid #C5A059;color:inherit;text-decoration:none}
 #karta .el p,#karta .lead,#karta .note{text-wrap:pretty}
+#karta .hs{margin-top:18px;border-top:1px solid rgba(197,160,89,.5)}
+#karta .hh{display:grid;grid-template-columns:44px 140px 1fr;gap:4px 14px;align-items:baseline;padding:12px 4px;border-bottom:1px solid rgba(197,160,89,.5)}
+#karta .hh .no{font:700 20px Montserrat,sans-serif;color:#8A6A28}
+#karta .hh .nm{font:600 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6650}
+#karta .hh .sz{font:700 16px Montserrat,sans-serif;text-transform:uppercase;color:#4A3219}
+#karta .hh .sz small{font:600 11px Montserrat,sans-serif;color:#8A6A28;letter-spacing:.12em;margin-left:6px}
+#karta .hh .pl{grid-column:3;font:400 14px/1.5 Montserrat,sans-serif;color:#3a3436}
+#karta .hh .pl.em{color:#7a6650;font-style:italic}
+#karta .hh.ang{background:rgba(232,201,130,.18)}
+#karta .hh.top .no{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#karta .hh{grid-template-columns:36px 1fr}#karta .hh .nm,#karta .hh .sz,#karta .hh .pl{grid-column:2}}
+#karta .hsum{margin-top:16px;font:400 15px/1.6 Montserrat,sans-serif;background:rgba(232,201,130,.16);border:1px solid #C5A059;padding:14px 16px;text-wrap:pretty}
+#karta .hsum b{color:#8A6A28}
+
 #karta .foot{position:relative;text-align:center;padding:20px 16px 44px;font:400 12px Montserrat,sans-serif;color:#7a6650}
 @media(max-width:620px){#karta .card.ch{padding:16px 6px}#karta .kbtn{font-size:25px;padding:10px 28px 11px}}
 </style>
@@ -150,6 +164,8 @@ a{color:inherit}
       <h3 class="h2" id="rNasl"></h3>
       <div class="stubs" id="stubs"></div>
       <div class="bars" id="bars"></div>
+      <p class="note">Elementi se boduju kao u Astro-Seek tabeli „Dominant Element": Sunce, Mesec i podznak po 3, Merkur, Venera, Mars i Jupiter po 2, ostale planete po 1. Astro-Seek dodaje još malo bodova najjačim planetama, pa procenti mogu da se razlikuju za nekoliko&nbsp;posto.</p>
+      <p class="note" id="tieNote" style="display:none"></p>
       <p class="note" id="nzNote" style="display:none">Bez tačnog sata ne znamo tvoj podznak i kuće, a Mesec može biti i u susednom znaku. Kad nađeš sat u izvodu, izračunaj ponovo.</p>
     </div>
 
@@ -159,10 +175,19 @@ a{color:inherit}
       <div class="miss" id="miss"></div>
     </div>
 
+    <div class="card" id="hCard">
+      <div class="lab">Tvoje kuće</div>
+      <h2 class="h2" style="margin-top:10px;text-align:center">Sobe tvog života</h2>
+      <p class="lead" id="hLead">Svaka kuća je jedna oblast života. Znak na vrhu kuće pokazuje kako se u njoj ponašaš, a planete u njoj šta se tu najviše&nbsp;dešava.</p>
+      <div class="hs" id="hs"></div>
+      <p class="hsum" id="hsum"></p>
+    </div>
+
     <div class="card ch" id="chCard">
       <div class="lab" style="margin-bottom:10px">Tvoja natalna karta</div>
       <div id="ch"></div>
-      <p class="note" style="text-align:center">Svetlo sivo: <b id="lg1"></b> · Tamno sivo: <b id="lg2"></b>. Zaokružene su planete u tim&nbsp;elementima.</p>
+      <p class="note" style="text-align:center;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:center"><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#F7D6E3;margin-right:5px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)"></i>vatra</span><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#DCEAD4;margin-right:5px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)"></i>zemlja</span><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#F4EEDD;margin-right:5px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)"></i>vazduh</span><span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#CFEAE8;margin-right:5px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)"></i>voda</span></p>
+      <p class="note" style="text-align:center">Svaka planeta je zaokružena bojom svog&nbsp;elementa.</p>
     </div>
 
     <div class="card kcta">
@@ -175,7 +200,7 @@ a{color:inherit}
     <div class="card kcta soft">
       <div class="scr gtx">ovo je tek prvi korak</div>
       <p class="lead" style="margin-top:8px">U Zvezdanom krugu zajedno čitamo karte, uživo, korak po korak. Tvoj Mesec, tvoje rane, tvoja snaga. Upiši se na listu čekanja, prvih 18 dobija promo cenu&nbsp;zauvek.</p>
-      <a class="kbtn sm hb" href="/krug/">Upiši me na listu čekanja</a>
+      <a class="kbtn sm hb" href="/krug/">Upiši se u Krug</a>
     </div>
   </div>
  </div>
@@ -248,16 +273,18 @@ var ELT=[
  {t:'Tlo pod nogama. Telo, novac, rutina. Da ideje ne ostanu samo u glavi, nego postanu nešto što možeš da dodirneš.',k:'Crni Ahat i&nbsp;Jaspis',p:[['ahat-zvezdica','Prsten Zvezdica','Crni Ahat','p-ahat-zvezdica.jpg'],['razigrani-jaspis','Ogrlica Razigrani Jaspis','Dalmatinski Jaspis','p-ogrlica-razigrani-jaspis.jpg']]},
  {t:'Lakoća. Reči. Ljudi sa kojima podeliš teret, umesto da ga nosiš sama. Hrabrost da izgovoriš ono što stvarno misliš.',k:'Amazonit i Gorski&nbsp;Kristal',p:[['narukvica-vazduh','Narukvica Vazduh','Amazonit · Gorski Kristal · pravim je po porudžbini','p-narukvica-vazduh-amazonit.jpg'],['morski-dah','Ogrlica Morski dah','Amazonit','p-ogrlica-morski-dah.jpg']]},
  {t:'Osećanja bez plana i bez obaveze. Intuicija. Dozvola da budeš mekša i da kažeš: sad sam ja na redu.',k:'Mesečev Kamen i&nbsp;Labradorit',p:[['prsten-riznica','Prsten Mesečeva riznica','Mesečev Kamen · Hematit · Crni Ahat','p-prsten-riznica.jpg'],['cela-si','Ogrlica Cela si','Labradorit','p-ogrlica-cela-si.jpg']]}];
-// bodovi: Sunce, Mesec, podznak 3; Merkur, Venera, Mars 2; Jupiter, Saturn, MC 1; Uran, Neptun, Pluton 0,5
-var W={'Sunce':3,'Mesec':3,'Merkur':2,'Venera':2,'Mars':2,'Jupiter':1,'Saturn':1,'Uran':.5,'Neptun':.5,'Pluton':.5};
+// bodovi kao Astro-Seek (Dominant Element): Sunce, Mesec, podznak 3; Merkur, Venera, Mars, Jupiter 2; Saturn, Uran, Neptun, Pluton 1. Izjednacenje: manje planeta u elementu = vise fali
+var W={'Sunce':3,'Mesec':3,'Merkur':2,'Venera':2,'Mars':2,'Jupiter':2,'Saturn':1,'Uran':1,'Neptun':1,'Pluton':1};
 function sg(l){return Math.floor(M360(l)/30)}
 function elOf(l){return sg(l)%4}
+// treci kljuc kod izjednacenja: element u kojem je Sunce/Mesec/podznak fali manje
+function W2(e,k,nz){var v=0;if(elOf(k.P['Sunce'])===e)v+=2;if(elOf(k.P['Mesec'])===e)v+=2;if(!nz&&elOf(k.ASC)===e)v+=1;return v}
 function stp(l){return Math.floor(M360(l)%30)+'°'}
 
 function crtaj(k,nz,low){
   var P=k.P,C=k.H,ASC=nz?0:k.ASC,K=540/560,INK='#1D1A17',GR2='#8C8C8C',G='#3A3A3A';
   var GL={'Sunce':'☉','Mesec':'☽','Merkur':'☿','Venera':'♀','Mars':'♂','Jupiter':'♃','Saturn':'♄','Uran':'♅','Neptun':'♆','Pluton':'♇','Sev. čvor':'☊'},SG='♈♉♊♋♌♍♎♏♐♑♒♓';
-  var fill={};fill[low[0]]='#D9D9D9';fill[low[1]]='#9E9E9E';
+  var fill={0:'#F7D6E3',1:'#DCEAD4',2:'#F4EEDD',3:'#CFEAE8'};
   function xy(l,r){var t=(180+(l-ASC))*D;return [720+r*Math.cos(t)*K,620-r*Math.sin(t)*K]}
   function f1(n){return n.toFixed(1)}
   var o=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 1440 1140">'];
@@ -306,10 +333,10 @@ document.getElementById('f').addEventListener('submit',function(ev){
   var y=+dat.slice(0,4),mo=+dat.slice(5,7),d=+dat.slice(8,10),hl=nz?12:(+v.slice(0,2)+(+v.slice(3,5))/60);
   var off=utOffset(y,mo,d,hl),k=karta(y,mo,d,hl-off,g[1],g[2]);
   var sc=[0,0,0,0],pts=[];
-  for(var n in W){sc[elOf(k.P[n])]+=W[n];pts.push([n,k.P[n]])}
-  if(!nz){sc[elOf(k.ASC)]+=3;sc[elOf(k.MC)]+=1}
+  var cn=[0,0,0,0];for(var n in W){sc[elOf(k.P[n])]+=W[n];cn[elOf(k.P[n])]++;pts.push([n,k.P[n]])}
+  if(!nz){sc[elOf(k.ASC)]+=3}
   var tot=sc.reduce(function(a,b){return a+b},0),pc=sc.map(function(x){return Math.round(x/tot*1000)/10});
-  var ord=[0,1,2,3].sort(function(a,b){return sc[a]-sc[b]}),low=[ord[0],ord[1]];
+  var ord=[0,1,2,3].sort(function(a,b){return (sc[a]-sc[b])||(cn[a]-cn[b])||(W2(a,k,nz)-W2(b,k,nz))}),low=[ord[0],ord[1]];
   // MailerLite
   try{var fd=new FormData();fd.append('fields[email]',mejl);fd.append('fields[name]',ime);fd.append('fields[company]','Karta: fali '+ELN[low[0]]+' i '+ELN[low[1]]);fd.append('ml-submit','1');fd.append('anticsrf','true');
     fetch('https://assets.mailerlite.com/jsonp/2736473/forms/202130325138048300/subscribe',{method:'POST',body:fd,mode:'no-cors'}).catch(function(){})}catch(x){}
@@ -320,6 +347,7 @@ document.getElementById('f').addEventListener('submit',function(ev){
   document.getElementById('stubs').innerHTML=st.map(function(s){return '<div class="stub"><small>'+s[0]+'</small><b>'+s[1]+'</b></div>'}).join('');
   document.getElementById('bars').innerHTML=[0,1,2,3].map(function(i){var lw=low.indexOf(i)>=0;return '<div class="kbr'+(lw?' low':'')+'"><span>'+ELN[i]+'</span><span class="t"><i style="width:'+pc[i]+'%"></i></span><em>'+String(pc[i]).replace('.',',')+'%</em></div>'}).join('');
   document.getElementById('nzNote').style.display=nz?'block':'none';
+  var tn=document.getElementById('tieNote');if(tn){var tie=ord.slice(2).filter(function(i){return sc[i]===sc[low[1]]});tn.style.display=tie.length?'block':'none';if(tie.length)tn.innerHTML=tie.map(function(i){return ELN[i]}).join(' i ')+' ima isto bodova kao '+ELN[low[1]].toLowerCase()+', ali u '+(tie.length>1?'njima':'njoj')+' stoji više planeta, pa ti '+ELN[low[1]].toLowerCase()+' fali&nbsp;više.'}
   document.getElementById('mNasl').innerHTML=ELN[low[0]]+' i&nbsp;'+ELN[low[1]].toLowerCase();
   document.getElementById('miss').innerHTML=low.map(function(i,j){var e=ELT[i],tu=pts.filter(function(p){return elOf(p[1])===i}).map(function(p){return p[0]});
     var u=tu.length?'U tvojoj karti ovde su samo: '+tu.join(', ')+'.':'U tvojoj karti ovde nema nijedne planete.';
@@ -327,9 +355,24 @@ document.getElementById('f').addEventListener('submit',function(ev){
       e.p.map(function(p){return '<div class="pr"><img src="'+((window.__PIMG&&window.__PIMG[p[3]])||('/assets/site/'+p[3]))+'" alt="'+p[1]+'" loading="lazy"><div><b>'+p[1]+'</b><span>'+p[2]+'</span><a href="/nakit/'+p[0]+'/">Pogledaj</a><a href="mailto:marina.rakic1806@gmail.com?subject='+encodeURIComponent('Upit: '+p[1])+'">Pošalji upit</a></div></div>'}).join('')+'</div>'}).join('');
   var ub=document.getElementById('upitBtn');if(ub)ub.href='mailto:marina.rakic1806@gmail.com?subject='+encodeURIComponent('Upit: kamen po natalu – '+ime+' (fali '+ELN[low[0]]+' i '+ELN[low[1]]+')');
   document.getElementById('ch').innerHTML=crtaj(k,nz,low);
-  document.getElementById('lg1').textContent=ELN[low[0]].toLowerCase();document.getElementById('lg2').textContent=ELN[low[1]].toLowerCase();
+  kuce(k,nz);
+  
   var r=document.getElementById('rez');r.style.display='block';setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'start'})},60);
 });
+
+var KN=[['Ti','Kako izgledaš svetu'],['Novac','Vrednosti i zarada'],['Reči','Razgovori, učenje'],['Dom','Koren i porodica'],['Radost','Ljubav, igra, stvaranje'],['Svakodnevica','Rutina, telo, posao'],['Partnerstva','Odnosi'],['Dubina','Intima, promene'],['Smisao','Vera, putovanja'],['Poziv','Karijera'],['Zajednica','Prijatelji, snovi'],['Skriveno','Podsvest, odmor']];
+var SNL=['Ovnu','Biku','Blizancima','Raku','Lavu','Devici','Vagi','Škorpiji','Strelcu','Jarcu','Vodoliji','Ribama'];
+function kucaOd(C,l){for(var i=0;i<12;i++){var a=C[i],b=C[(i+1)%12];if(M360(l-a)<M360(b-a))return i}return 0}
+function kuce(k,nz){var hs=document.getElementById('hs'),sum=document.getElementById('hsum'),ld=document.getElementById('hLead');
+  if(nz){hs.innerHTML='';ld.style.display='none';sum.textContent='Kuće se računaju iz tačnog sata rođenja. Kad ga nađeš u izvodu iz matične knjige rođenih, izračunaj ponovo i ovde ćeš videti svaku kuću sa planetama u njoj.';return}
+  ld.style.display='block';var inH=[];for(var q=0;q<12;q++)inH.push([]);
+  Object.keys(W).forEach(function(n){inH[kucaOd(k.H,k.P[n])].push(n)});
+  var mx=0;inH.forEach(function(a){if(a.length>mx)mx=a.length});
+  hs.innerHTML=k.H.map(function(c,i){var pl=inH[i],ang=(i===0||i===9),top=pl.length===mx&&mx>1;
+    var lbl=i===0?' <small>podznak</small>':(i===9?' <small>MC</small>':'');
+    return '<div class="hh'+(ang?' ang':'')+(top?' top':'')+'"><div class="no">'+(i+1)+'</div><div class="nm">'+KN[i][0]+'</div><div class="sz">'+SN[sg(c)]+' '+stp(c)+lbl+'</div><div class="pl'+(pl.length?'':' em')+'">'+(pl.length?pl.map(function(n){return n+' u '+SNL[sg(k.P[n])]}).join(', '):'Prazna kuća. Gledaj znak na njenom vrhu.')+'</div></div>'}).join('');
+  var tops=[],emp=0;inH.forEach(function(a,i){if(a.length===mx&&mx>1)tops.push((i+1)+'. kuća ('+KN[i][0]+')');if(!a.length)emp++});
+  sum.innerHTML=(tops.length?'Najviše planeta ti je u: <b>'+tops.join(', ')+'</b>. Tu se najviše dešava u tvom životu. ':'')+(emp?'Imaš '+emp+' praznih kuća, ali prazna kuća nije prazan život: gledaj znak na njenom vrhu.':'')}
 function lok(i){return ['Ovnu','Biku','Blizancima','Raku','Lavu','Devici','Vagi','Škorpiji','Strelcu','Jarcu','Vodoliji','Ribama'][i]}
 })();
 
